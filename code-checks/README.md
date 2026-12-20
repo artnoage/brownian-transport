@@ -14,4 +14,14 @@ python3 scripts/audit.py --replayed
 
 ## Challenge policy
 
-The checked standalone candidate is 3,219,092 bytes after comment removal, compared with a 3,496,522-byte baseline. Its SHA-256 digest is `afbea3650e08ef9c7e96d7096b3818cd6d5f086d4dcbfab0e30e55ba2f0e83d1`. The ordinary submission lint stops at the 512 KiB size gate. The [problem-specific limits](https://github.com/lefttosolve2/open-math-agents/blob/main/tools/large_proofs.txt) are set by the maintainers. The local compilation does not confer an official verdict.
+The [original challenge export](https://github.com/artnoage/brownian-transport/blob/v1.0/challenge/arxiv-2307.10325.lean) is preserved at the film release tag. The current proof takes a shorter route through [the common field](../Torus/UniqueField.lean) and [the sharp limits](../Torus/Result.lean). It uses the two convergence statements directly. The additional result about cubes whose side tends to infinity remains in the modular library.
+
+| Export | Bytes |
+| --- | ---: |
+| Original export at v1.0 | 3,219,092 |
+| Direct argument with the required declarations and ordinary spacing | 2,925,488 |
+| Current export with tighter spacing | 2,691,223 |
+
+The last row is the file we checked. Declaration selection follows the dependencies of `unique_common_field` and `CommonField.sharp_limits`, with two extra simplification lemmas about the zero-step chain. The export retains the names of the lemmas. For a readable source, start with the [modular proof](../Torus/Result.lean). To check the exact export, run `lake env python3 scripts/check_single.py` from the repository root after installing the dependencies.
+
+The isolated check accepted the original target with no warnings in the candidate and only the three standard axioms. The [hash and lint record](challenge.json) also records the separate size rejection. The ordinary submission limit is 512 KiB. Only the maintainers can grant a [problem-specific allowance](https://github.com/lefttosolve2/open-math-agents/blob/main/tools/large_proofs.txt). The [problem page](https://lefttosolve.com/p/arxiv-2307.10325) records the official outcome.

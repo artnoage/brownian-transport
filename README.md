@@ -66,7 +66,9 @@ lake env leanchecker --fresh Torus.Result
 
 The [input snapshots](statements) preserve the upstream statements for comparison. The original problem file contains the upstream `sorry`. The modular proof imports neither snapshot. It uses [the definitions and proposition](Torus/Problem.lean) and proves the full target. The fresh check and the [saved evidence](code-checks) serve different purposes. To inspect the recorded run, use `python3 scripts/audit.py --replayed`.
 
-The [single-file export](challenge/arxiv-2307.10325.lean) imports the original challenge statement. Run `lake env python3 scripts/check_single.py` to compile it in isolation and check the type and dependencies of `OMA.solution`. The compact file is 3,219,092 bytes. Left to Solve's ordinary limit is 512 KiB, so official checking requires a problem-specific size exception. [The challenge page](https://lefttosolve.com/p/arxiv-2307.10325) is the authoritative source for acceptance.
+The [single-file export](challenge/arxiv-2307.10325.lean) imports the original challenge statement. Run `lake env python3 scripts/check_single.py` to compile it in isolation and check the type and dependencies of `OMA.solution`. The [size and verification record](code-checks/README.md#challenge-policy) explains how the export became 16.4% smaller. The modular proof and film remain unchanged.
+
+The 2,691,223-byte export exceeds the ordinary 512 KiB cap. We have requested a [size allowance](https://github.com/lefttosolve2/open-math-agents/issues/327661) for the [single proof](https://github.com/lefttosolve2/open-math-agents/pull/327650). The [ball reduction](https://github.com/lefttosolve2/open-math-agents/pull/327728) and [two comparison reductions](https://github.com/lefttosolve2/open-math-agents/pull/327769) are a second route through the existing R1. Each reduction leaves explicit mathematical steps to prove. See [Left to Solve](https://lefttosolve.com/p/arxiv-2307.10325) for the official verdict.
 
 ## Credits and sources
 
