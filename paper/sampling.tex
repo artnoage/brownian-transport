@@ -1,0 +1,45 @@
+\topic{4}{Keeping track of both endpoints}
+A uniform location and a typical unit of paint see different local laws.
+This distinction matters even when the expected density equals one.
+Consider three cells of equal volume carrying masses $1,2,7$. A point
+sampled from volume chooses each cell with probability $1/3$. A point sampled
+from the paint chooses them with probabilities $1/10,2/10,7/10$.
+
+\sub{Two observations of the same array}
+Let $\xi$ denote the random array with law $R$ and $\xi_0$ its measure in
+the origin cell $I=[0,1)^d$. For a test $\Phi$ of the recentered array and
+the offset of a point in its cell, the limiting observation laws are
+\[
+ \begin{aligned}
+ \text{volume}\qquad &\int R(d\xi)\int_I \Phi(\xi,u)\,du,\\
+ \text{occupation}\qquad &\int R(d\xi)\int_I \Phi(\xi,u)\,\xi_0(du).
+ \end{aligned}
+\]
+The second expression has mass one because $\E_R\xi_0(I)=1$. Replacing
+$\xi_0$ by its expectation inside the integral would break its dependence
+on $\Phi$. A uniform shift of the grid converts integer stationarity into
+stationarity under all translations.
+
+\sub{Taking a near-optimal plan to the limit}
+Record the cell array, one endpoint and the relative displacement of a
+transported unit. On the torus use a shortest periodic displacement. The
+records at the other endpoint are related by translating the array and
+changing the offset. Integrate over the plans and divide by domain volume.
+For the resulting displacement law $\rho_j$ one has
+\[
+ \rho_j(\{|z|>K\})\le K^{-p}\int |z|^p\,d\rho_j(z).
+\]
+The right side is uniformly small at large $K$ along the chosen sequence.
+Together with tightness of the local records this keeps the joint limit
+from losing an endpoint. Truncating the energy before passing to the limit
+gives the lower semicontinuity bound used on page 4.
+
+\sub{Why zero energy is impossible}
+The occupation field is genuinely random. In the formal argument a cover
+built from the time grid captures at least $1/4$ of the occupation, while
+its enlargement uses at most $1/8$ of the volume. Allowing an additional
+$1/32$ for nearly uniform cells leaves $3/32$ of the occupation away from
+uniformity. The comparison persists in the limiting cell law. A diagonal
+plan would identify the field with volume, contradicting this estimate.
+\lean{CellIntensity, MarkLimit, WeightedLimit, RealObservations, FieldEnergy,
+NearUniform, CoverDefect, Nonuniform, LebesgueCell}

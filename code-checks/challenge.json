@@ -1,0 +1,31 @@
+{
+  "statement_sha256": "608dffef0266cb72b3291e51a9a1d394017d42c8a278dff6b19658d6968442ad",
+  "candidate_sha256": "afbea3650e08ef9c7e96d7096b3818cd6d5f086d4dcbfab0e30e55ba2f0e83d1",
+  "candidate_bytes": 3219092,
+  "stage1_rc": 0,
+  "stage2_rc": 0,
+  "stage2_warnings": 0,
+  "oma_solution_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "compiled": true,
+  "lint": {
+    "file": "proofs/arxiv-2307.10325.lean",
+    "type": "proof",
+    "problem": "arxiv-2307.10325",
+    "ok": false,
+    "errors": [
+      "file larger than 512 KiB"
+    ]
+  },
+  "shared_code_rules": {
+    "ok": true,
+    "checked": [
+      "proofs/arxiv-2307.10325.lean"
+    ],
+    "errors": []
+  },
+  "upstream_revision_for_lint": "24208e539fb230e7525fa1a437f4a82800ca6794"
+}
