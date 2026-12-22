@@ -1,7 +1,12 @@
-import Torus.GreenScale
-import Torus.ChainBound
-import Torus.RootFits
-import Torus.WindowTests
+module
+
+public import Torus.GreenScale
+public import Torus.ChainBound
+public import Torus.RootFits
+public import Torus.WindowTests
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Mixing of Green chain coefficients.  We prove that for two nonnegative
 bounded tests supported in `box 0 r`, the chain coefficients of their sum

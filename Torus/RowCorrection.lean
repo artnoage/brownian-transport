@@ -1,4 +1,9 @@
-import Torus.BoundaryLimit
+module
+
+public import Torus.BoundaryLimit
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The only input here is cancellation of finite lists of explicit cutoff differences. -/
 

@@ -1,5 +1,10 @@
-import Torus.Plan
-import Torus.StationaryMass
+module
+
+public import Torus.Plan
+public import Torus.StationaryMass
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Averaging the grid over a uniform phase gives a stationary mean on all of space. -/
 

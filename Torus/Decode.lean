@@ -1,4 +1,9 @@
-import Torus.Comparison
+module
+
+public import Torus.Comparison
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Compact codes for the cell law. All finite measures can be recovered
 measurably, including the zero measure. No separate normalized probability

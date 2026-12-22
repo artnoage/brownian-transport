@@ -1,6 +1,11 @@
-import Torus.MeshWeights
-import Torus.GreenSeparation
-import Mathlib.MeasureTheory.Order.UpperLower
+module
+
+public import Torus.MeshWeights
+public import Torus.GreenSeparation
+public import Mathlib.MeasureTheory.Order.UpperLower
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Approximate a continuous weight on a fixed subbox from a mesh
 of the enclosing box, losing no control of support. -/

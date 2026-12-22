@@ -1,5 +1,10 @@
-import Torus.BallWindowLaw
-import Torus.MeshTransport
+module
+
+public import Torus.BallWindowLaw
+public import Torus.MeshTransport
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Expectations of continuous observables of at most linear growth. -/
 

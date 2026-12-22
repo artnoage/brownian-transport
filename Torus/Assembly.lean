@@ -1,5 +1,10 @@
-import Torus.Limits
-import Torus.Transport
+module
+
+public import Torus.Limits
+public import Torus.Transport
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Conditional assembly for the exact Left to Solve target and each of its R1 comparisons. -/
 

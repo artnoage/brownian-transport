@@ -1,6 +1,11 @@
-import Torus.TorusRealWindow
-import Torus.BallHigherMoments
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import Torus.TorusRealWindow
+public import Torus.BallHigherMoments
+public import Mathlib.Algebra.Polynomial.Roots
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -828,7 +833,7 @@ lemma integrableOn_prod_torusFStepBound (hd : 3 ≤ d) {C r : ℝ} (hC : 0 ≤ C
     calc
       ∏ _i : Fin j, ∫⁻ t : ℝ in Set.Ioi (0 : ℝ), ENNReal.ofReal (torusFStepBound d C r t)
           ≤ ∏ _i : Fin j, ENNReal.ofReal (torusFStepConst d C * r ^ 2) :=
-            Finset.prod_le_prod' fun _ _ => h1_lint
+            Finset.prod_le_prod fun _ _ => h1_lint
       _ = (ENNReal.ofReal (torusFStepConst d C * r ^ 2)) ^ j := by simp
       _ = ENNReal.ofReal ((torusFStepConst d C * r ^ 2) ^ j) :=
             (ENNReal.ofReal_pow (mul_nonneg (torusFStepConst_pos hd hC).le (sq_nonneg r)) j).symm

@@ -1,4 +1,9 @@
-import Torus.UniformUpper
+module
+
+public import Torus.UniformUpper
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Two-sided bounds for the exact expected costs in the statement, with
 constants and thresholds independent of all choices of Brownian samples. -/

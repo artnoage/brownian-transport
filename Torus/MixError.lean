@@ -1,5 +1,10 @@
-import Torus.FiniteMix
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
+module
+
+public import Torus.FiniteMix
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Approximation in mean for observables of a stationary field.
 The two errors can be made small in order, even when the bounds of

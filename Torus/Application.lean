@@ -1,6 +1,11 @@
-import Torus.Bridge
-import Torus.Cost
-import Torus.LocalMass
+module
+
+public import Torus.Bridge
+public import Torus.Cost
+public import Torus.LocalMass
+public import Torus.Compat
+
+@[expose] public section
 
 /-! No measurability assumptions are needed to transfer cost sequences between
 arbitrary original Brownian samples in the parameter range of the problem. -/

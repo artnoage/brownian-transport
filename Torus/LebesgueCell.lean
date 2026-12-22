@@ -1,4 +1,9 @@
-import Torus.FieldLimit
+module
+
+public import Torus.FieldLimit
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Recovering the uniform origin cell when the assembled measure is volume

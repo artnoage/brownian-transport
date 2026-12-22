@@ -1,4 +1,9 @@
-import Torus.OrbitLaw
+module
+
+public import Torus.OrbitLaw
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Disintegration into cells inside an exact integer cube. -/
 

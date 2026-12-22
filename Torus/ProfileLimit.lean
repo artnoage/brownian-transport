@@ -1,5 +1,10 @@
-import Torus.CommonPrices
-import Torus.FixedBall
+module
+
+public import Torus.CommonPrices
+public import Torus.FixedBall
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The fixed-side comparison forces the field's mean cost per volume
 to attain the same limiting value as the finite domains. -/

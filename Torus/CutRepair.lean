@@ -1,4 +1,9 @@
-import Torus.SourceErrors
+module
+
+public import Torus.SourceErrors
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The two-scale deterministic estimate for the actual intermediate source. -/
 

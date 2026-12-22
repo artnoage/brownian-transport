@@ -1,6 +1,11 @@
-import Torus.Discrepancy
-import Torus.Intensity
-import Torus.Bisection
+module
+
+public import Torus.Discrepancy
+public import Torus.Intensity
+public import Torus.Bisection
+public import Torus.Compat
+
+@[expose] public section
 
 /-! All stochastic estimates used in the dyadic upper bound are on the
 given finite samples. The sets need not be cubes. -/

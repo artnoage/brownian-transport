@@ -1,5 +1,10 @@
-import Torus.BoxValue
-import Torus.MeshApprox
+module
+
+public import Torus.BoxValue
+public import Torus.MeshApprox
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Translate a fixed partition without changing its reference
 weights or any entry of its cost matrix. -/

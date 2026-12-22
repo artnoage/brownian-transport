@@ -1,8 +1,13 @@
-import Torus.LocalMass
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Torus.LocalMass
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -243,7 +248,7 @@ def unitProj {d : ℕ} (x : Vec d) : Vec d :=
   fun j => x j / euclideanNorm x
 
 lemma measurable_unitProj (d : ℕ) : Measurable (unitProj (d := d)) := by
-  refine measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun j => ?_
   exact (measurable_pi_apply j).div (measurable_euclideanNorm d)
 
 lemma ballInitial_eq_map_unitProj (d : ℕ) :
@@ -252,7 +257,7 @@ lemma ballInitial_eq_map_unitProj (d : ℕ) :
 instance isProbabilityMeasure_ballInitial (d : ℕ) :
     IsProbabilityMeasure (ballInitial d) := by
   rw [ballInitial_eq_map_unitProj]
-  exact Measure.isProbabilityMeasure_map (measurable_unitProj d).aemeasurable
+  exact SharpTorus.isProbabilityMeasure_map (measurable_unitProj d).aemeasurable
 
 lemma euclideanNorm_unitProj {d : ℕ} {x : Vec d} (hx : x ≠ 0) :
     euclideanNorm (unitProj x) = 1 := by

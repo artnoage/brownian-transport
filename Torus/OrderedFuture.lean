@@ -1,6 +1,11 @@
-import Torus.ChainEntrance
-import Torus.Caught
-import Torus.TailPower
+module
+
+public import Torus.ChainEntrance
+public import Torus.Caught
+public import Torus.TailPower
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A class of weights closed under appending one observation. Starting
 with weight one, the finite dimensional Markov formula then suffices for

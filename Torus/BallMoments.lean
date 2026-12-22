@@ -1,5 +1,10 @@
-import Torus.IndependentChain
-import Torus.OccupationPower
+module
+
+public import Torus.IndependentChain
+public import Torus.OccupationPower
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Exact moments for the ball in the original BrownianSample formulation.
 The positive integer n fixes both the number of paths and the scaling. -/

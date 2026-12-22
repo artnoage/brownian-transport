@@ -1,5 +1,10 @@
-import Torus.Optimal
-import Torus.Application
+module
+
+public import Torus.Optimal
+public import Torus.Application
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Measurable optimal couplings on the two original sample spaces. -/
 

@@ -1,6 +1,11 @@
-import Torus.MarkLimit
-import Torus.TimeIncrement
-import Torus.Interpolate
+module
+
+public import Torus.MarkLimit
+public import Torus.TimeIncrement
+public import Torus.Interpolate
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Conditional comparison from a countable family of fixed scales and
 ordinary weak convergence of the fields at integer torus sides. -/

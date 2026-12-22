@@ -1,4 +1,9 @@
-import Torus.Observable
+module
+
+public import Torus.Observable
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Conditional proof of the pinned statements. The local laws are stated on
 single observations of the occupation and volume, with no transport-plan input. -/

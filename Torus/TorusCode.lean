@@ -1,6 +1,11 @@
-import Torus.CodeTests
-import Torus.CellAverage
-import Torus.TorusWindowLaw
+module
+
+public import Torus.CodeTests
+public import Torus.CellAverage
+public import Torus.TorusWindowLaw
+public import Torus.Compat
+
+@[expose] public section
 
 /-! On windows above the root that lie in the fundamental domain, the
 periodic coordinate vector is the actual Brownian integral vector. -/

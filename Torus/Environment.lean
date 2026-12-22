@@ -1,5 +1,10 @@
-import Torus.Phase
-import Torus.Closure
+module
+
+public import Torus.Phase
+public import Torus.Closure
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A common random environment and the data required at finite volume. -/
 
@@ -65,8 +70,8 @@ def Approximants (p b : ℝ) : Prop :=
     (σ δ : ProbabilityMeasure (M.E × M.K)) (B : ℕ → ℝ),
     (σ : Measure (M.E × M.K)) = M.P.prod M.u ∧
     (δ : Measure (M.E × M.K)) = M.P ⊗ₘ M.ν ∧
-    Tendsto (fun i ↦ (θ i).map measurable_origin.aemeasurable) atTop (𝓝 σ) ∧
-    Tendsto (fun i ↦ (θ i).map (continuous_arrival M.cont).measurable.aemeasurable)
+    Tendsto (fun i ↦ (θ i).map origin) atTop (𝓝 σ) ∧
+    Tendsto (fun i ↦ (θ i).map (arrival M.τ))
       atTop (𝓝 δ) ∧ Tendsto B atTop (𝓝 (b ^ max 1 p)) ∧
     (∀ i, Integrable (edgeCost M.a p) (θ i : Measure (M.E × M.K × Grid d × M.K))) ∧
     (∀ i, (∫ x, edgeCost M.a p x ∂(θ i : Measure (M.E × M.K × Grid d × M.K))) ≤ B i)
@@ -110,7 +115,7 @@ theorem limit_of_rows [IsMarkovKernel κ] (hb : 0 ≤ b) (hr : RowBalance M.P M.
       ∫ x, edgeCost M.a p x ∂(M.P ⊗ₘ κ) :=
     integral_map hj.aemeasurable hg.aestronglyMeasurable
   refine ⟨M.E × Vec d, inferInstance, M.P.prod (phase d), glued M.a M.τ κ,
-    jumpLaw M.P κ M.a, inferInstance, Measure.isProbabilityMeasure_map hj.aemeasurable,
+    jumpLaw M.P κ M.a, inferInstance, SharpTorus.isProbabilityMeasure_map hj.aemeasurable,
     measurable_glued M.locate.measurable (fun i ↦ (M.shift i).measurable),
     stationary_glued M.locate.measurable M.shift, (marginals hr).mono (fun _ hw ↦ hw.2),
     ?_, (integrable_map_measure hg.aestronglyMeasurable hj.aemeasurable).mpr hi,

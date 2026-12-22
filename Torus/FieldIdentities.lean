@@ -1,5 +1,10 @@
-import Torus.LocalMeasurements
-import Torus.CommonLocal
+module
+
+public import Torus.LocalMeasurements
+public import Torus.CommonLocal
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -122,10 +127,10 @@ lemma cellUniform_frontier_site_preimage_box {d : ℕ} (t : Vec d) (j : Grid d)
   have hK_sup : box w s ⊆ K := fun x hx l _ =>
     ⟨(mem_box.mp hx l).1, (mem_box.mp hx l).2.le⟩
   have hcl : closure ((Subtype.val : UnitCell d → Vec d) ⁻¹' box w s) ⊆ Subtype.val ⁻¹' K :=
-    closure_minimal (Set.preimage_mono hK_sup) (hK_closed.preimage continuous_subtype_val)
+    closure_minimal (Set.preimage_mono hK_sup) (hK_closed.preimage continuous_subtypeVal)
   have hint : (Subtype.val : UnitCell d → Vec d) ⁻¹' O ⊆
       interior ((Subtype.val : UnitCell d → Vec d) ⁻¹' box w s) :=
-    interior_maximal (Set.preimage_mono hO_sub) (hO_open.preimage continuous_subtype_val)
+    interior_maximal (Set.preimage_mono hO_sub) (hO_open.preimage continuous_subtypeVal)
   have hfr_sub : frontier ((Subtype.val : UnitCell d → Vec d) ⁻¹' box w s) ⊆
       (Subtype.val : UnitCell d → Vec d) ⁻¹'
         ⋃ l : Fin d, ({x : Vec d | x l = w l} ∪ {x : Vec d | x l = w l + s}) := by
@@ -248,7 +253,7 @@ lemma measurable_assembled_cellMass {d m : ℕ} {A : Fin m → Set (Vec d)}
     (hA : ∀ i, MeasurableSet (A i)) :
     Measurable (fun w : CellSpace d × Vec d =>
       cellMass (assembled (Subtype.val : UnitCell d → Vec d) cellShift (cellKernel d) w) A) :=
-  measurable_pi_lambda _ fun i => (measurable_assembled_apply (hA i)).ennreal_toReal
+  Measurable.of_eval fun i => (measurable_assembled_apply (hA i)).ennreal_toReal
 
 /-! ### Section 3: Unit cell intensity of `torusFieldLaw` and interior non-wrapping identity -/
 
@@ -492,7 +497,7 @@ theorem field_slice_mass_law_eq {d : ℕ} {r δ : ℝ} {Ω : Type} [MeasurableSp
     rw [funext hcell_eq]
     exact hsum_cont.measurable.comp (measurable_localMassVector jIdx hB_meas)
   have : IsProbabilityMeasure ((R : Measure (CellSpace d)).map cellMap) :=
-    Measure.isProbabilityMeasure_map hcell_meas.aemeasurable
+    SharpTorus.isProbabilityMeasure_map hcell_meas.aemeasurable
   refine ext_of_forall_integral_eq_of_IsFiniteMeasure fun F => ?_
   -- Step 1: Limit from `localMeasurements_tendsto` is `∫ F ∂(R.map cellMap)`.
   let F' : (Fin (Fintype.card I) → ℝ) →ᵇ ℝ := F.compContinuous ⟨sumMap, hsum_cont⟩
@@ -500,7 +505,7 @@ theorem field_slice_mass_law_eq {d : ℕ} {r δ : ℝ} {Ω : Type} [MeasurableSp
       ∫ e, F (cellMap e) ∂(torusFieldLaw h (a m) : Measure (CellSpace d))) atTop
       (𝓝 (∫ z, F z ∂((R : Measure (CellSpace d)).map cellMap))) := by
     have h1 := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp hloc F'
-    have hR_rew : (∫ z, F' z ∂(R.map (measurable_localMassVector jIdx hB_meas).aemeasurable :
+    have hR_rew : (∫ z, F' z ∂(R.map (localMassVector jIdx BIdx) :
         Measure (Fin (Fintype.card I) → ℝ))) =
         ∫ z, F z ∂((R : Measure (CellSpace d)).map cellMap) := by
       rw [ProbabilityMeasure.toMeasure_map,

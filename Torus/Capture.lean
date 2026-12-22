@@ -1,5 +1,10 @@
-import Torus.Snapshot
-import Torus.GridSize
+module
+
+public import Torus.Snapshot
+public import Torus.GridSize
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The grid captures a quarter of expected mass even for the finite horizon
 inside the ball. Centers may depend on the entire sample. -/

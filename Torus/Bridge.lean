@@ -1,6 +1,11 @@
-import Torus.Environment
-import Torus.Tower
-import Torus.Brownian
+module
+
+public import Torus.Environment
+public import Torus.Tower
+public import Torus.Brownian
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Conditional bridge from one representative of each occupation law to the public
 problem on arbitrary probability spaces. The outstanding finite-volume assertions are

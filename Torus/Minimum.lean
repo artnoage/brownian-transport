@@ -1,5 +1,10 @@
-import Torus.Cost
-import Torus.Selector
+module
+
+public import Torus.Cost
+public import Torus.Selector
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The infimum in the public definition is attained for continuous cost and equal
 finite masses carried by the same compact set. -/

@@ -1,4 +1,9 @@
-import Torus.Problem
+module
+
+public import Torus.Problem
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Transport costs as infima of costs of admissible plans. -/
 
@@ -133,7 +138,7 @@ lemma finite_prod_coupling_marginals {d : ℕ} (μ ν : Measure (Vec d))
     · calc
         Measure.map Prod.fst ((ν Set.univ)⁻¹ • (μ.prod ν))
             = (ν Set.univ)⁻¹ • Measure.map Prod.fst (μ.prod ν) := by
-                rw [Measure.map_smul]
+                rw [Measure.map_smul _ measurable_fst.aemeasurable]
         _ = (ν Set.univ)⁻¹ • ((ν Set.univ) • μ) := by
                 rw [Measure.map_fst_prod]
         _ = ((ν Set.univ)⁻¹ * ν Set.univ) • μ := by
@@ -144,7 +149,7 @@ lemma finite_prod_coupling_marginals {d : ℕ} (μ ν : Measure (Vec d))
     · calc
         Measure.map Prod.snd ((ν Set.univ)⁻¹ • (μ.prod ν))
             = (ν Set.univ)⁻¹ • Measure.map Prod.snd (μ.prod ν) := by
-                rw [Measure.map_smul]
+                rw [Measure.map_smul _ measurable_snd.aemeasurable]
         _ = (ν Set.univ)⁻¹ • ((μ Set.univ) • ν) := by
                 rw [Measure.map_snd_prod]
         _ = (ν Set.univ)⁻¹ • ((ν Set.univ) • ν) := by

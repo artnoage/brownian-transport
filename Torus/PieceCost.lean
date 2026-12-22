@@ -1,6 +1,11 @@
-import Torus.Bounds
-import Torus.CompareMeans
-import Torus.ShiftPrice
+module
+
+public import Torus.Bounds
+public import Torus.CompareMeans
+public import Torus.ShiftPrice
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A uniform interior bound at a fixed range of scales suffices for the
 bottom level. Partial boxes only use their actual volume and a diameter bound. -/

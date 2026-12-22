@@ -1,4 +1,9 @@
-import Torus.BallBoxLimit
+module
+
+public import Torus.BallBoxLimit
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Conditional field identification. The remaining hypothesis for the
 lower comparison concerns only local mass moments in the selected field.

@@ -1,4 +1,9 @@
-import Torus.FixedSide
+module
+
+public import Torus.FixedSide
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A bound for the full ball by the price at one prescribed side. -/
 

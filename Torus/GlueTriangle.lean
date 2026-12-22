@@ -1,7 +1,12 @@
-import Torus.Glue
-import Torus.Minimum
-import Torus.Assembly
-import Mathlib.Analysis.MeanInequalitiesPow
+module
+
+public import Torus.Glue
+public import Torus.Minimum
+public import Torus.Assembly
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Rooted triangle inequality for `transportCost` from gluing and
 `minimum_transportCost`.

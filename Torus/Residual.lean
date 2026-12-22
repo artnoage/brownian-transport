@@ -1,5 +1,10 @@
-import Torus.Transport
-import Mathlib.MeasureTheory.Measure.Sub
+module
+
+public import Torus.Transport
+public import Mathlib.MeasureTheory.Measure.Sub
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Completing a finite subcoupling at a cost proportional to its missing mass. -/
 

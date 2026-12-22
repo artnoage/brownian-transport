@@ -1,5 +1,10 @@
-import Torus.PieceCost
-import Torus.Allowance
+module
+
+public import Torus.PieceCost
+public import Torus.Allowance
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Local-to-global estimate at arbitrary bottom scale. The starting scale is
 chosen before the domain. The final conclusion pays for the boundary once. -/

@@ -1,6 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.Pi
-import Torus.LineCoupling
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Torus.LineCoupling
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

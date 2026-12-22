@@ -1,4 +1,9 @@
-import Torus.MeanPrices
+module
+
+public import Torus.MeanPrices
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A finite-side annealed estimate with an independent grid for the unused weight. -/
 

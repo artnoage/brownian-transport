@@ -1,5 +1,10 @@
-import Torus.PeriodicHeat
-import Torus.Cube
+module
+
+public import Torus.PeriodicHeat
+public import Torus.Cube
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -134,7 +139,7 @@ lemma thetaReal_rescaled_sub_le {L M : ℝ} (hL : 0 < L) {t : ℝ≥0} (ht : t �
     rw [sub_zero, mul_assoc pref q, ← pow_succ']
     refine mul_le_mul_of_nonneg_left ?_ hpref_nn
     dsimp only [q]
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     have h1 : -(u + ((n + 1 : ℕ) : ℝ) * L) ^ 2 / (2 * (t : ℝ)) ≤
         -(((n + 1 : ℕ) : ℝ) * L / 2) ^ 2 / (2 * (t : ℝ)) :=
       div_le_div_of_nonneg_right (neg_le_neg hsq) (by positivity)
@@ -164,7 +169,7 @@ lemma thetaReal_rescaled_sub_le {L M : ℝ} (hL : 0 < L) {t : ℝ≥0} (ht : t �
     rw [sub_zero, mul_assoc pref q, ← pow_succ']
     refine mul_le_mul_of_nonneg_left ?_ hpref_nn
     dsimp only [q]
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     have h1 : -(u + -((n + 1 : ℕ) : ℝ) * L) ^ 2 / (2 * (t : ℝ)) ≤
         -(((n + 1 : ℕ) : ℝ) * L / 2) ^ 2 / (2 * (t : ℝ)) :=
       div_le_div_of_nonneg_right (neg_le_neg hsq) (by positivity)
@@ -222,7 +227,7 @@ lemma prod_sub_prod_le :
       have ha_prod_le : ∏ j : Fin k, a j.succ ≤ B ^ k := by
         calc
           ∏ j : Fin k, a j.succ ≤ ∏ _j : Fin k, B :=
-            Finset.prod_le_prod (fun j _ => le_trans (h j.succ).1 (h j.succ).2.1)
+            Finset.prod_le_prod₀ (fun j _ => le_trans (h j.succ).1 (h j.succ).2.1)
               (fun j _ => (h j.succ).2.2.1)
           _ = B ^ k := by simp
       have ha_prod_nn : 0 ≤ ∏ j : Fin k, a j.succ :=
@@ -270,7 +275,7 @@ theorem heatKernelReal_le_periodicHeatRealL {d : ℕ} {L : ℝ} (hL : 0 < L)
     heatKernelReal d t z ≤ periodicHeatRealL d L t z := by
   rw [periodicHeatRealL_eq_prod hL t z]
   unfold heatKernelReal
-  exact Finset.prod_le_prod (fun j _ => gaussianPDFReal_nonneg 0 t (z j))
+  exact Finset.prod_le_prod₀ (fun j _ => gaussianPDFReal_nonneg 0 t (z j))
     (fun j _ => thetaReal_rescaled_ge_gaussianPDFReal hL ht (z j))
 
 /-- Explicit quantitative super-exponential tail error for `periodicHeatRealL - heatKernelReal`. -/

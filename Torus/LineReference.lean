@@ -1,4 +1,9 @@
-import Torus.LineCost
+module
+
+public import Torus.LineCost
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

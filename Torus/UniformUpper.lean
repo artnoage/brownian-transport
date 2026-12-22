@@ -1,6 +1,11 @@
-import Torus.ScaleBound
-import Torus.Positive
-import Torus.Collar
+module
+
+public import Torus.ScaleBound
+public import Torus.Positive
+public import Torus.Collar
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Uniform cost bounds from unit-intensity fluctuations. The constant depends
 only on the dimension and power, including for cubes cut by the ball boundary. -/
@@ -81,6 +86,8 @@ theorem torus_uniform_upper (hd : 3 ≤ d) (hp : 0 < p) (hg : p < ((d : ℝ) - 2
       exact pow_ne_zero _ (ENNReal.ofReal_pos.mpr hl').ne')
   rw [Set.univ_inter] at hb
   rw [← torus_volume_formula hd hs p ht', torusPerVolume]
+  change (∫ ω, uniformCost p (flatAt L) (box 0 L) (blowUp L (torusOccupation W Y T ω)) ∂P) /
+    volume.real (box 0 L) ≤ K
   rw [box_real_volume _ hl'.le]
   exact (div_le_iff₀ (pow_pos hl' d)).mpr hb
 
@@ -110,6 +117,8 @@ theorem ball_uniform_upper (hd : 3 ≤ d) (hp : 0 < p) (hg : p < ((d : ℝ) - 2)
       exact lt_irrefl _ hh)
   rw [openBall_box hl', mul_pow] at hb
   rw [← ball_volume_formula hd hs p hn', ballPerVolume]
+  change (∫ ω, uniformCost p euclid (openBallAt d L) (blowUp L (ballOccupation W Y n ω)) ∂P) /
+    volume.real (openBallAt d L) ≤ K * 2 ^ d / (volume (unitBall d)).toReal
   rw [ball_dilated_volume hl', ← div_div]
   exact div_le_div_of_nonneg_right ((div_le_iff₀ (pow_pos hl' d)).mpr
     (by rw [mul_assoc]; exact hb)) hv.le

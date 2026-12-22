@@ -1,4 +1,9 @@
-import Torus.Projection
+module
+
+public import Torus.Projection
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Sample a random finite plan by its mass, even when its total mass is not
 constant. Normalization is performed once, after averaging over the sample. -/

@@ -1,4 +1,9 @@
-import Torus.Closure
+module
+
+public import Torus.Closure
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Aggregate finite, potentially nonuniform-depth merging estimates.
 Also deduce boundedness of the cube profile from a single coarse extraction. -/

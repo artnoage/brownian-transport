@@ -1,4 +1,9 @@
-import Torus.FieldConcentration
+module
+
+public import Torus.FieldConcentration
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Any fixed polynomial loss is harmless on cubes whose mass falls
 below half their volume. -/

@@ -1,4 +1,9 @@
-import Torus.EndpointPay
+module
+
+public import Torus.EndpointPay
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A charge on long jumps and the two expectations needed for the cutoff. -/
 

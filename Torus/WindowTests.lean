@@ -1,6 +1,11 @@
-import Torus.BallMoments
-import Torus.MomentUniqueness
-import Torus.PartitionLaw
+module
+
+public import Torus.BallMoments
+public import Torus.MomentUniqueness
+public import Torus.PartitionLaw
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A finite list of local tests, including any finite family of possibly
 overlapping boxes. The combined test uses the same coefficients as the
@@ -86,7 +91,7 @@ def ballVector (W : Motion d Ω) (Y : ℕ → Ω → Vec d)
 theorem aemeasurable_ballVector (hS : BrownianSample P W Y (ballInitial d))
     (h : WindowTests F) (n : ℕ) (a : Vec d) :
     AEMeasurable (ballVector W Y F n a) P := by
-  refine aemeasurable_pi_lambda _ fun i ↦ ?_
+  refine AEMeasurable.of_eval fun i ↦ ?_
   exact ENNReal.measurable_toReal.comp_aemeasurable
     ((Measure.measurable_lintegral ((h.single i).translated a).1).comp_aemeasurable
       ((measurable_blowUp _).comp_aemeasurable (brownianSample_aemeasurable_ballOccupation hS n)))

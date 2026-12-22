@@ -1,4 +1,9 @@
-import Torus.Marking
+module
+
+public import Torus.Marking
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Seen from a point, the mark is a translated environment and an offset
 in one cell. Torus period m is in cells, while the domain has side one. -/

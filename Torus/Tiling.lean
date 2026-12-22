@@ -1,4 +1,9 @@
-import Torus.Lattice
+module
+
+public import Torus.Lattice
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Half-open grid tiling, also used to average an independent grid phase. -/
 

@@ -1,5 +1,10 @@
-import Torus.MarkLimit
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Torus.MarkLimit
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A bounded observation is insensitive to the last incomplete
 time interval. This also applies when the cost power exceeds one. -/

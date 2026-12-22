@@ -1,5 +1,10 @@
-import Torus.TimeScale
-import Torus.Tiling
+module
+
+public import Torus.TimeScale
+public import Torus.Tiling
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Actual moments of the blown-up torus occupation over a fixed time
 interval. The time budget in the enlarged torus is L² times the original

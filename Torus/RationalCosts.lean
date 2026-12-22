@@ -1,5 +1,10 @@
-import Torus.FiniteScales
-import Torus.Shell
+module
+
+public import Torus.FiniteScales
+public import Torus.Shell
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Estimates at one fixed rational radius at a time suffice for both upper bounds. -/
 

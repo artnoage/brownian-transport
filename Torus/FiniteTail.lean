@@ -1,4 +1,9 @@
-import Torus.TailPower
+module
+
+public import Torus.TailPower
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The finite-time power rule follows by cutting the integrand off
 at a fixed upper endpoint. -/

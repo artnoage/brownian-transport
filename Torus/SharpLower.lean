@@ -1,5 +1,10 @@
-import Torus.BallToField
-import Torus.LowerTime
+module
+
+public import Torus.BallToField
+public import Torus.LowerTime
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The limiting torus field supplies a competitor at the full real-time
 lower limit. The only hypothesis in the resulting lower comparison with

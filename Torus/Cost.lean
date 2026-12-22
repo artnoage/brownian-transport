@@ -1,5 +1,10 @@
-import Torus.Projection
-import Torus.Cube
+module
+
+public import Torus.Projection
+public import Torus.Cube
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Measurability of the exact transport functional in the problem.
 The boundedness requirement is on the support of the two marginals. -/

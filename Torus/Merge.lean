@@ -1,4 +1,9 @@
-import Torus.Residual
+module
+
+public import Torus.Residual
+public import Torus.Compat
+
+@[expose] public section
 
 /-! One-level merging for `0 < p ≤ 1` (indeed the same scaling proof works
 for all `p > 0`).
@@ -244,13 +249,13 @@ theorem uniformCost_merge_le {ι : Type*} [Fintype ι]
   have hσfst : ∀ i, (σ i).fst = s i • μ.restrict (A i) := by
     intro i
     change (s i • π i).fst = s i • μ.restrict (A i)
-    rw [Measure.fst, Measure.map_smul]
+    rw [Measure.fst, Measure.map_smul _ measurable_fst.aemeasurable]
     change s i • (π i).fst = s i • μ.restrict (A i)
     rw [hπfst i]
   have hσsnd : ∀ i, (σ i).snd = min (cA i) lam • volume.restrict (A i) := by
     intro i
     change (s i • π i).snd = min (cA i) lam • volume.restrict (A i)
-    rw [Measure.snd, Measure.map_smul]
+    rw [Measure.snd, Measure.map_smul _ measurable_snd.aemeasurable]
     change s i • (π i).snd = min (cA i) lam • volume.restrict (A i)
     rw [hπsnd i]
     ext t

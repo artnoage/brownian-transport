@@ -1,5 +1,10 @@
-import Torus.MixError
-import Mathlib.Analysis.Normed.Group.Int
+module
+
+public import Torus.MixError
+public import Mathlib.Analysis.Normed.Group.Int
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Far apart cell observations decorrelate. The first observable may
 be unbounded as long as it is integrable. -/

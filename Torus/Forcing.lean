@@ -1,5 +1,10 @@
-import Torus.AveragedLower
-import Torus.LowerCost
+module
+
+public import Torus.AveragedLower
+public import Torus.LowerCost
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Force a positive cost by catching paths on a time grid. This argument
 does not require convergence in distribution of any random fields. -/

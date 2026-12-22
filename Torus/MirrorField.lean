@@ -1,4 +1,9 @@
-import Torus.ReflectCell
+module
+
+public import Torus.ReflectCell
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Reflection of an encoded field preserves the offset law and reverses
 the shift action. -/
@@ -15,7 +20,6 @@ theorem cellPart_neg {μ : Measure (Vec d)} (hμ : ∀ᵐ x ∂μ, x ∈ interio
     cellPart (μ.map Neg.neg) i = (cellPart μ (-i-1)).map mirrorOffset := by
   have he : Neg.neg ⁻¹' box (embedCell i) 1 =ᵐ[μ] box (embedCell (-i-1)) 1 := by
     filter_upwards [hμ] with x hx
-    apply propext
     change -x ∈ box (embedCell i) 1 ↔ x ∈ box (embedCell (-i-1)) 1
     rw [grid_partition,grid_partition]
     change label (-x) = i ↔ label x = -i-1
@@ -43,7 +47,7 @@ def mirrorField (e : CellSpace d) : CellSpace d :=
   fun i ↦ testCode ((decodeCell (e (-i))).map mirrorOffset)
 
 theorem measurable_mirrorField : Measurable (mirrorField (d := d)) :=
-  measurable_pi_lambda _ fun i ↦ measurable_testCode.comp
+  Measurable.of_eval fun i ↦ measurable_testCode.comp
     ((Measure.measurable_map _ continuous_mirrorOffset.measurable).comp
       (measurable_decodeCell.comp (measurable_pi_apply (-i))))
 

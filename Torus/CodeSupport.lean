@@ -1,5 +1,10 @@
-import Torus.CellSpace
-import Mathlib.Topology.Metrizable.Basic
+module
+
+public import Torus.CellSpace
+public import Mathlib.Topology.Metrizable.Basic
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

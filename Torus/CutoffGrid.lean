@@ -1,4 +1,9 @@
-import Torus.CutoffMass
+module
+
+public import Torus.CutoffMass
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A choice of the residual grid independent of the side of the cube. -/
 

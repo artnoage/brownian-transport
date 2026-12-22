@@ -1,4 +1,9 @@
-import Torus.RowCorrection
+module
+
+public import Torus.RowCorrection
+public import Torus.Compat
+
+@[expose] public section
 
 /-! No rate depending on the grid size is needed for the cutoff averages. -/
 

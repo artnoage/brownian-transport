@@ -1,5 +1,10 @@
-import Torus.MeanMerge
-import Torus.Price
+module
+
+public import Torus.MeanMerge
+public import Torus.Price
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Scale induction with an additive cost allowance on the pieces. The
 allowance can represent the coarse-cell cost and a boundary term. -/

@@ -1,4 +1,9 @@
-import Torus.GridSize
+module
+
+public import Torus.GridSize
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

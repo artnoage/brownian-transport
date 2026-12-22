@@ -1,5 +1,10 @@
-import Torus.CellMixing
-import Torus.GreenSeparation
+module
+
+public import Torus.CellMixing
+public import Torus.GreenSeparation
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Mixing for the unique common local law of the two domains. -/
 

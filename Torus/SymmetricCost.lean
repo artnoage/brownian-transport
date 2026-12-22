@@ -1,5 +1,10 @@
-import Torus.SymmetricJumps
-import Torus.Higher
+module
+
+public import Torus.SymmetricJumps
+public import Torus.Higher
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A stationary competitor with an exactly symmetric jump law and
 exactly the same expected p-th power cost. -/

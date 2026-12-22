@@ -1,6 +1,11 @@
-import Torus.OrbitLaw
-import Torus.Variance
-import Torus.SampleEdges
+module
+
+public import Torus.OrbitLaw
+public import Torus.Variance
+public import Torus.SampleEdges
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Finite ball window and cell second moments

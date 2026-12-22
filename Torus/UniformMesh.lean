@@ -1,5 +1,10 @@
-import Torus.UniformWindows
-import Torus.BallMeshLaw
+module
+
+public import Torus.UniformWindows
+public import Torus.BallMeshLaw
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Fix a mesh on a reference box. One law controls the expected
 mesh cost for every sample and every translate contained in the ball. -/

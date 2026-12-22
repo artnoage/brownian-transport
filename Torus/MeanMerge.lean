@@ -1,5 +1,10 @@
-import Torus.PartitionLaw
-import Torus.LocalMerge
+module
+
+public import Torus.PartitionLaw
+public import Torus.LocalMerge
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Merging arbitrary pieces in expectation, with the geometric bound
 for the cost of the coarsest transport step. -/

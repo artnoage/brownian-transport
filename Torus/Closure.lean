@@ -1,5 +1,10 @@
-import Torus.StationaryMass
-import Torus.Assembly
+module
+
+public import Torus.StationaryMass
+public import Torus.Assembly
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Reduction from weak limits with finite energy. In the concave range the stationary
 repair is discharged in Lean. In the convex range the source correction is still needed. -/

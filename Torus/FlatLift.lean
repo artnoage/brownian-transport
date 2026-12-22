@@ -1,4 +1,9 @@
-import Torus.Intensity
+module
+
+public import Torus.Intensity
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A measurable integer lift of a torus edge, with the exact periodic distance.
 Ties at one half are resolved by keeping the zero shift. -/
@@ -41,7 +46,7 @@ theorem measurable_shiftOne : Measurable shiftOne := by
 
 theorem measurable_shortestLift : Measurable (shortestLift (d := d)) := by
   have he : Measurable (embedCell (d := d)) := measurable_of_countable _
-  exact measurable_fst.add (he.comp (measurable_pi_lambda _ fun j ↦
+  exact measurable_fst.add (he.comp (Measurable.of_eval fun j ↦
     measurable_shiftOne.comp (((measurable_pi_apply j).comp measurable_snd).sub
       ((measurable_pi_apply j).comp measurable_fst))))
 
@@ -64,7 +69,7 @@ theorem frac_mem (x : Vec d) : frac x ∈ fundamentalCube d :=
   fun j ↦ ⟨Int.fract_nonneg (x j), Int.fract_lt_one (x j)⟩
 
 theorem measurable_label : Measurable (label (d := d)) :=
-  measurable_pi_lambda _ fun j ↦ (measurable_pi_apply j).floor
+  Measurable.of_eval fun j ↦ (measurable_pi_apply j).floor
 
 theorem measurable_frac : Measurable (frac (d := d)) := by
   unfold frac

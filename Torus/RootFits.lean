@@ -1,4 +1,9 @@
-import Torus.TorusCode
+module
+
+public import Torus.TorusCode
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Any fixed collection of cells around an interior point eventually
 lies inside the ball. We allow arbitrary lattice offsets of the root. -/

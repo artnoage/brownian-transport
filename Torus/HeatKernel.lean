@@ -1,6 +1,11 @@
-import Torus.Increments
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import Torus.Increments
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -563,7 +568,7 @@ theorem singleOccupation_second_moment_eq (hS : BrownianSample P W Y μ) (i : �
     refine Filter.Eventually.mono (compl_mem_ae_iff.mpr hdiag) ?_
     intro p hp
     have hne : p.1 ≠ p.2 := hp
-    exact propext ⟨le_of_lt, fun hle => lt_of_le_of_ne hle hne⟩
+    exact (⟨le_of_lt, fun hle => lt_of_le_of_ne hle hne⟩ : p.1 < p.2 ↔ p.1 ≤ p.2)
   rw [hswap_eq, ← two_mul]
   congr 1
   rw [← lintegral_indicator hU_meas, lintegral_prod _ (hG_meas.indicator hU_meas).aemeasurable]
@@ -640,7 +645,7 @@ theorem singleOccupation_second_moment_eq (hS : BrownianSample P W Y μ) (i : �
   have hSfin_μ : SFinite μ := by
     have hY_prob : IsProbabilityMeasure μ := by
       rw [← (hS.2.2.2.1 0).2]
-      exact Measure.isProbabilityMeasure_map (hS.2.2.2.1 0).1
+      exact SharpTorus.isProbabilityMeasure_map (hS.2.2.2.1 0).1
     infer_instance
   rw [← lintegral_prod _ hinner_meas.aemeasurable,
     lintegral_prod_symm' (μ := μ0) (ν := μ.prod (heatMeasure d s.toNNReal)) _ hinner_meas]

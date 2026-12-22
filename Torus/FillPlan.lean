@@ -1,4 +1,9 @@
-import Torus.InteriorWeight
+module
+
+public import Torus.InteriorWeight
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Add an optimal residual transport to a given subplan and charge only the
 mass of the final deficit at the diameter rate. -/

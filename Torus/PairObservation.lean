@@ -1,5 +1,10 @@
-import Torus.PairCode
-import Torus.UniqueField
+module
+
+public import Torus.PairCode
+public import Torus.UniqueField
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Expectations of products of two translated finite observations. -/
 

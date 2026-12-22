@@ -1,7 +1,12 @@
-import Torus.TorusRenewal
-import Torus.TorusPath
-import Torus.WindowTests
-import Torus.IntegerCells
+module
+
+public import Torus.TorusRenewal
+public import Torus.TorusPath
+public import Torus.WindowTests
+public import Torus.IntegerCells
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

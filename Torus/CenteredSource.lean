@@ -1,4 +1,9 @@
-import Torus.CutSource
+module
+
+public import Torus.CutSource
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Control a spatially centered source by two errors, before and after
 averaging on a grid. The arbitrary constant drops out of both estimates. -/

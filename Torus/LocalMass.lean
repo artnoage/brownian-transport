@@ -1,4 +1,9 @@
-import Torus.HeatKernel
+module
+
+public import Torus.HeatKernel
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Almost-Sure Finiteness of Local Ball and Torus Occupation Masses
@@ -109,7 +114,7 @@ lemma lintegral_singleOccupation_apply_le_of_volume_le (hd : 3 ≤ d)
   have : IsProbabilityMeasure P := brownianSample_isProbabilityMeasure hS
   have hμ_prob : IsProbabilityMeasure μ := by
     rw [← (hS.2.2.2.1 0).2]
-    exact Measure.isProbabilityMeasure_map (hS.2.2.2.1 0).1
+    exact SharpTorus.isProbabilityMeasure_map (hS.2.2.2.1 0).1
   have hind : Measurable (A.indicator (1 : Vec d → ℝ≥0∞)) := measurable_const.indicator hA
   have h1 : ∀ ω, Measure.map (path W Y i ω) (volume.restrict (Set.Ici (0 : ℝ))) A =
       ∫⁻ x, A.indicator (1 : Vec d → ℝ≥0∞) x

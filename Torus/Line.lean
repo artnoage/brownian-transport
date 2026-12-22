@@ -1,5 +1,10 @@
-import Torus.Problem
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Torus.Problem
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

@@ -1,4 +1,9 @@
-import Torus.ScaleBound
+module
+
+public import Torus.ScaleBound
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Additive cost allowance for interior volume and a boundary set.
 

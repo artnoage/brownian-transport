@@ -1,4 +1,9 @@
-import Torus.Expected
+module
+
+public import Torus.Expected
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Exact transport scaling with the Brownian mass factor L². -/
 
@@ -15,7 +20,7 @@ def blowUp (L : ℝ) (μ : Measure (Vec d)) : Measure (Vec d) :=
 
 theorem undo_blowUp (hL : 0 < L) (μ : Measure (Vec d)) : blowUp L⁻¹ (blowUp L μ) = μ := by
   unfold blowUp
-  rw [Measure.map_smul, Measure.map_map (measurable_const_smul L⁻¹) (measurable_const_smul L),
+  rw [Measure.map_smul _ (measurable_const_smul L⁻¹).aemeasurable, Measure.map_map (measurable_const_smul L⁻¹) (measurable_const_smul L),
     smul_smul, ← ENNReal.ofReal_mul (sq_nonneg _), inv_pow,
     inv_mul_cancel₀ (sq_pos_of_pos hL).ne', ENNReal.ofReal_one, one_smul]
   simp [Function.comp_def, hL.ne']
@@ -44,11 +49,11 @@ theorem transport_blowUp_le [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hL : 0 < 
   have hf : Measurable f := (measurable_fst.const_smul L).prodMk (measurable_snd.const_smul L)
   let ξ := ENNReal.ofReal (L^2) • π.map f
   have hs : ξ.map Prod.fst = blowUp L μ := by
-    rw [show ξ = _ from rfl, Measure.map_smul, Measure.map_map measurable_fst hf, blowUp,
+    rw [show ξ = _ from rfl, Measure.map_smul _ measurable_fst.aemeasurable, Measure.map_map measurable_fst hf, blowUp,
       ← hπ, Measure.map_map (measurable_const_smul L) measurable_fst]
     rfl
   have hd : ξ.map Prod.snd = blowUp L ν := by
-    rw [show ξ = _ from rfl, Measure.map_smul, Measure.map_map measurable_snd hf, blowUp,
+    rw [show ξ = _ from rfl, Measure.map_smul _ measurable_snd.aemeasurable, Measure.map_map measurable_snd hf, blowUp,
       ← hπ', Measure.map_map (measurable_const_smul L) measurable_snd]
     rfl
   rw [div_le_iff₀ (Real.rpow_pos_of_pos hL _)]

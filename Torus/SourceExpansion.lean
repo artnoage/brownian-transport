@@ -1,6 +1,11 @@
-import Torus.BoxDrift
-import Torus.EndpointPay
-import Torus.IncomingCharge
+module
+
+public import Torus.BoxDrift
+public import Torus.EndpointPay
+public import Torus.IncomingCharge
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Scaled cutoff differences on physical boxes.
 
@@ -115,7 +120,7 @@ lemma setIntegral_glued_bounded_eq_sum {κ : CellRows d} [IsMarkovKernel κ]
   rw [integral_finsetSum_measure]
   intro i _hi
   have hprob : IsProbabilityMeasure ((κ (cellShift i e)).map (cellPairAt t i)) :=
-    Measure.isProbabilityMeasure_map (measurable_pairAt_subtype t i).aemeasurable
+    SharpTorus.isProbabilityMeasure_map (measurable_pairAt_subtype t i).aemeasurable
   have hfin : IsFiniteMeasure ((κ (cellShift i e)).map (cellPairAt t i)) :=
     ⟨by rw [hprob.measure_univ]; simp⟩
   exact (int_bdd_real (f := F)
@@ -268,7 +273,7 @@ lemma sourceExpansionIntegral_abs_le {R : ProbabilityMeasure (CellSpace d)}
       refine Finset.sum_le_sum fun i _hi => ?_
       let μ := (κ (cellShift i e)).map (cellPairAt t i)
       have hprob : IsProbabilityMeasure μ :=
-        Measure.isProbabilityMeasure_map (measurable_pairAt_subtype t i).aemeasurable
+        SharpTorus.isProbabilityMeasure_map (measurable_pairAt_subtype t i).aemeasurable
       have hfin : IsFiniteMeasure μ :=
         ⟨by rw [hprob.measure_univ]; simp⟩
       have hsfin : μ (targetBox (L • c) (L / a)) < (⊤ : ℝ≥0∞) :=
@@ -1995,8 +2000,8 @@ lemma normalized_setIntegral_abs_rpow_le {μ : Measure (Vec d × Vec d)}
   let ν : Measure (Vec d × Vec d) := c⁻¹ • (μ.restrict S)
   have hprob : IsProbabilityMeasure ν := by
     constructor
-    dsimp [ν]
-    rw [Measure.restrict_apply_univ, hmassE]
+    dsimp only [ν]
+    rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply_univ, hmassE]
     exact ENNReal.inv_mul_cancel hc_pos hc_top
   have hcinv_top : c⁻¹ ≠ (⊤ : ℝ≥0∞) := by
     rw [ENNReal.inv_ne_top]
@@ -2456,7 +2461,7 @@ lemma ae_integrable_edgeCutoffDifference {R : ProbabilityMeasure (CellSpace d)}
         (((κ (cellShift i e)).map (cellPairAt t i)).restrict S) := by
     intro i _hi
     have hprob : IsProbabilityMeasure ((κ (cellShift i e)).map (cellPairAt t i)) :=
-      Measure.isProbabilityMeasure_map (measurable_pairAt_subtype t i).aemeasurable
+      SharpTorus.isProbabilityMeasure_map (measurable_pairAt_subtype t i).aemeasurable
     have hfin : IsFiniteMeasure ((κ (cellShift i e)).map (cellPairAt t i)) :=
       ⟨by rw [hprob.measure_univ]; simp⟩
     have hfinRestr : IsFiniteMeasure

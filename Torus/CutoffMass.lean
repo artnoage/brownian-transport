@@ -1,4 +1,9 @@
-import Torus.BoxCutoff
+module
+
+public import Torus.BoxCutoff
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The cutoff is constant on a concentric cube that fills the unit box in the limit. -/
 

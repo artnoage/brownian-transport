@@ -1,6 +1,11 @@
-import Torus.LocalLimit
-import Torus.ChainCoeff
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Torus.LocalLimit
+public import Torus.ChainCoeff
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -751,7 +756,7 @@ private lemma stronglyMeasurable_torusTailMeas {d : ℕ} (L : ℝ) (W : Set (Vec
       have hker := measurable_torusKernelMeas_comp L hq1 hq2
       have hq3 : Measurable (fun q : ((Fin (j + 1) → ℝ) × Vec d) × Vec d =>
           (fun i : Fin j => q.1.1 i.succ)) :=
-        measurable_pi_lambda _ fun i =>
+        Measurable.of_eval fun i =>
           (measurable_pi_apply i.succ).comp (measurable_fst.comp measurable_fst)
       have htail : Measurable (fun q : ((Fin (j + 1) → ℝ) × Vec d) × Vec d =>
           torusTailMeas d L W V j (fun i => q.1.1 i.succ) q.2) :=
@@ -816,7 +821,7 @@ lemma stronglyMeasurable_freeTailReal_joint {d : ℕ} (W : Set (Vec d))
       have hker := measurable_heatKernelReal_uncurry_comp hq1 hq2
       have hq3 : Measurable (fun q : ((Fin (j + 1) → ℝ) × Vec d) × Vec d =>
           (fun i : Fin j => q.1.1 i.succ)) :=
-        measurable_pi_lambda _ fun i =>
+        Measurable.of_eval fun i =>
           (measurable_pi_apply i.succ).comp (measurable_fst.comp measurable_fst)
       have htail : Measurable (fun q : ((Fin (j + 1) → ℝ) × Vec d) × Vec d =>
           freeTailReal d W V j (fun i => (q.1.1 i.succ).toNNReal) q.2) :=
@@ -890,7 +895,7 @@ theorem integrableOn_prod_torusGapBound {d : ℕ} (hd : 3 ≤ d) {R B : ℝ}
     calc
       ∏ _i : Fin j, ∫⁻ t : ℝ in Set.Ioi (0 : ℝ), ENNReal.ofReal (torusGapBound d R B t)
           ≤ ∏ _i : Fin j, ENNReal.ofReal (gapIntBound d R B) :=
-            Finset.prod_le_prod' fun _ _ => h1_lint
+            Finset.prod_le_prod fun _ _ => h1_lint
       _ = (ENNReal.ofReal (gapIntBound d R B)) ^ j := by simp
       _ = ENNReal.ofReal ((gapIntBound d R B) ^ j) :=
             (ENNReal.ofReal_pow (gapIntBound_nonneg hd hB) j).symm

@@ -1,7 +1,12 @@
-import Torus.FiniteMarks
-import Torus.FieldLimit
-import Torus.WeightedLimit
-import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+module
+
+public import Torus.FiniteMarks
+public import Torus.FieldLimit
+public import Torus.WeightedLimit
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Weak limits of the two ends of the observed optimal transport.
 The field need only converge along the chosen sequence of side lengths. -/

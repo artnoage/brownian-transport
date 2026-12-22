@@ -1,4 +1,9 @@
-import Torus.CellSpace
+module
+
+public import Torus.CellSpace
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Approximate a continuous observable of a countable array by an observable
 of a finite real vector. The intervening truncation extends to the entire

@@ -1,4 +1,9 @@
-import Torus.CenteredSource
+module
+
+public import Torus.CenteredSource
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Scale-normalized errors expressed only through the original plan. -/
 

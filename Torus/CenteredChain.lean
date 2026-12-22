@@ -1,5 +1,10 @@
-import Torus.ChainMix
-import Torus.ChainBound
+module
+
+public import Torus.ChainMix
+public import Torus.ChainBound
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Centering removes the linear term in the exponential moment formula.
 All identities use just the coefficients through the requested degree. -/

@@ -1,5 +1,10 @@
-import Torus.CenteredChain
-import Torus.Cube
+module
+
+public import Torus.CenteredChain
+public import Torus.Cube
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Uniform centered moments at the variance scale for any observation
 with the field moment formula, supported on a set of volume at most r^d. -/

@@ -1,5 +1,10 @@
-import Torus.AverageCorrection
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import Torus.AverageCorrection
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Explicit smooth interior cutoffs with height and clearance controlled by δ. -/
 
@@ -27,7 +32,7 @@ theorem faceFactor_le (δ t : ℝ) : faceFactor δ t ≤ 1 :=
 
 theorem innerCutoff_smooth (d : ℕ) (δ : ℝ) : ContDiff ℝ ∞ (innerCutoff d δ) := by
   refine contDiff_const.mul (contDiff_prod (f := fun i (x : Vec d) ↦ faceFactor δ (x i)) fun i _ ↦ ?_)
-  have ha : ContDiff ℝ ∞ (fun x : Vec d ↦ x i) := contDiff_apply ℝ ℝ i
+  have ha : ContDiff ℝ ∞ (fun x : Vec d ↦ x i) := contDiff_apply ℝ (fun _ : Fin d ↦ ℝ) i
   exact (Real.smoothTransition.contDiff.comp ((ha.sub contDiff_const).div_const δ)).mul
     (Real.smoothTransition.contDiff.comp ((contDiff_const.sub ha).div_const δ))
 
@@ -35,7 +40,7 @@ theorem innerCutoff_bounds (_hδ : 0 < δ) (hu : δ < 1) (x : Vec d) :
     0 ≤ innerCutoff d δ x ∧ innerCutoff d δ x ≤ 1-δ := by
   have hh : 0 ≤ 1-δ := sub_nonneg.mpr hu.le
   exact ⟨mul_nonneg hh (Finset.prod_nonneg fun _ _ ↦ faceFactor_nonneg _ _),
-    mul_le_of_le_one_right hh (Finset.prod_le_one (fun _ _ ↦ faceFactor_nonneg _ _)
+    mul_le_of_le_one_right hh (Finset.prod_le_one₀ (fun _ _ ↦ faceFactor_nonneg _ _)
       (fun _ _ ↦ faceFactor_le _ _))⟩
 
 theorem innerCutoff_mem (hδ : 0 < δ) {x : Vec d} (hx : innerCutoff d δ x ≠ 0)

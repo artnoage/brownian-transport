@@ -1,5 +1,10 @@
-import Torus.GridCancellation
-import Torus.BallLargePower
+module
+
+public import Torus.GridCancellation
+public import Torus.BallLargePower
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The two finite models at every admissible power, and the explicit
 common constant once the field correction is available. -/

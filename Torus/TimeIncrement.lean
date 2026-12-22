@@ -1,4 +1,9 @@
-import Torus.Comparison
+module
+
+public import Torus.Comparison
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A one-sided bound on the unnormalized torus expectation. An old
 optimal plan remains a subplan after the occupation horizon increases. -/
@@ -40,7 +45,7 @@ theorem torusMean_step (h : BrownianSample P W Y (phase d)) (hp : 0 < p)
   have hsν : ν A = ENNReal.ofReal S := torusOccupation_fundamentalCube W Y S ω (hω 0)
   have hle : ν ≤ μ := by
     have hm : Measurable (fun (t : ℝ) j => Int.fract (path W Y 0 ω t j)) :=
-      measurable_pi_lambda _ fun j ↦ measurable_fract.comp
+      Measurable.of_eval fun j ↦ measurable_fract.comp
         (measurable_const.add ((hω 0 j).measurable.comp continuous_real_toNNReal.measurable))
     refine Measure.le_iff.mpr fun B hB ↦ ?_
     dsimp only [ν, μ, torusOccupation]

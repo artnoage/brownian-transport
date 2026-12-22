@@ -1,4 +1,9 @@
-import Torus.RationalGrid
+module
+
+public import Torus.RationalGrid
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Local hypotheses on a countable set of side lengths. Each test is for
 one fixed side, with its own threshold in the sample size. -/

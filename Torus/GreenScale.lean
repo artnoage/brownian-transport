@@ -1,5 +1,10 @@
-import Torus.FreeChain
-import Torus.Intensity
+module
+
+public import Torus.FreeChain
+public import Torus.Intensity
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Exact Green potential and scaling, including the equilibrium entrance law. -/
 

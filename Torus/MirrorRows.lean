@@ -1,4 +1,9 @@
-import Torus.MidRows
+module
+
+public import Torus.MidRows
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Reflection reverses every displacement. The arrival identity follows
 by reversing the index of the incoming edge sum. -/
@@ -37,7 +42,7 @@ theorem mirrorRows_apply (κ : CellRows d) (e : CellSpace d) :
 
 instance isMarkovKernel_mirrorRows (κ : CellRows d) [IsMarkovKernel κ] :
     IsMarkovKernel (mirrorRows κ) :=
-  ⟨fun e ↦ Measure.isProbabilityMeasure_map (μ := κ (mirrorField e))
+  ⟨fun e ↦ SharpTorus.isProbabilityMeasure_map (μ := κ (mirrorField e))
     measurable_mirrorEdge.aemeasurable⟩
 
 theorem mirrorRows_fst (κ : CellRows d) (e : CellSpace d) :

@@ -1,4 +1,9 @@
-import Torus.Tests
+module
+
+public import Torus.Tests
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Compactness gives a measurable test for the existence of a bounded-cost
 coupling with specified marginals. No measurable selection theorem is used. -/

@@ -1,5 +1,10 @@
-import Torus.Weak
-import Mathlib.MeasureTheory.Measure.GiryMonad
+module
+
+public import Torus.Weak
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A countable vector of weakly continuous tests, measurable for the Giry
 sigma algebra, which determines a finite measure. -/
@@ -45,7 +50,7 @@ def testCode (μ : Measure X) : Finset (countableBasis X) → ℕ → ℝ≥0∞
   fun s n ↦ ∫⁻ x, testFun s n x ∂μ
 
 theorem measurable_testCode : Measurable (testCode (X := X)) := by
-  refine measurable_pi_lambda _ fun s ↦ measurable_pi_lambda _ fun n ↦ ?_
+  refine Measurable.of_eval fun s ↦ Measurable.of_eval fun n ↦ ?_
   exact Measure.measurable_lintegral (testFun s n).continuous.measurable.coe_nnreal_ennreal
 
 theorem continuous_testCode : Continuous (fun μ : FiniteMeasure X ↦ testCode (μ : Measure X)) :=

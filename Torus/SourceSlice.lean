@@ -1,5 +1,10 @@
-import Torus.Remaining
-import Torus.RowDrift
+module
+
+public import Torus.Remaining
+public import Torus.RowDrift
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Disintegration in a finite source box. All the constructions in this
 file are for a fixed plan. The order of each edge is (occupation, uniform). -/

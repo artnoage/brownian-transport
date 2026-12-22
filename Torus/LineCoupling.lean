@@ -1,6 +1,11 @@
-import Torus.Transport
-import Torus.LinePush
-import Torus.LineReference
+module
+
+public import Torus.Transport
+public import Torus.LinePush
+public import Torus.LineReference
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

@@ -1,4 +1,9 @@
-import Torus.WindowTests
+module
+
+public import Torus.WindowTests
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A joint limiting law for finite lists of admissible tests on the
 scaled ball. Uniqueness concerns the moment problem itself, so the limit
@@ -34,7 +39,7 @@ theorem IsWindowLimit.unique {Q R : ProbabilityMeasure (Fin m → ℝ)}
 def ballWindowLaw (hS : BrownianSample P W Y (ballInitial d))
     (h : WindowTests F) (n : ℕ) (a : Vec d) : ProbabilityMeasure (Fin m → ℝ) :=
   have : IsProbabilityMeasure P := brownianSample_isProbabilityMeasure hS
-  ⟨P.map (ballVector W Y F n a), Measure.isProbabilityMeasure_map (aemeasurable_ballVector hS h n a)⟩
+  ⟨P.map (ballVector W Y F n a), SharpTorus.isProbabilityMeasure_map (aemeasurable_ballVector hS h n a)⟩
 
 theorem ballWindowLaw_nonneg (hS : BrownianSample P W Y (ballInitial d))
     (h : WindowTests F) (n : ℕ) (a : Vec d) :

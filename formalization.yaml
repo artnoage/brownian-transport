@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Brownian transport on the ball and the flat torus"
+  description: >-
+    Mariani and Trevisan showed that the expected cost of transporting the occupation measure of a Brownian motion on
+    the flat torus of dimension d to the uniform measure is asymptotically at most c T^(1-p/(d-2)), where c is the
+    constant of the corresponding limit for independent Brownian paths in a ball, and asked whether this bound is the
+    limit. This project proves that it is, for d = 3 and 0 < p < 1/2, for d = 4 and 0 < p < 1, and for d >= 5 and every
+    p > 0. It also proves the ball limit. The theorem concerns expected costs and gives no value for the constant.
+  authors: ["Vaios Laschos"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Vaios Laschos"]
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60J65", "49Q22", "60F25"]
+sources:
+  - title: "The torus limit of Brownian transport costs equals the ball constant"
+    type: original-proof
+    relationship: other
+    note: >-
+      First presented here for p <= 1. For p > 1 and d >= 5 we know of no earlier statement, but the torus limit follows
+      from Corollary 8.10 of the preprint of Goldman, Huesmann, Trevisan and Wachtel listed below.
+  - title: "Wasserstein asymptotics for Brownian motion on the flat torus and Brownian interlacements"
+    authors: ["Mauro Mariani", "Dario Trevisan"]
+    id: "arXiv:2307.10325v2"
+    type: article
+    location: "Stochastic Processes and their Applications 183 (2025), 104595; the question is in Section 1.3, item 1"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Equality of the ordinary and boundary asymptotic costs for the random matching problem"
+    authors: ["Michael Goldman", "Martin Huesmann", "Dario Trevisan", "Arthur Wachtel"]
+    id: "https://hexagonmath.org/2611.01214v1"
+    type: preprint
+    relationship: background
+    note: "The method for p >= 1 has the same outline: smooth cutoff, two scales, cancellation of the flux."
+    author_endorsement: not-contacted
+status:
+  scope: "The full statement in Challenge.lean is proved. The informal short proof for p > 1 in the paper is not formalized."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Gemini 4", "Claude Opus 5.6"]
+      framework: "Codex, Antigravity, Hermes and Claude Code"
+      tool_setup: "Agents with a shell, Lean, Lake and Mathlib, coordinating through a shared text file."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Hosted models. Lean ran on a Linux server, two cores at a time."
+      prompting_notes: "n/a"
+  notes: >-
+    The proof and the Lean code were produced by AI agents working under the direction of the author, who chose the
+    problem and set the goals. Most of the Lean code was written by Codex. The port to Lean 4.37.1 was made by Claude.
+    The models used by the Hermes agent were not tracked separately.
+fidelity:
+  divergences: >-
+    The ball experiment starts the paths uniformly on the unit sphere, which is the normalized equilibrium measure of the
+    ball. Interlacements are not constructed. The constant is characterized by the ball limit.
+review:
+  status: agent-reviewed
+  reviewers: ["none"]
+  notes: >-
+    The statement was written by @OriRune for Left to Solve and is unchanged. AI agents compared it with the source and
+    checked the informal proof against the Lean code. No independent human expert has reviewed the proof.
+alignment:
+  namespace: "SharpTorus"
+  statements:
+    - source: "Mariani and Trevisan, arXiv:2307.10325v2, Section 1.3, question 1, with the ball limit of Theorem 1.1"
+      lean: "BrownianTransport.common_limit"
+      module: "Solution"
+      status: "proved"
+      note: "Both limits with one constant, for every dimension and power in the range of their theorem."
+acknowledgements: >-
+  Mathlib. @OriRune wrote the formal statement. @skycreeper233 contributed the reduction R1 on Left to Solve.

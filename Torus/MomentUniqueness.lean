@@ -1,9 +1,14 @@
-import Torus.Weak
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+module
+
+public import Torus.Weak
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -280,7 +285,7 @@ lemma continuous_expCompact (m : ℕ) : Continuous (expCompact (m := m)) := by
     (continuous_neg.comp (continuous_const.max (continuous_apply i)))
 
 lemma measurable_expCompactInv (m : ℕ) : Measurable (expCompactInv (m := m)) := by
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   exact (Real.measurable_log.comp (measurable_subtype_coe.comp (measurable_pi_apply i))).neg
 
 lemma expCompactInv_expCompact {m : ℕ} {x : Fin m → ℝ} (hx : ∀ i : Fin m, 0 ≤ x i) :
@@ -292,7 +297,7 @@ lemma expCompactInv_expCompact {m : ℕ} {x : Fin m → ℝ} (hx : ∀ i : Fin m
 def cubeMonomial {m : ℕ} (c : Fin m → ℕ) : C(ExpCube m, ℝ) :=
   ⟨fun y => ∏ i : Fin m, (y i : ℝ) ^ (c i),
     continuous_finsetProd Finset.univ fun i _ =>
-      (continuous_subtype_val.comp (continuous_apply i)).pow (c i)⟩
+      (continuous_subtypeVal.comp (continuous_apply i)).pow (c i)⟩
 
 lemma cubeMonomial_zero (m : ℕ) : cubeMonomial (0 : Fin m → ℕ) = 1 := by
   ext y
@@ -492,7 +497,7 @@ theorem measure_eq_of_factorial_moments {m : ℕ} {μ ν : Measure (Fin m → �
       have hterm : ∀ i : Fin m, (Real.exp (-max 0 (x i))) ^ (c i) =
           Real.exp (-((c i : ℝ) * x i)) := by
         intro i
-        rw [max_eq_right (hx i), ← Real.exp_nat_mul]
+        rw [max_eq_right (hx i), ← Real.exp_natCast_mul]
         congr 1; ring
       simp_rw [hterm, ← Real.exp_sum]
       congr 1

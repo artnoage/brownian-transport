@@ -1,6 +1,11 @@
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.MeanInequalitiesPow
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Boundary loss at a fixed displacement law. No first moment is assumed for concave powers. -/
 

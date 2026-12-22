@@ -1,5 +1,10 @@
-import Torus.SelectedField
-import Torus.DiscreteComparison
+module
+
+public import Torus.SelectedField
+public import Torus.DiscreteComparison
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Local sufficient conditions for the original common limit below power one.
 All torus lower bounds are supplied by the selected field. The torus needs

@@ -1,4 +1,9 @@
-import Torus.MirrorField
+module
+
+public import Torus.MirrorField
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Continuity of reflection on the valid part of the compact coding
 space and passage to the limit under that support condition. -/
@@ -49,18 +54,18 @@ theorem tendsto_on_validFields {Q : ℕ → ProbabilityMeasure (CellSpace d)}
     (hQ : Tendsto Q atTop (𝓝 R))
     (hv : ∀ n, ∀ᵐ e ∂(Q n : Measure (CellSpace d)), e ∈ validFields d)
     (hu : ∀ᵐ e ∂(R : Measure (CellSpace d)), e ∈ validFields d) :
-    Tendsto (fun n ↦ (Q n).map hm.aemeasurable) atTop (𝓝 (R.map hm.aemeasurable)) := by
+    Tendsto (fun n ↦ (Q n).map f) atTop (𝓝 (R.map f)) := by
   refine MeasureTheory.tendsto_of_forall_isOpen_le_liminf_nat' ?_
   intro G hG
   obtain ⟨U,hU,he⟩ := continuousOn_iff'.mp hc G hG
   have ha (S : ProbabilityMeasure (CellSpace d))
       (hs : ∀ᵐ e ∂(S : Measure (CellSpace d)), e ∈ validFields d) :
-      (S.map hm.aemeasurable : Measure (CellSpace d)) G = (S : Measure (CellSpace d)) U := by
+      (S.map f : Measure (CellSpace d)) G = (S : Measure (CellSpace d)) U := by
     have hz : (S : Measure (CellSpace d)) (validFields d)ᶜ = 0 := ae_iff.mp hs
     rw [ProbabilityMeasure.map_apply' S hm.aemeasurable hG.measurableSet,
       ← measure_inter_conull hz, he,measure_inter_conull hz]
   rw [ha R hu]
-  have hb : (fun n ↦ ((Q n).map hm.aemeasurable : Measure (CellSpace d)) G) =
+  have hb : (fun n ↦ ((Q n).map f : Measure (CellSpace d)) G) =
       fun n ↦ (Q n : Measure (CellSpace d)) U := funext fun n ↦ ha (Q n) (hv n)
   rw [hb]
   exact ProbabilityMeasure.le_liminf_measure_open_of_tendsto hQ hU

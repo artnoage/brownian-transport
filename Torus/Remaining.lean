@@ -1,5 +1,10 @@
-import Torus.AllTorus
-import Torus.WeightedBlock
+module
+
+public import Torus.AllTorus
+public import Torus.WeightedBlock
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The two remaining estimates. The periodic tower has been proved
 for all powers. The correction need only treat symmetric displacements. -/

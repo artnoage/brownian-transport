@@ -1,4 +1,9 @@
-import Torus.Lattice
+module
+
+public import Torus.Lattice
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Compactness and disintegration of marked transport plans in one theorem. -/
 
@@ -28,8 +33,8 @@ theorem extract_rows
     (θ : ℕ → ProbabilityMeasure (E × K × Grid d × K))
     (σ δ : ProbabilityMeasure (E × K))
     (hσ : (σ : Measure (E × K)) = P.prod u) (hδ : (δ : Measure (E × K)) = P ⊗ₘ ν)
-    (hs : Tendsto (fun i ↦ (θ i).map measurable_origin.aemeasurable) atTop (𝓝 σ))
-    (hd : Tendsto (fun i ↦ (θ i).map (continuous_arrival hcont).measurable.aemeasurable)
+    (hs : Tendsto (fun i ↦ (θ i).map origin) atTop (𝓝 σ))
+    (hd : Tendsto (fun i ↦ (θ i).map (arrival τ))
       atTop (𝓝 δ))
     (hb : 0 ≤ b) (hB : Tendsto B atTop (𝓝 b))
     (hi : ∀ i, Integrable (edgeCost a p) (θ i : Measure (E × K × Grid d × K)))

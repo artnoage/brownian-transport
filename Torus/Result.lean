@@ -1,5 +1,10 @@
-import Torus.FixedPrice
-import Torus.SourceCancellation
+module
+
+public import Torus.FixedPrice
+public import Torus.SourceCancellation
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Common sharp asymptotics for Brownian occupation measures.
 The final statement is printed verbatim from the pinned problem. -/

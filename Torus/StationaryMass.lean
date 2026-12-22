@@ -1,6 +1,11 @@
-import Torus.Stationary
-import Mathlib.MeasureTheory.Measure.GiryMonad
-import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+module
+
+public import Torus.Stationary
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Local finiteness and the obstruction to a zero energy stationary plan. -/
 

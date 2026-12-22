@@ -1,5 +1,10 @@
-import Torus.LinePush
-import Mathlib.Analysis.Convex.Integral
+module
+
+public import Torus.LinePush
+public import Mathlib.Analysis.Convex.Integral
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

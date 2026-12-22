@@ -1,4 +1,9 @@
-import Torus.OccupationPower
+module
+
+public import Torus.OccupationPower
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Free heat chains with a time budget. Measurability in the remaining
 time is needed each time a new observation is appended. -/

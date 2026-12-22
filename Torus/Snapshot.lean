@@ -1,5 +1,10 @@
-import Torus.Tubes
-import Torus.Caught
+module
+
+public import Torus.Tubes
+public import Torus.Caught
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Finite covers of all the sampled trajectories. The radius is doubled
 while the centers stay fixed. -/

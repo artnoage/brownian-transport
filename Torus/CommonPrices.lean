@@ -1,5 +1,10 @@
-import Torus.LimitAt
-import Torus.TorusRealWindow
+module
+
+public import Torus.LimitAt
+public import Torus.TorusRealWindow
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The limiting profile is the actual common fixed-side price, for
 arbitrary positive powers, real side lengths and real torus horizons. -/

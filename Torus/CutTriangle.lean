@@ -1,4 +1,9 @@
-import Torus.CutRepair
+module
+
+public import Torus.CutRepair
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Join the sharp main cost and the correction at the level of roots. -/
 

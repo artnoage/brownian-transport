@@ -1,7 +1,12 @@
-import Torus.ChainMix
-import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
-import Torus.BallWindowLaw
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Torus.ChainMix
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+public import Torus.BallWindowLaw
+public import Mathlib.Algebra.BigOperators.Fin
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The limiting moments of two separated observations agree with those
 of independent copies, provided their Green coefficients are additive. -/
@@ -58,7 +63,7 @@ theorem natLinComb_append (c : Fin (m+n) → ℕ) (x : (Fin m → ℝ) × (Fin n
     Function.comp_apply]
 
 def appendLaw (Q : ProbabilityMeasure (Fin m → ℝ)) (S : ProbabilityMeasure (Fin n → ℝ)) :=
-  (Q.prod S).map continuous_appendVectors.measurable.aemeasurable
+  (Q.prod S).map appendVectors
 
 def pairChains (F : Fin m → Vec d → ℝ≥0∞) (G : Fin n → Vec d → ℝ≥0∞) (c : Fin (m+n) → ℕ) :=
   realChain (testSum F (c ∘ Fin.castAdd n)) + realChain (testSum G (c ∘ Fin.natAdd m))

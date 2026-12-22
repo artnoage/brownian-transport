@@ -1,4 +1,9 @@
-import Torus.RationalCosts
+module
+
+public import Torus.RationalCosts
+public import Torus.Compat
+
+@[expose] public section
 
 /-! At the times n^(d-2) the observation scale is exactly n. In particular
 the finite torus is tiled by the same cells that encode its marks. -/

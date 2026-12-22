@@ -1,7 +1,12 @@
-import Torus.BlockCancel
-import Torus.CommonMixing
-import Torus.MirrorRows
-import Mathlib.Analysis.Convex.Integral
+module
+
+public import Torus.BlockCancel
+public import Torus.CommonMixing
+public import Torus.MirrorRows
+public import Mathlib.Analysis.Convex.Integral
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Coordinate drifts of the conditional marked rows and cancellation of their
 block averages.

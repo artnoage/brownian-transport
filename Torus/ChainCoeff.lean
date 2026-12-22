@@ -1,4 +1,9 @@
-import Torus.FreeChain
+module
+
+public import Torus.FreeChain
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The ordered composition sum, indexed by number of blocks and total degree. -/
 

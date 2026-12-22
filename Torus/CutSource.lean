@@ -1,4 +1,9 @@
-import Torus.SourceDensity
+module
+
+public import Torus.SourceDensity
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A density with exactly the target mass. Its matching cost is bounded by
 the retained energy, the residual cost and the long-jump charge. -/

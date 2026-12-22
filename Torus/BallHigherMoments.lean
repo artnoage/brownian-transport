@@ -1,5 +1,10 @@
-import Torus.BallMoments
-import Torus.Variance
+module
+
+public import Torus.BallMoments
+public import Torus.Variance
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -311,7 +316,7 @@ lemma centeredBallChain_inv_le_exp {n : ℕ} (hn : 0 < n) (k : ℕ) :
         ≤ (1 + (k : ℝ) * (n : ℝ)⁻¹) ^ n := h1
     _ ≤ (Real.exp ((k : ℝ) * (n : ℝ)⁻¹)) ^ n :=
           pow_le_pow_left₀ (by positivity) hbase n
-    _ = Real.exp ((n : ℝ) * ((k : ℝ) * (n : ℝ)⁻¹)) := (Real.exp_nat_mul _ n).symm
+    _ = Real.exp ((n : ℝ) * ((k : ℝ) * (n : ℝ)⁻¹)) := (Real.exp_natCast_mul _ _).symm
     _ = Real.exp (k : ℝ) := by
           congr 1
           field_simp [hn_pos.ne']

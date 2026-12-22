@@ -1,4 +1,9 @@
-import Torus.Ticks
+module
+
+public import Torus.Ticks
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Occupation within r of the preceding time-grid point. The loss of mean
 occupation over a horizon H is at most d α H on a grid of spacing α r². -/
@@ -33,7 +38,7 @@ theorem caught_at_time (hS : BrownianSample P W Y μ) (i : ℕ)
   obtain ⟨hs,hst,hδ⟩ := tick_properties (show 0 < α*r^2 by positivity) ht
   let Z (ω) := euclideanNorm (path W Y i ω t - path W Y i ω s)
   have hm (u : ℝ) : AEMeasurable (fun ω ↦ path W Y i ω u) P :=
-    aemeasurable_pi_lambda _ fun j ↦ (((measurable_pi_apply j).comp_aemeasurable
+    AEMeasurable.of_eval fun j ↦ (((measurable_pi_apply j).comp_aemeasurable
       (hS.2.2.2.1 i).1).add (brownianSample_aemeasurable_W_eval hS i j _))
   have hz : AEMeasurable Z P := continuous_euclideanNorm.measurable.comp_aemeasurable
     ((hm t).sub (hm s))

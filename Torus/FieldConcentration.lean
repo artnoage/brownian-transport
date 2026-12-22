@@ -1,5 +1,10 @@
-import Torus.CenteredBound
-import Torus.CommonIntensity
+module
+
+public import Torus.CenteredBound
+public import Torus.CommonIntensity
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The limiting random field has the correct concentration scale for
 the mass of a cube, at every even order. -/

@@ -1,5 +1,10 @@
-import Torus.RealObservations
-import Torus.FieldTransport
+module
+
+public import Torus.RealObservations
+public import Torus.FieldTransport
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Extract a stationary transport at the lower limit of an arbitrary
 bounded sequence of costs, before invoking any boundary repair theorem. -/

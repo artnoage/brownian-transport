@@ -1,5 +1,10 @@
-import Torus.WeightedEven
-import Torus.BallHigherMoments
+module
+
+public import Torus.WeightedEven
+public import Torus.BallHigherMoments
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Estimates for all positive real powers of the centered mass of a
 weighted window, and for its ratio to the deterministic mass. -/

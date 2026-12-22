@@ -1,7 +1,12 @@
-import Torus.GridPlans
-import Torus.Diagonal
-import Torus.CellIntensity
-import Torus.Positive
+module
+
+public import Torus.GridPlans
+public import Torus.Diagonal
+public import Torus.CellIntensity
+public import Torus.Positive
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A lower bound in terms of every joint subsequential limit of the actual
 torus field and normalized cost. This step does not use a fixed-box upper

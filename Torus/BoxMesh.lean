@@ -1,4 +1,9 @@
-import Torus.UniformMesh
+module
+
+public import Torus.UniformMesh
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Regular meshes of a half-open box. The finite index is converted
 to an ordinal so that the mass vector fits the window law directly. -/

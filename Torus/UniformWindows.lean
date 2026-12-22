@@ -1,6 +1,11 @@
-import Torus.WindowCost
-import Torus.Canonical
-import Torus.LocalCosts
+module
+
+public import Torus.WindowCost
+public import Torus.Canonical
+public import Torus.LocalCosts
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Existence and uniqueness of the limiting window law, and a bound
 uniform over all admissible translated windows, including windows

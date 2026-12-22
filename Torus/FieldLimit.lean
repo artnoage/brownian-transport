@@ -1,6 +1,11 @@
-import Torus.OrbitBound
-import Torus.CodeSupport
-import Torus.Canonical
+module
+
+public import Torus.OrbitBound
+public import Torus.CodeSupport
+public import Torus.Canonical
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Subsequence limits of the actual Brownian occupations on tori.
 Every cell is a finite measure of mean mass one, including after passage

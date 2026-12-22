@@ -1,4 +1,9 @@
-import Torus.Residual
+module
+
+public import Torus.Residual
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The finite-domain restriction and repair inequality for the specific uniform cost. -/
 
@@ -72,7 +77,7 @@ theorem uniformCost_le_cut {p D : ℝ} {dist : Vec d → Vec d → ℝ}
   have hx : (a • θ).fst ≤ π.fst.restrict S := (Measure.fst_mono hθ).trans hl
   have hy : (a • θ).snd ≤ m • volume.restrict S := by
     unfold Measure.snd
-    rw [Measure.map_smul]
+    rw [Measure.map_smul _ measurable_snd.aemeasurable]
     intro s
     exact mul_le_mul' (min_le_right (1 : ℝ≥0∞) m) (hr s)
   let : IsFiniteMeasure (π.fst.restrict S) := ⟨by simpa using hloc.lt_top⟩

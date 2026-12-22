@@ -1,5 +1,10 @@
-import Torus.Projection
-import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
+module
+
+public import Torus.Projection
+public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Selection on a compact domain via the least feasible Cantor parameter. -/
 
@@ -19,13 +24,13 @@ theorem cantor_lift [TopologicalSpace Y] [T2Space Y] [MeasurableSpace Y]
       ∀ u : cantorSet, f u = g a → (t : ℝ) ≤ u := by
     obtain ⟨t, ht, hmin⟩ := (isClosed_eq hf (continuous_const (y := g a))).isCompact.exists_isMinOn
       (show {u | f u = g a}.Nonempty from h a)
-      (continuous_subtype_val (p := fun x ↦ x ∈ cantorSet)).continuousOn
+      (continuous_subtypeVal (p := fun x ↦ x ∈ cantorSet)).continuousOn
     exact ⟨t, ht, fun _ hu ↦ hmin hu⟩
   choose t ht hmin using H
   have hm : Measurable fun a ↦ (t a : ℝ) := by
     refine measurable_of_Iic fun r ↦ ?_
     let C := {u : cantorSet | (u : ℝ) ≤ r}
-    have hc : IsCompact C := (isClosed_le continuous_subtype_val continuous_const).isCompact
+    have hc : IsCompact C := (isClosed_le continuous_subtypeVal continuous_const).isCompact
     have hh := hg (hc.image hf).isClosed.measurableSet
     convert hh using 1
     ext a
@@ -68,7 +73,7 @@ theorem select_finite_measure [MetricSpace X] [SecondCountableTopology X]
   let : CompactSpace C := isCompact_iff_compactSpace.mp hC
   let : Nonempty C := hC'.to_subtype
   have hc : Continuous (fun p : C ↦ testCode (p.val : Measure X)) :=
-    continuous_testCode.comp continuous_subtype_val
+    continuous_testCode.comp continuous_subtypeVal
   have hi : Function.Injective (fun p : C ↦ testCode (p.val : Measure X)) :=
     fun _ _ he ↦ Subtype.ext (FiniteMeasure.toMeasure_injective (testCode_injective he))
   let : MetrizableSpace C := (hc.isClosedEmbedding hi).isEmbedding.metrizableSpace
@@ -84,7 +89,7 @@ theorem select_finite_measure [MetricSpace X] [SecondCountableTopology X]
     exact ⟨t, by rw [ht]; exact he⟩
   obtain ⟨t, ht, he⟩ := cantor_lift hc' hg H
   exact ⟨fun a ↦ (q (t a)).val,
-    (measurable_finite_curve (continuous_subtype_val.comp hq)).comp ht,
+    (measurable_finite_curve (continuous_subtypeVal.comp hq)).comp ht,
     fun a ↦ ⟨(q (t a)).property, he a⟩⟩
 
 end

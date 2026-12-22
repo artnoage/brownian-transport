@@ -1,5 +1,10 @@
-import Torus.Charge
-import Torus.Limits
+module
+
+public import Torus.Charge
+public import Torus.Limits
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The direct repair theorem for a fixed stationary mean measure. -/
 
@@ -115,7 +120,7 @@ theorem directRepair_of_stationary {P : Measure Ω} {π : Ω → Measure (Vec d 
     (hf : ∀ R : ℝ, 0 < R → ∀ᵐ ω ∂P, (π ω).fst (box 0 R) ≠ ∞) :
     DirectRepair p (cubeMean p P π) (∫ z, euclideanNorm z ^ p ∂ρ) := by
   have hm' := continuous_euclideanNorm (d := d) |>.measurable
-  refine ⟨ρ.map euclideanNorm, lossFactor d p, Measure.isProbabilityMeasure_map
+  refine ⟨ρ.map euclideanNorm, lossFactor d p, SharpTorus.isProbabilityMeasure_map
     hm'.aemeasurable, ?_, ?_⟩
   · apply (integrable_map_measure (by have := hp.le; fun_prop) hm'.aemeasurable).mpr
     simpa only [Function.comp_def, abs_of_nonneg (euclideanNorm_nonneg _)] using hi

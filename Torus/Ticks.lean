@@ -1,4 +1,9 @@
-import Torus.SampleEdges
+module
+
+public import Torus.SampleEdges
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A deterministic time grid. Its expected squared displacement estimate uses
 only the one-dimensional increments of the given Brownian motion. -/
@@ -50,7 +55,7 @@ theorem increment_square (hS : BrownianSample P W Y μ) (i : ℕ) {s t : ℝ}
     have hl := (hS.1 i j).toIsPreBrownianReal.hasLaw_sub t.toNNReal s.toNNReal
     have hmap : P.map (X j) = _ := hl.map_eq
     have hm : Measurable (fun x : ℝ ↦ ENNReal.ofReal (x ^ 2)) := by fun_prop
-    rw [← lintegral_map' hm.aemeasurable (hX j), hmap, gaussian_square, coe_nndist]
+    rw [← lintegral_map' hm.aemeasurable (hX j), hmap, gaussian_square, coe_nnDist]
     change ENNReal.ofReal (dist (t.toNNReal : ℝ) (s.toNNReal : ℝ)) = _
     rw [Real.coe_toNNReal _ (hs.trans hst), Real.coe_toNNReal _ hs,
       Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hst)]

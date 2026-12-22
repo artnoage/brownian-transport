@@ -1,4 +1,9 @@
-import Torus.Sublinear
+module
+
+public import Torus.Sublinear
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The remaining transport estimates and their exact parameter range.
 Only the canonical Brownian samples are needed for the upper estimates.

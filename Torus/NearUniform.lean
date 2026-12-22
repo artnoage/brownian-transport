@@ -1,4 +1,9 @@
-import Torus.CodeSupport
+module
+
+public import Torus.CodeSupport
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

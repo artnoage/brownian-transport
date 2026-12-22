@@ -1,4 +1,9 @@
-import Torus.SourceSlice
+module
+
+public import Torus.SourceSlice
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Conditional averaging of a cutoff against a plan.
 The source discrepancy has an exact block average and a Jensen bound. -/

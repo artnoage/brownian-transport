@@ -1,6 +1,11 @@
-import Torus.SharpPrice
-import Torus.BallTransfer
-import Torus.BallSource
+module
+
+public import Torus.SharpPrice
+public import Torus.BallTransfer
+public import Torus.BallSource
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The sublinear part of the common-limit conjecture. The final theorem
 uses the original target statement with one extra hypothesis, p < 1. -/

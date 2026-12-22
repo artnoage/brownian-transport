@@ -1,6 +1,11 @@
-import Torus.Scales
-import Torus.Crossing
-import Mathlib.Topology.Order.LiminfLimsup
+module
+
+public import Torus.Scales
+public import Torus.Crossing
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The limiting argument in the direct proof. All inputs are inequalities at finite scales.
 In particular no convergence of ordinary cube costs is assumed. -/

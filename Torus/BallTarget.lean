@@ -1,6 +1,11 @@
-import Torus.BallTag
-import Torus.RootFits
-import Torus.CellAverage
+module
+
+public import Torus.BallTag
+public import Torus.RootFits
+public import Torus.CellAverage
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

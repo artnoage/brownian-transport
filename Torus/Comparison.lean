@@ -1,5 +1,10 @@
-import Torus.LocalCosts
-import Torus.Synthesis
+module
+
+public import Torus.LocalCosts
+public import Torus.Synthesis
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Conditional comparison and proof obligations, separated by the
 variance threshold. See Bounds and Positive for unconditional conclusions. -/

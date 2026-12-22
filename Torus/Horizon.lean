@@ -1,4 +1,9 @@
-import Torus.BallFirstMoment
+module
+
+public import Torus.BallFirstMoment
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

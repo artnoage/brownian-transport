@@ -1,4 +1,9 @@
-import Torus.FlatBox
+module
+
+public import Torus.FlatBox
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A local comparison criterion for the integer sequence of tori and
 its implications for the real-time conjecture. -/

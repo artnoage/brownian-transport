@@ -1,5 +1,10 @@
-import Torus.Anneal
-import Torus.FlatLift
+module
+
+public import Torus.Anneal
+public import Torus.FlatLift
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Marginalization of the averaged plan commutes with observing a marked endpoint. -/
 

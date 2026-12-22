@@ -1,5 +1,10 @@
-import Torus.CompactModel
-import Torus.IntegerCells
+module
+
+public import Torus.CompactModel
+public import Torus.IntegerCells
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Exact reconstruction from the marked cell space and a periodic
 encoding for every integer torus. Values on cell faces use the half-open
@@ -25,7 +30,7 @@ theorem measurable_restrictTo {A : Type} [MeasurableSpace A] {S : Set A}
   exact Measure.measurable_coe (hB.inter hs)
 
 theorem measurable_encodeField : Measurable (encodeField (d := d)) :=
-  measurable_pi_lambda _ fun i ↦ measurable_testCode.comp
+  Measurable.of_eval fun i ↦ measurable_testCode.comp
     ((Measure.measurable_map _ (measurable_place.comp measurable_frac)).comp
       (measurable_restrictTo (box_measurable (embedCell i) 1)))
 
@@ -78,7 +83,7 @@ def residue (n : ℕ) (i : Grid d) : Grid d := fun j ↦ i j % n
 def repeatField (n : ℕ) (e : CellSpace d) : CellSpace d := fun i ↦ e (residue n i)
 
 theorem measurable_repeatField (n : ℕ) : Measurable (repeatField (d := d) n) :=
-  measurable_pi_lambda _ fun i ↦ measurable_pi_apply (residue n i)
+  Measurable.of_eval fun i ↦ measurable_pi_apply (residue n i)
 
 theorem repeatField_periodic (n : ℕ) (e : CellSpace d) (z : Grid d) :
     cellShift (n • z) (repeatField n e) = repeatField n e := by

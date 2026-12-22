@@ -1,4 +1,9 @@
-import Torus.BoxMesh
+module
+
+public import Torus.BoxMesh
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A scalar limit obtained from arbitrarily accurate uniform approximations.
 The reference input is the canonical sample in the box at the origin. -/

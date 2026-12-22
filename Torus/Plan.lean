@@ -1,5 +1,10 @@
-import Torus.Tiling
-import Torus.Extract
+module
+
+public import Torus.Tiling
+public import Torus.Extract
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A realized coupling assembled from translated conditional rows. -/
 

@@ -1,4 +1,9 @@
-import Torus.Capture
+module
+
+public import Torus.Capture
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Average the lower cost inequality before normalizing. This works even
 when the total mass of a sample is zero. -/

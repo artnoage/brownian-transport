@@ -1,5 +1,10 @@
-import Torus.MirrorContinuity
-import Torus.UniqueField
+module
+
+public import Torus.MirrorContinuity
+public import Torus.UniqueField
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Reflection symmetry of the limiting field. The unit shift accounts
 for the reversal of a half-open cell about the origin. -/
@@ -41,7 +46,7 @@ theorem CommonField.reflection (u : CommonField R) (hd : 3 ≤ d) :
   have hl := tendsto_on_validFields hm hc (u.ball h 0 h0)
     (fun n ↦ ballRootLaw_valid h n 0) u.properties.valid
   have hq : Tendsto (fun n ↦ ballRootLaw (reflected_sample h) n 0) atTop
-      (𝓝 (R.map hm.aemeasurable)) := by
+      (𝓝 (R.map f)) := by
     refine hl.congr' ?_
     filter_upwards [eventually_gt_atTop 0] with n hn
     exact ProbabilityMeasure.toMeasure_injective (reflected_ballRootLaw hd h hn)

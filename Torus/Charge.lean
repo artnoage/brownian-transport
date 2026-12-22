@@ -1,5 +1,10 @@
-import Torus.Cube
-import Torus.Crossing
+module
+
+public import Torus.Cube
+public import Torus.Crossing
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A single nonnegative edge charge for the interior cost and both boundary deficits. -/
 

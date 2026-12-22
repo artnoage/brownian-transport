@@ -1,5 +1,10 @@
-import Torus.TorusMoments
-import Torus.MovingMesh
+module
+
+public import Torus.TorusMoments
+public import Torus.MovingMesh
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -21,7 +26,7 @@ def torusVector (W : Motion d Ω) (Y : ℕ → Ω → Vec d)
 lemma aemeasurable_torusVector (hS : BrownianSample P W Y (phase d))
     (hF : ∀ i, Measurable (F i)) (n : ℕ) (a : Vec d) :
     AEMeasurable (torusVector W Y F n a) P :=
-  aemeasurable_pi_lambda _ fun i =>
+  AEMeasurable.of_eval fun i =>
     aemeasurable_scaledTorusTest hS ((hF i).comp (measurable_const.add measurable_id)) n
 
 /-- Law of `torusVector W Y F n a` as a `ProbabilityMeasure (Fin m → ℝ)`. -/
@@ -29,7 +34,7 @@ def torusWindowLaw (hS : BrownianSample P W Y (phase d))
     (hF : ∀ i, Measurable (F i)) (n : ℕ) (a : Vec d) : ProbabilityMeasure (Fin m → ℝ) :=
   have : IsProbabilityMeasure P := brownianSample_isProbabilityMeasure hS
   ⟨P.map (torusVector W Y F n a),
-    Measure.isProbabilityMeasure_map (aemeasurable_torusVector hS hF n a)⟩
+    SharpTorus.isProbabilityMeasure_map (aemeasurable_torusVector hS hF n a)⟩
 
 theorem torusWindowLaw_nonneg (hS : BrownianSample P W Y (phase d))
     (hF : ∀ i, Measurable (F i)) (n : ℕ) (a : Vec d) :

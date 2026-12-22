@@ -1,4 +1,9 @@
-import Torus.BinomialChain
+module
+
+public import Torus.BinomialChain
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Adding independent paths gives the binomially weighted composition
 sum. Integrability is propagated together with the value of each moment. -/

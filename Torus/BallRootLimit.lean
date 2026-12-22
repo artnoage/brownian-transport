@@ -1,6 +1,11 @@
-import Torus.CodeLimit
-import Torus.RootFits
-import Torus.BallRootMarks
+module
+
+public import Torus.CodeLimit
+public import Torus.RootFits
+public import Torus.BallRootMarks
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The cell array at a fixed interior point of the ball converges to
 every weak limit of the torus array at a uniform root. -/

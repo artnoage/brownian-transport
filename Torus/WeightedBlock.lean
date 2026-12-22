@@ -1,4 +1,9 @@
-import Torus.WeightedRatio
+module
+
+public import Torus.WeightedRatio
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The weighted matching estimate on every contained cube of side at
 least one, with a constant independent of the lower density bound. -/

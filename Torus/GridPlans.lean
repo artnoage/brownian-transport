@@ -1,4 +1,9 @@
-import Torus.MarkLimit
+module
+
+public import Torus.MarkLimit
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Extract a stationary transport from an actual joint subsequential
 limit of the torus field and the cost. No infinite-volume optimizer

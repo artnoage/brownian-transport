@@ -1,4 +1,9 @@
-import Torus.BallWindow
+module
+
+public import Torus.BallWindow
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Reflection of the Brownian sample and of its finite scaled ball window. -/
 
@@ -46,7 +51,7 @@ theorem reflected_occupation (h : BrownianSample P W Y (ballInitial d)) (n : ℕ
     Measure.finsetSum_apply,Measure.finsetSum_apply]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   have hm : Measurable (path W Y i ω) := by
-    refine measurable_pi_lambda _ fun j ↦ ?_
+    refine Measurable.of_eval fun j ↦ ?_
     exact measurable_const.add ((hω i j).measurable.comp continuous_real_toNNReal.measurable)
   have he : path (-W) (-Y) i ω = Neg.neg ∘ path W Y i ω := by
     funext t j
@@ -55,7 +60,7 @@ theorem reflected_occupation (h : BrownianSample P W Y (ballInitial d)) (n : ℕ
 
 theorem reflected_blowUp (μ : Measure (Vec d)) (L : ℝ) :
     blowUp L (μ.map Neg.neg) = (blowUp L μ).map Neg.neg := by
-  rw [blowUp,blowUp,Measure.map_smul,Measure.map_map (measurable_const_smul L) measurable_neg,
+  rw [blowUp,blowUp,Measure.map_smul _ measurable_neg.aemeasurable,Measure.map_map (measurable_const_smul L) measurable_neg,
     Measure.map_map measurable_neg (measurable_const_smul L)]
   simp [Function.comp_def]
 

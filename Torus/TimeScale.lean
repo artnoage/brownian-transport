@@ -1,4 +1,9 @@
-import Torus.FinitePower
+module
+
+public import Torus.FinitePower
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Scale a finite heat chain one gap at a time. The factor L² in
 each test exactly compensates the time change. -/

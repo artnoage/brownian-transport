@@ -1,5 +1,10 @@
-import Torus.GridWindow
-import Torus.TorusWindowLaw
+module
+
+public import Torus.GridWindow
+public import Torus.TorusWindowLaw
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Common fixed-window transport prices and the remaining conditions
 for convergence of the two global costs. -/

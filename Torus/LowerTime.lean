@@ -1,6 +1,11 @@
-import Torus.GridPlans
-import Torus.DiscreteComparison
-import Torus.Positive
+module
+
+public import Torus.GridPlans
+public import Torus.DiscreteComparison
+public import Torus.Positive
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Lower limits for all real times

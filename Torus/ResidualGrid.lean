@@ -1,4 +1,9 @@
-import Torus.LocalCorrection
+module
+
+public import Torus.LocalCorrection
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Blockwise rescaling of the unused weight. The mesh need not coincide
 with the grid used in the two-scale repair theorem. -/

@@ -1,8 +1,13 @@
-import Torus.GreenSeparation
-import Torus.WeightedDyadic
-import Torus.Collar
-import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
-import Mathlib.MeasureTheory.Measure.Regular
+module
+
+public import Torus.GreenSeparation
+public import Torus.WeightedDyadic
+public import Torus.Collar
+public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+public import Mathlib.MeasureTheory.Measure.Regular
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -1308,7 +1313,7 @@ theorem weightedCost_openBall_le_cubeBox (hd : 0 < d) {p L : ℝ}
   have htgt : Measure.map cubeToBall (weightedTarget (cubeBox d L) wC μC) =
       weightedTarget (openBallAt d L) w μ := by
     unfold weightedTarget
-    rw [Measure.map_smul, hμC_mass, hwd_mass, ← hwd_pull,
+    rw [Measure.map_smul _ continuous_cubeToBall.measurable.aemeasurable, hμC_mass, hwd_mass, ← hwd_pull,
       Measure.map_map continuous_cubeToBall.measurable continuous_ballToCube.measurable,
       show cubeToBall ∘ ballToCube = id from funext cubeToBall_ballToCube,
       Measure.map_id]

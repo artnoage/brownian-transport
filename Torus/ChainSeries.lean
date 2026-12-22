@@ -1,6 +1,11 @@
-import Torus.ChainBound
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Algebra.BigOperators.NatAntidiagonal
+module
+
+public import Torus.ChainBound
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Algebra.BigOperators.NatAntidiagonal
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The Green composition coefficients multiply as a formal power
 series. All equalities are at a finite degree and require no radius

@@ -1,5 +1,10 @@
-import Torus.RealMarks
-import Torus.UniqueField
+module
+
+public import Torus.RealMarks
+public import Torus.UniqueField
+public import Torus.Compat
+
+@[expose] public section
 
 /-! All marked endpoint observations extend to real horizons. The mark
 uses the most recent complete grid horizon, whereas the endpoints are

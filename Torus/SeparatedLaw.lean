@@ -1,4 +1,9 @@
-import Torus.ProductMoments
+module
+
+public import Torus.ProductMoments
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Additivity of the Green coefficients implies asymptotic independence
 for two finite lists of observations. -/

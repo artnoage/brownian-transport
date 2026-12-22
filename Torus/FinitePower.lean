@@ -1,5 +1,10 @@
-import Torus.TimeTail
-import Torus.FiniteTail
+module
+
+public import Torus.TimeTail
+public import Torus.FiniteTail
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The Brownian occupation moment identity at a finite horizon. -/
 

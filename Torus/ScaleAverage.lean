@@ -1,4 +1,9 @@
-import Torus.CellAverage
+module
+
+public import Torus.CellAverage
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Scale the cell-average identity to the original Brownian horizon. -/
 

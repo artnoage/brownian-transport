@@ -1,4 +1,9 @@
-import Torus.Transport
+module
+
+public import Torus.Transport
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Continuity of finite mesh transport costs
@@ -580,11 +585,11 @@ lemma snd_finset_measure_sum {κ : Type} [Fintype κ]
 
 lemma fst_smul_dirac_pair (c : ℝ≥0∞) (x y : Vec d) :
     (c • Measure.dirac (x, y)).fst = c • Measure.dirac x := by
-  rw [Measure.fst, Measure.map_smul, Measure.map_dirac]
+  rw [Measure.fst, Measure.map_smul _ measurable_fst.aemeasurable, Measure.map_dirac]
 
 lemma snd_smul_dirac_pair (c : ℝ≥0∞) (x y : Vec d) :
     (c • Measure.dirac (x, y)).snd = c • Measure.dirac y := by
-  rw [Measure.snd, Measure.map_smul, Measure.map_dirac]
+  rw [Measure.snd, Measure.map_smul _ measurable_snd.aemeasurable, Measure.map_dirac]
 
 lemma fst_matrixCouplingMeasure (u : ι → Vec d) (α : ι → ι → ℝ) :
     (matrixCouplingMeasure u α).fst =

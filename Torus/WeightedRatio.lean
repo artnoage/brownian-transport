@@ -1,5 +1,10 @@
-import Torus.WeightedReal
-import Torus.WeightedDyadic
+module
+
+public import Torus.WeightedReal
+public import Torus.WeightedDyadic
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The field multiplied by a continuous weight comparable to a constant
 on one box has uniform control of its weighted mass ratio. -/

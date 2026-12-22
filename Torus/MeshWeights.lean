@@ -1,5 +1,10 @@
-import Torus.ChainHomogeneity
-import Torus.FieldConcentration
+module
+
+public import Torus.ChainHomogeneity
+public import Torus.FieldConcentration
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Centered mass estimates for normalized integer weights, with a bound
 determined only by the volume of the support. -/

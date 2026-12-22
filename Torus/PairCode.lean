@@ -1,5 +1,10 @@
-import Torus.SeparatedLaw
-import Torus.CodeLimit
+module
+
+public import Torus.SeparatedLaw
+public import Torus.CodeLimit
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A pair of finite cell observations, with the second one translated.
 The Green coefficients are independent of the common choice of origin. -/

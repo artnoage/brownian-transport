@@ -1,5 +1,10 @@
-import Torus.Fibers
-import Torus.Transport
+module
+
+public import Torus.Fibers
+public import Torus.Transport
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

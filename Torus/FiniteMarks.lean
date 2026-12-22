@@ -1,4 +1,9 @@
-import Torus.ScaleAverage
+module
+
+public import Torus.ScaleAverage
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Exact finite endpoint laws, measured with the normalization used by
 the optimizer. The random field and the in-cell offset are kept jointly. -/

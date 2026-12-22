@@ -1,6 +1,11 @@
-import Torus.Minimum
-import Torus.Residual
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import Torus.Minimum
+public import Torus.Residual
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Deterministic compact-support lower bound for the uniform transport cost.
 

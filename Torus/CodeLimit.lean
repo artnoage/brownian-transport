@@ -1,4 +1,9 @@
-import Torus.TorusCode
+module
+
+public import Torus.TorusCode
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Every subsequential torus field limit gives the same answer to the
 finite continuous observables. The law of the origin is shift invariant

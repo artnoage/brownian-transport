@@ -1,5 +1,10 @@
-import Torus.Tagged
-import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+module
+
+public import Torus.Tagged
+public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Broadening edge balance from tests to genuine joint laws. -/
 

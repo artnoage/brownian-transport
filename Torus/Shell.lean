@@ -1,4 +1,9 @@
-import Torus.PieceCost
+module
+
+public import Torus.PieceCost
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # One-sided shell estimate for `PartitionLaw`

@@ -1,4 +1,9 @@
-import Torus.WeightConvergence
+module
+
+public import Torus.WeightConvergence
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Passing a uniform centered moment estimate through the mesh limit.
 Only bounded weights continuous before restriction to the box are used. -/

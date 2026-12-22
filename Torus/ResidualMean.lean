@@ -1,4 +1,9 @@
-import Torus.ResidualSum
+module
+
+public import Torus.ResidualSum
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Average residual prices over the field and the uniform phase. -/
 

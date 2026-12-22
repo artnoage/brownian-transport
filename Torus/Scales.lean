@@ -1,6 +1,11 @@
-import Torus.Problem
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Torus.Problem
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Scale identities for the two occupation models and their common summability threshold. -/
 

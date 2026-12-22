@@ -1,4 +1,9 @@
-import Torus.ResidualDecay
+module
+
+public import Torus.ResidualDecay
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Expectations of the main and error prices. -/
 

@@ -1,4 +1,9 @@
-import Torus.Comparison
+module
+
+public import Torus.Comparison
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Scalar interpolation between integer side lengths

@@ -1,5 +1,10 @@
-import Torus.ReflectSample
-import Torus.FieldIdentities
+module
+
+public import Torus.ReflectSample
+public import Torus.FieldIdentities
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Reflection across the center of the unit cell. Integer faces are
 excluded using exactly the first moment of a finite ball window. -/
@@ -24,7 +29,7 @@ theorem mirrorOffset_twice (x : UnitCell d) : mirrorOffset (mirrorOffset x) = x 
   ring
 
 theorem continuous_mirrorOffset : Continuous (mirrorOffset (d := d)) :=
-  (continuous_const.sub continuous_subtype_val).subtype_mk _
+  (continuous_const.sub continuous_subtypeVal).subtype_mk _
 
 def interiorSites (d : ℕ) := frac ⁻¹' openUnitCube d
 

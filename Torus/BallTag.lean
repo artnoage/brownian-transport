@@ -1,5 +1,10 @@
-import Torus.BallWindow
-import Torus.FiniteMarks
+module
+
+public import Torus.BallWindow
+public import Torus.FiniteMarks
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The two endpoints use the same encoded ball occupation. -/
 
@@ -34,7 +39,7 @@ variable [IsProbabilityMeasure P]
 
 def ballRootLaw (h : BrownianSample P W Y (ballInitial d)) (n : ℕ) (x : Vec d) :
     ProbabilityMeasure (CellSpace d) :=
-  ⟨P.map (ballRoot h n x),Measure.isProbabilityMeasure_map (measurable_ballRoot h n x).aemeasurable⟩
+  ⟨P.map (ballRoot h n x),SharpTorus.isProbabilityMeasure_map (measurable_ballRoot h n x).aemeasurable⟩
 
 def BallSourceLimit (h : BrownianSample P W Y (ballInitial d))
     (R : ProbabilityMeasure (CellSpace d)) : Prop :=

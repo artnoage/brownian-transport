@@ -1,4 +1,9 @@
-import Torus.FillPlan
+module
+
+public import Torus.FillPlan
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Bounded measurable densities in a fixed realization. -/
 

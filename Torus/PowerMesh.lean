@@ -1,5 +1,10 @@
-import Torus.CommonLocal
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Torus.CommonLocal
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

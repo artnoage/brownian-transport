@@ -1,4 +1,9 @@
-import Torus.Retained
+module
+
+public import Torus.Retained
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A localized displacement cost, evaluated at either endpoint. -/
 

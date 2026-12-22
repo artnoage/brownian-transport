@@ -1,5 +1,10 @@
-import Torus.WindowCost
-import Torus.MeshCost
+module
+
+public import Torus.WindowCost
+public import Torus.MeshCost
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Local mass vectors of actual translated measurable sets, and
 convergence of their expected finite transport costs. -/

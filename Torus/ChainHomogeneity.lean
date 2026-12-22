@@ -1,5 +1,10 @@
-import Torus.CenteredBound
-import Torus.BallWindowLaw
+module
+
+public import Torus.CenteredBound
+public import Torus.BallWindowLaw
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Scaling all the observations by a positive constant scales a Green
 coefficient of index j by the (j+1)-st power. This permits rational

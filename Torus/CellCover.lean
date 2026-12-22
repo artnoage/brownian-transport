@@ -1,5 +1,10 @@
-import Torus.FiniteMarks
-import Torus.Positive
+module
+
+public import Torus.FiniteMarks
+public import Torus.Positive
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Reconstruction of a point and a set from the scaled cells. The
 sets in this file can vary with the entire path. -/

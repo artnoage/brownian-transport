@@ -1,4 +1,9 @@
-import Torus.Intensity
+module
+
+public import Torus.Intensity
+public import Torus.Compat
+
+@[expose] public section
 
 /-! No subsequential compactness assumption in the finite models. It is enough
 to check the two marked endpoint laws and an upper bound on the edge cost.
@@ -15,8 +20,8 @@ def EdgeEstimates (M : CellModel d) (p : ℝ) (l : Filter ι) (f : ι → ℝ) :
     (σ δ : ProbabilityMeasure (M.E × M.K)) (α ε : ι → ℝ),
     (σ : Measure (M.E × M.K)) = M.P.prod M.u ∧
     (δ : Measure (M.E × M.K)) = M.P ⊗ₘ M.ν ∧
-    Tendsto (fun i ↦ (θ i).map measurable_origin.aemeasurable) l (𝓝 σ) ∧
-    Tendsto (fun i ↦ (θ i).map (continuous_arrival M.cont).measurable.aemeasurable)
+    Tendsto (fun i ↦ (θ i).map origin) l (𝓝 σ) ∧
+    Tendsto (fun i ↦ (θ i).map (arrival M.τ))
       l (𝓝 δ) ∧ Tendsto α l (𝓝 1) ∧ Tendsto ε l (𝓝 0) ∧
     ∀ᶠ i in l, 0 ≤ α i ∧ Integrable (edgeCost M.a p) (θ i : Measure (M.E × M.K × Grid d × M.K)) ∧
       (∫ x, edgeCost M.a p x ∂(θ i : Measure (M.E × M.K × Grid d × M.K))) ≤ α i * f i + ε i

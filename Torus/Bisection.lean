@@ -1,4 +1,9 @@
-import Torus.Cube
+module
+
+public import Torus.Cube
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

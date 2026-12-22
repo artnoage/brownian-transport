@@ -1,5 +1,10 @@
-import Torus.Brownian
-import Mathlib.MeasureTheory.Group.LIntegral
+module
+
+public import Torus.Brownian
+public import Mathlib.MeasureTheory.Group.LIntegral
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -203,9 +208,9 @@ section VectorIncrements
 variable {d : ℕ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   {W : Motion d Ω} {Y : ℕ → Ω → Vec d} {μ : Measure (Vec d)}
 
-/-- The `d`-dimensional Brownian increment `W i · t - W i · s` has law `heatMeasure d (nndist t s)`. -/
+/-- The `d`-dimensional Brownian increment `W i · t - W i · s` has law `heatMeasure d (nnDist t s)`. -/
 theorem vector_increment_law (hS : BrownianSample P W Y μ) (i : ℕ) (s t : ℝ≥0) :
-    P.map (fun ω (j : Fin d) => W i j t ω - W i j s ω) = heatMeasure d (nndist t.1 s.1) := by
+    P.map (fun ω (j : Fin d) => W i j t ω - W i j s ω) = heatMeasure d (nnDist t.1 s.1) := by
   have hind := brownianSample_iIndepFun_coord_sub hS i s t
   have hmeas : ∀ j : Fin d, AEMeasurable (fun ω => W i j t ω - W i j s ω) P :=
     fun j => (brownianSample_aemeasurable_W_eval hS i j t).sub
@@ -222,7 +227,7 @@ lemma vector_increment_law_of_le (hS : BrownianSample P W Y μ) (i : ℕ)
   rw [vector_increment_law hS i s t]
   congr 1
   apply NNReal.eq
-  rw [NNReal.coe_sub hst, coe_nndist, Real.dist_eq]
+  rw [NNReal.coe_sub hst, coe_nnDist, Real.dist_eq]
   change |(t : ℝ) - (s : ℝ)| = (t : ℝ) - (s : ℝ)
   exact abs_of_nonneg (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hst))
 
@@ -243,7 +248,7 @@ lemma lintegral_path_eval (hS : BrownianSample P W Y μ) (i : ℕ) (t : ℝ)
   have : IsProbabilityMeasure P := brownianSample_isProbabilityMeasure hS
   have hY : AEMeasurable (Y i) P := (hS.2.2.2.1 i).1
   have hW : AEMeasurable (fun ω (j : Fin d) => W i j t.toNNReal ω) P :=
-    aemeasurable_pi_lambda _ fun j => brownianSample_aemeasurable_W_eval hS i j t.toNNReal
+    AEMeasurable.of_eval fun j => brownianSample_aemeasurable_W_eval hS i j t.toNNReal
   have hind := brownianSample_indepFun_Y_W_eval hS i t.toNNReal
   have hmap : P.map (fun ω => (Y i ω, fun j : Fin d => W i j t.toNNReal ω)) =
       μ.prod (heatMeasure d t.toNNReal) := by
@@ -276,7 +281,7 @@ def vecIncr {d : ℕ} {Ω : Type} (W : Motion d Ω) (i : ℕ) {k : ℕ}
 lemma brownianSample_aemeasurable_vecIncr (hS : BrownianSample P W Y μ) (i : ℕ) {k : ℕ}
     (t : Fin (k + 1) → ℝ≥0) (m : Fin k) :
     AEMeasurable (vecIncr W i t m) P :=
-  aemeasurable_pi_lambda _ fun j =>
+  AEMeasurable.of_eval fun j =>
     (brownianSample_aemeasurable_W_eval hS i j (t m.succ)).sub
       (brownianSample_aemeasurable_W_eval hS i j (t m.castSucc))
 
@@ -296,7 +301,7 @@ theorem brownianSample_iIndepFun_vecIncr (hS : BrownianSample P W Y μ) (i : ℕ
   have h1 : iIndepFun (fun (j : Fin d) (ω : Ω) (m : Fin k) => Δ j m ω) P :=
     (brownianSample_iIndepFun_coord hS' i).comp
       (fun (_ : Fin d) (f : ℝ≥0 → ℝ) (m : Fin k) => f (t m.succ) - f (t m.castSucc))
-      (fun _ => measurable_pi_lambda _ fun m : Fin k =>
+      (fun _ => Measurable.of_eval fun m : Fin k =>
         (measurable_pi_apply (t m.succ)).sub (measurable_pi_apply (t m.castSucc)))
   have h2 : ∀ j : Fin d, iIndepFun (Δ j) P :=
     fun j => (hS'.1 i j).toIsPreBrownianReal.hasIndepIncrements k t ht
@@ -305,15 +310,15 @@ theorem brownianSample_iIndepFun_vecIncr (hS : BrownianSample P W Y μ) (i : ℕ
   have hswap : iIndepFun (fun (p : Fin k × Fin d) ω => Δ p.2 p.1 ω) P :=
     hpair.precomp Prod.swap_injective
   have _ : ∀ (m : Fin k) (j : Fin d), IsProbabilityMeasure (P.map (Δ j m)) :=
-    fun m j => Measure.isProbabilityMeasure_map (hΔ_meas j m).aemeasurable
+    fun m j => SharpTorus.isProbabilityMeasure_map (hΔ_meas j m).aemeasurable
   have hind_W' : iIndepFun (vecIncr W' i t) P := by
     change iIndepFun (fun (m : Fin k) (ω : Ω) (j : Fin d) => Δ j m ω) P
-    rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun m => measurable_pi_lambda _ fun j => hΔ_meas j m)]
+    rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun m => Measurable.of_eval fun j => hΔ_meas j m)]
     have hcur : ⇑(MeasurableEquiv.curry (Fin k) (Fin d) ℝ) ∘
         (fun ω (p : Fin k × Fin d) => Δ p.2 p.1 ω) =
         fun ω m j => Δ j m ω := rfl
     have hmeas_swap : Measurable (fun ω (p : Fin k × Fin d) => Δ p.2 p.1 ω) :=
-      measurable_pi_lambda _ fun p => hΔ_meas p.2 p.1
+      Measurable.of_eval fun p => hΔ_meas p.2 p.1
     have hmap_swap : P.map (fun ω (p : Fin k × Fin d) => Δ p.2 p.1 ω) =
         Measure.infinitePi (fun p : Fin k × Fin d => P.map (Δ p.2 p.1)) :=
       hswap.map_fun_eq_infinitePi_map (fun p => hΔ_meas p.2 p.1)
@@ -336,7 +341,7 @@ lemma brownianSample_indepFun_Y_vecIncr (hS : BrownianSample P W Y μ) (i : ℕ)
     IndepFun (Y i) (fun ω (m : Fin k) => vecIncr W i t m ω) P := by
   have hψ : Measurable (fun (w : ℕ → Fin d → ℝ≥0 → ℝ) (m : Fin k) (j : Fin d) =>
       w i j (t m.succ) - w i j (t m.castSucc)) := by
-    refine measurable_pi_lambda _ fun m => measurable_pi_lambda _ fun j => ?_
+    refine Measurable.of_eval fun m => Measurable.of_eval fun j => ?_
     have h1 : Measurable (fun (w : ℕ → Fin d → ℝ≥0 → ℝ) => w i j (t m.succ)) :=
       (measurable_pi_apply (t m.succ)).comp ((measurable_pi_apply j).comp (measurable_pi_apply i))
     have h2 : Measurable (fun (w : ℕ → Fin d → ℝ≥0 → ℝ) => w i j (t m.castSucc)) :=
@@ -352,7 +357,7 @@ theorem brownianSample_map_Y_vecIncr (hS : BrownianSample P W Y μ) (i : ℕ) {k
   have : IsProbabilityMeasure P := brownianSample_isProbabilityMeasure hS
   have hY : AEMeasurable (Y i) P := (hS.2.2.2.1 i).1
   have hΔ : AEMeasurable (fun ω (m : Fin k) => vecIncr W i t m ω) P :=
-    aemeasurable_pi_lambda _ fun m => brownianSample_aemeasurable_vecIncr hS i t m
+    AEMeasurable.of_eval fun m => brownianSample_aemeasurable_vecIncr hS i t m
   rw [(brownianSample_indepFun_Y_vecIncr hS i t).map_prod_eq_prod_map_map hY hΔ,
     (hS.2.2.2.1 i).2,
     (brownianSample_iIndepFun_vecIncr hS i ht).map_fun_eq_pi_map
@@ -593,7 +598,7 @@ theorem ordered_k_time_formula (hS : BrownianSample P W Y μ) (i : ℕ) {k : ℕ
   have hpair_meas : AEMeasurable
       (fun ω => (Y i ω, fun m : Fin k => vecIncr W i (consTime 0 t) m ω)) P :=
     (hS.2.2.2.1 i).1.prodMk
-      (aemeasurable_pi_lambda _ fun m => brownianSample_aemeasurable_vecIncr hS i (consTime 0 t) m)
+      (AEMeasurable.of_eval fun m => brownianSample_aemeasurable_vecIncr hS i (consTime 0 t) m)
   have hae : (fun ω => ∏ m : Fin k, F m (path W Y i ω (t m : ℝ))) =ᵐ[P]
       fun ω => Φ (Y i ω, fun m : Fin k => vecIncr W i (consTime 0 t) m ω) := by
     filter_upwards [h0] with ω hω
@@ -653,7 +658,7 @@ def wrapCube {d : ℕ} (x : Vec d) : Vec d :=
   fun j => Int.fract (x j)
 
 lemma measurable_wrapCube (d : ℕ) : Measurable (wrapCube (d := d)) :=
-  measurable_pi_lambda _ fun j => measurable_fract.comp (measurable_pi_apply j)
+  Measurable.of_eval fun j => measurable_fract.comp (measurable_pi_apply j)
 
 lemma wrapCube_add_wrapCube {d : ℕ} (x z : Vec d) :
     wrapCube (wrapCube x + z) = wrapCube (x + z) := by
@@ -817,7 +822,7 @@ theorem torus_position_law
   ext s hs
   have hmeas_pt : AEMeasurable (fun ω => wrapCube (path W Y 0 ω t)) P :=
     (measurable_wrapCube d).comp_aemeasurable
-      (aemeasurable_pi_lambda _ fun j =>
+      (AEMeasurable.of_eval fun j =>
         ((measurable_pi_apply j).comp_aemeasurable (hS.2.2.2.1 0).1).add
           (brownianSample_aemeasurable_W_eval hS 0 j t.toNNReal))
   have hind : Measurable (s.indicator (1 : Vec d → ℝ≥0∞)) := measurable_const.indicator hs
@@ -850,7 +855,7 @@ theorem torus_first_moment
     intro t
     have hmeas_pt : AEMeasurable (fun ω => wrapCube (path W Y 0 ω t)) P :=
       (measurable_wrapCube d).comp_aemeasurable
-        (aemeasurable_pi_lambda _ fun j =>
+        (AEMeasurable.of_eval fun j =>
           ((measurable_pi_apply j).comp_aemeasurable (hS.2.2.2.1 0).1).add
             (brownianSample_aemeasurable_W_eval hS 0 j t.toNNReal))
     rw [← lintegral_map' hf.aemeasurable hmeas_pt, torus_position_law hS t]
@@ -880,7 +885,7 @@ lemma torusOccupation_fundamentalCube
     torusOccupation W Y T ω (fundamentalCube d) = ENNReal.ofReal T := by
   unfold torusOccupation
   have hm : Measurable (fun (t : ℝ) j => Int.fract (path W Y 0 ω t j)) :=
-    measurable_pi_lambda _ fun j =>
+    Measurable.of_eval fun j =>
       measurable_fract.comp
         (measurable_const.add ((hcont j).measurable.comp continuous_real_toNNReal.measurable))
   rw [Measure.map_apply hm (measurableSet_fundamentalCube d)]
@@ -1032,7 +1037,7 @@ theorem torus_second_moment_formula
       refine Filter.Eventually.mono (compl_mem_ae_iff.mpr hdiag) ?_
       intro p hp
       have hne : p.1 ≠ p.2 := hp
-      exact propext ⟨le_of_lt, fun hle => lt_of_le_of_ne hle hne⟩
+      exact (⟨le_of_lt, fun hle => lt_of_le_of_ne hle hne⟩ : p.1 < p.2 ↔ p.1 ≤ p.2)
     exact hdiff
   rw [hswap_eq, ← two_mul]
   congr 1
@@ -1112,7 +1117,7 @@ lemma singleOccupation_scale {a : ℝ} (ha : 0 < a) (W : Motion d Ω) (Y : ℕ �
   have hc_pos : 0 < c := sq_pos_of_pos ha
   have hmul_meas : Measurable (fun t : ℝ => c * t) := measurable_const.mul measurable_id
   have hpath_meas : Measurable (path W Y i ω) :=
-    measurable_pi_lambda _ fun j =>
+    Measurable.of_eval fun j =>
       measurable_const.add ((hcont j).measurable.comp continuous_real_toNNReal.measurable)
   have hcomp : path (scaleMotion a W) (fun k => (fun x : Vec d => a⁻¹ • x) ∘ Y k) i ω =
       (fun x : Vec d => a⁻¹ • x) ∘ path W Y i ω ∘ fun t : ℝ => c * t := by
@@ -1136,7 +1141,7 @@ lemma singleOccupation_scale {a : ℝ} (ha : 0 < a) (W : Motion d Ω) (Y : ℕ �
     rw [hpre, Real.volume_preimage_mul_left hc_pos.ne', abs_of_pos (inv_pos.mpr hc_pos)]
   rw [hcomp, ← Measure.map_map (measurable_const_smul a⁻¹) (hpath_meas.comp hmul_meas),
     ← Measure.map_map hpath_meas hmul_meas,
-    hvol, Measure.map_smul, Measure.map_smul]
+    hvol, Measure.map_smul _ hpath_meas.aemeasurable, Measure.map_smul _ (measurable_const_smul a⁻¹).aemeasurable]
 
 /-- Law-level Brownian scaling identity for `ballOccupation`: starting `n` independent Brownian
 paths at `a • Y` produces the same occupation-measure law as scaling space by `a` and mass by
@@ -1194,7 +1199,7 @@ theorem ballOccupation_scale_law
       Φ (ENNReal.ofReal (a ^ 2)⁻¹ • Measure.map (fun x : Vec d => a⁻¹ • x) ν) = ν := by
     intro ν
     dsimp [Φ]
-    rw [Measure.map_smul, Measure.map_map (measurable_const_smul a) (measurable_const_smul a⁻¹),
+    rw [Measure.map_smul _ (measurable_const_smul a).aemeasurable, Measure.map_map (measurable_const_smul a) (measurable_const_smul a⁻¹),
       smul_smul, ← ENNReal.ofReal_mul (sq_nonneg a), mul_inv_cancel₀ (sq_pos_of_pos ha).ne',
       ENNReal.ofReal_one, one_smul]
     have hcomp : (fun x : Vec d => a • x) ∘ (fun x : Vec d => a⁻¹ • x) = id := by

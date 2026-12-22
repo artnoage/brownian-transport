@@ -1,4 +1,9 @@
-import Torus.CellEncoding
+module
+
+public import Torus.CellEncoding
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The cell containing an independent uniform point is a uniform random
 origin for the finite torus. This gives invariance before taking limits. -/
@@ -50,7 +55,7 @@ theorem atOrigin_shift (hn : 0 < n) (e : Ω → CellSpace d) (w : Ω × Vec d) (
 def originLaw [IsProbabilityMeasure P] {e : Ω → CellSpace d} (he : Measurable e) (n : ℕ) :
     ProbabilityMeasure (CellSpace d) :=
   ⟨(P.prod (phase d)).map (atOrigin n e),
-    Measure.isProbabilityMeasure_map (measurable_atOrigin he n).aemeasurable⟩
+    SharpTorus.isProbabilityMeasure_map (measurable_atOrigin he n).aemeasurable⟩
 
 theorem originLaw_invariant [IsProbabilityMeasure P] {e : Ω → CellSpace d}
     (he : Measurable e) (hn : 0 < n) :

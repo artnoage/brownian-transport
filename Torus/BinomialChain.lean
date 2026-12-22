@@ -1,5 +1,10 @@
-import Torus.ChainBound
-import Mathlib.Probability.Distributions.Poisson.PoissonLimitThm
+module
+
+public import Torus.ChainBound
+public import Mathlib.Probability.Distributions.Poisson.PoissonLimitThm
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The coefficients for m independent observations whose normalized
 positive moments are p times the free chains. -/

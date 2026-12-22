@@ -1,4 +1,9 @@
-import Torus.AllLimits
+module
+
+public import Torus.AllLimits
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Local formulas for the sharp constant. For each prescribed scale use real
 horizons at which an exact dyadic tiling has that bottom scale. -/

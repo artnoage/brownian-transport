@@ -1,7 +1,12 @@
-import Torus.Transport
-import Mathlib.Probability.Kernel.Disintegration.StandardBorel
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.Probability.Kernel.Composition.Lemmas
+module
+
+public import Torus.Transport
+public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import Mathlib.Probability.Kernel.Composition.Lemmas
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Gluing two plans by disintegration over their common marginal.
 

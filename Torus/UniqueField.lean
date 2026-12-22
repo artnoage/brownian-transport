@@ -1,5 +1,10 @@
-import Torus.BallRootLimit
-import Torus.SelectedField
+module
+
+public import Torus.BallRootLimit
+public import Torus.SelectedField
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A single limiting law for all samples and powers. No transport
 hypothesis is used to prove existence, uniqueness or convergence here. -/

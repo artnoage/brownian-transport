@@ -1,4 +1,9 @@
-import Torus.RepairLimits
+module
+
+public import Torus.RepairLimits
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The boundary comparison from signed cutoff cancellation. -/
 

@@ -1,8 +1,13 @@
-import Torus.BallCubePullback
-import Torus.BallHigherMoments
-import Torus.PartitionLaw
-import Torus.Shell
-import Torus.LocalCosts
+module
+
+public import Torus.BallCubePullback
+public import Torus.BallHigherMoments
+public import Torus.PartitionLaw
+public import Torus.Shell
+public import Torus.LocalCosts
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -1562,7 +1567,7 @@ theorem collar_weighted_dyadic_step_split {Ω : Type} [MeasurableSpace Ω] {P : 
             not_false_eq_true]
       have hSbad_eq : P Sbad = P Sbad' := by
         refine measure_congr ?_
-        change ∀ᵐ ω ∂P, (ω ∈ Sbad) = (ω ∈ Sbad')
+        change ∀ᵐ ω ∂P, (ω ∈ Sbad ↔ ω ∈ Sbad')
         filter_upwards [hη'_ae] with ω hω
         simp only [Sbad, Sbad', Set.mem_ofPred_eq, hω]
       refine ⟨((integrable_const Cbad).indicator hSbad'_meas).congr hbad_ae.symm, ?_⟩

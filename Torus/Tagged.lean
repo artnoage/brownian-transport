@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
-import Mathlib.MeasureTheory.Integral.Lebesgue.Map
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+module
+
+public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Reconstruction of the incoming marginal from the law of a sampled edge.
 The index type can be the integer lattice. No continuity of the shifts is used. -/

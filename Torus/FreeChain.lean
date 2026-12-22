@@ -1,5 +1,10 @@
-import Torus.BallFirstMoment
-import Torus.HeatKernel
+module
+
+public import Torus.BallFirstMoment
+public import Torus.HeatKernel
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Nonnegative Green chains for fixed local tests. The index of freeChain
 counts the gaps, so freeChain V k is the coefficient J_(k+1)(V). -/

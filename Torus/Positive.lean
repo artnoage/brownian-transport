@@ -1,4 +1,9 @@
-import Torus.Forcing
+module
+
+public import Torus.Forcing
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A positive lower bound independent of any asymptotic or mixing hypothesis.
 For each dimension the two distance constants work for every power p > 0. -/

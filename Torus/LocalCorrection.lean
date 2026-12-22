@@ -1,4 +1,9 @@
-import Torus.CutTriangle
+module
+
+public import Torus.CutTriangle
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Local comparison suitable for averaging. Neither a disintegration nor an
 optimal plan for a modified density needs to be selected across samples. -/

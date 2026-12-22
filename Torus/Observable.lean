@@ -1,4 +1,9 @@
-import Torus.SampleEdges
+module
+
+public import Torus.SampleEdges
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A finite observer only needs tests of a single endpoint. The optimizer,
 the energy bound and the subsequential joint law are all constructed. -/

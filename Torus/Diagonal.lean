@@ -1,4 +1,9 @@
-import Torus.CompactModel
+module
+
+public import Torus.CompactModel
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Zero cost for volume on a box with the diagonal coupling

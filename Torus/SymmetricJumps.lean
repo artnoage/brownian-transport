@@ -1,4 +1,9 @@
-import Torus.MirrorRows
+module
+
+public import Torus.MirrorRows
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Symmetrization at the level of marked rows produces an exactly
 symmetric displacement law on Euclidean space. -/

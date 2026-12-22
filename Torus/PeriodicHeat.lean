@@ -1,6 +1,11 @@
-import Torus.HeatKernel
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+module
+
+public import Torus.HeatKernel
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -112,7 +117,7 @@ lemma summable_gaussianPDFReal_int {v : ℝ≥0} (hv : v ≠ 0) (u : ℝ) :
     intro n
     rw [gaussianPDFReal, sub_zero]
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     cases n with
     | zero =>
         simp only [Nat.cast_zero, zero_mul]
@@ -141,7 +146,7 @@ lemma summable_gaussianPDFReal_int {v : ℝ≥0} (hv : v ≠ 0) (u : ℝ) :
     intro n
     rw [gaussianPDFReal, sub_zero]
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     have hk1 : (1 : ℝ) ≤ (n + 1 : ℕ) := by exact_mod_cast Nat.succ_pos n
     have hval : ((-(n + 1 : ℕ) : ℤ) : ℝ) = -((n + 1 : ℕ) : ℝ) := by push_cast; ring
     rw [hval]
@@ -205,7 +210,7 @@ theorem thetaReal_le_of_le_one {v : ℝ≥0} (hv : v ≠ 0) (hv1 : v ≤ 1) (u :
     intro n
     rw [gaussianPDFReal, sub_zero]
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     cases n with
     | zero =>
         simp only [Nat.cast_zero, zero_mul]
@@ -236,7 +241,7 @@ theorem thetaReal_le_of_le_one {v : ℝ≥0} (hv : v ≠ 0) (hv1 : v ≤ 1) (u :
     intro n
     rw [gaussianPDFReal, sub_zero]
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     have hk1 : (1 : ℝ) ≤ (n + 1 : ℕ) := by exact_mod_cast Nat.succ_pos n
     have hval : (negIdx n : ℝ) = -((n + 1 : ℕ) : ℝ) := by dsimp only [negIdx]; push_cast; ring
     rw [hval]
@@ -686,7 +691,7 @@ theorem periodicHeatReal_le_of_le_one {d : ℕ} {v : ℝ≥0} (hv : v ≠ 0) (hv
   calc
     ∏ j : Fin d, thetaReal v (z j)
         ≤ ∏ _j : Fin d, (thetaShortConst * (v : ℝ) ^ (-(1 : ℝ) / 2)) :=
-          Finset.prod_le_prod (fun j _ => thetaReal_nonneg v (z j))
+          Finset.prod_le_prod₀ (fun j _ => thetaReal_nonneg v (z j))
             (fun j _ => thetaReal_le_of_le_one hv hv1 (z j))
     _ = (thetaShortConst * (v : ℝ) ^ (-(1 : ℝ) / 2)) ^ d := by
           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
@@ -704,7 +709,7 @@ theorem periodicHeatReal_one_ge (d : ℕ) (z : Vec d) :
         = ∏ _j : Fin d, thetaDoeblinConst := by
           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     _ ≤ ∏ j : Fin d, thetaReal 1 (z j) :=
-          Finset.prod_le_prod (fun _ _ => thetaDoeblinConst_pos.le)
+          Finset.prod_le_prod₀ (fun _ _ => thetaDoeblinConst_pos.le)
             (fun j _ => thetaDoeblinConst_le_thetaReal_one (z j))
 
 /-- For all `v ≥ 1`, `periodicHeatReal d v z` is uniformly bounded by `thetaShortConst ^ d`. -/
@@ -1014,13 +1019,13 @@ theorem abs_periodicHeatReal_sub_one_le {d : ℕ} {t : ℝ≥0} (ht : t ≠ 0) (
       rw [hut] at hpow
       have h1c_pow : (1 - c) ^ m ≤ ((1 - c)⁻¹) ^ 2 * Real.exp (-α * (t : ℝ)) := by
         have hpow_eq : (1 - c) ^ m = Real.exp (-α * (m : ℝ)) := by
-          rw [← Real.exp_log h1c_pos, ← Real.exp_nat_mul]
+          rw [← Real.exp_log h1c_pos, ← Real.exp_natCast_mul]
           congr 1; dsimp only [α]; ring
         have hinv_eq : ((1 - c)⁻¹) ^ 2 = Real.exp (2 * α) := by
           have h1 : (1 - c)⁻¹ = Real.exp α := by
             dsimp only [α]
             rw [Real.exp_neg, Real.exp_log h1c_pos]
-          rw [h1, ← Real.exp_nat_mul]
+          rw [h1, ← Real.exp_natCast_mul]
           norm_num
         rw [hpow_eq, hinv_eq, ← Real.exp_add, Real.exp_le_exp]
         nlinarith

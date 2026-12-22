@@ -1,5 +1,10 @@
-import Torus.CellCover
-import Torus.GridPlans
+module
+
+public import Torus.CellCover
+public import Torus.GridPlans
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A finite obstruction to spatial uniformity detected by occupations.
 The discrepancy estimate works pathwise for arbitrary measurable covers

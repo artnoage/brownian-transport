@@ -1,4 +1,9 @@
-import Torus.RoundedWeights
+module
+
+public import Torus.RoundedWeights
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Convergence of bounded mesh weights at all points off the frontier. -/
 

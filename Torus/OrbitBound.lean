@@ -1,4 +1,9 @@
-import Torus.OrbitLaw
+module
+
+public import Torus.OrbitLaw
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The second moment bound is uniform in the period and in the cell
 observed from an independent uniform origin. -/

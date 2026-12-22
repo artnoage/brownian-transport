@@ -1,7 +1,12 @@
-import Torus.WeightedDyadic
-import Torus.TorusHigherMoments
-import Torus.CommonPrices
-import Torus.RationalCosts
+module
+
+public import Torus.WeightedDyadic
+public import Torus.TorusHigherMoments
+public import Torus.CommonPrices
+public import Torus.RationalCosts
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

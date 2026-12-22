@@ -1,4 +1,9 @@
-import Torus.SelectedComparison
+module
+
+public import Torus.SelectedComparison
+public import Torus.Compat
+
+@[expose] public section
 
 /-! One-sided comparison. The lower direction of the original question
 uses only a local *upper* test on the ball. It needs no assumption on

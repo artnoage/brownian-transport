@@ -1,4 +1,9 @@
-import Torus.LineReference
+module
+
+public import Torus.LineReference
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

@@ -1,4 +1,9 @@
-import Torus.Endpoint
+module
+
+public import Torus.Endpoint
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Conditional conclusion. The open part is stated in terms of windows at unit
 intensity, finite scale merge estimates and the high-power correction. -/

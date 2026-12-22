@@ -1,10 +1,15 @@
-import Torus.Problem
-import Mathlib.Probability.ProductMeasure
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.Independence.CharacteristicFunction
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
+module
+
+public import Torus.Problem
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.Independence.CharacteristicFunction
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -948,7 +953,7 @@ lemma measurable_gluedBM (t : ℝ≥0) : Measurable (gluedBM t) := by
 lemma isPreBrownianReal_gluedBM : IsPreBrownianReal gluedBM realBMMeasure := by
   refine ⟨fun I ↦ ?_⟩
   have hmeas_rest : Measurable (fun ω : RealBMSpace ↦ I.restrict (gluedBM · ω)) :=
-    measurable_pi_lambda _ fun t ↦ measurable_gluedBM t.1
+    Measurable.of_eval fun t ↦ measurable_gluedBM t.1
   refine ⟨hmeas_rest.aemeasurable, ?_⟩
   have htoLp_meas : Measurable (fun x : I → ℝ ↦ WithLp.toLp 2 x) := by fun_prop
   have hofLp_meas : Measurable (fun x : EuclideanSpace ℝ I ↦ WithLp.ofLp x) := by fun_prop
@@ -957,7 +962,7 @@ lemma isPreBrownianReal_gluedBM : IsPreBrownianReal gluedBM realBMMeasure := by
         multivariateGaussian 0 (covMatrix I) := by
     have : IsProbabilityMeasure
         (realBMMeasure.map (fun ω ↦ WithLp.toLp 2 (I.restrict (gluedBM · ω)))) :=
-      Measure.isProbabilityMeasure_map (htoLp_meas.comp hmeas_rest).aemeasurable
+      SharpTorus.isProbabilityMeasure_map (htoLp_meas.comp hmeas_rest).aemeasurable
     refine Measure.ext_of_charFun (funext fun x ↦ ?_)
     rw [charFun_multivariateGaussian (posSemidef_covMatrix I) x]
     have hM_ex : ∃ M : ℕ, ∀ t : I, (t.1 : ℝ) ≤ (M : ℝ) := by
@@ -1113,10 +1118,10 @@ lemma iIndepFun_comp_measurePreserving {ι Ω₁ Ω₂ : Type*} {β : ι → Typ
     {f : Ω₁ → Ω₂} (hf : MeasurePreserving f P₁ P₂)
     {X : (i : ι) → Ω₂ → β i} (mX : ∀ i, Measurable (X i)) (hX : iIndepFun X P₂) :
     iIndepFun (fun i ω ↦ X i (f ω)) P₁ := by
-  have : IsProbabilityMeasure P₂ := hf.map_eq ▸ Measure.isProbabilityMeasure_map hf.measurable.aemeasurable
+  have : IsProbabilityMeasure P₂ := hf.map_eq ▸ SharpTorus.isProbabilityMeasure_map hf.measurable.aemeasurable
   rw [iIndepFun_iff_map_fun_eq_infinitePi_map (X := fun i ω ↦ X i (f ω))
     (fun i ↦ (mX i).comp hf.measurable)]
-  have hm : Measurable (fun ω₂ : Ω₂ ↦ fun i ↦ X i ω₂) := measurable_pi_lambda _ mX
+  have hm : Measurable (fun ω₂ : Ω₂ ↦ fun i ↦ X i ω₂) := Measurable.of_eval mX
   have h1 : P₁.map (fun ω₁ i ↦ X i (f ω₁)) = P₂.map (fun ω₂ i ↦ X i ω₂) := by
     rw [← hf.map_eq, Measure.map_map hm hf.measurable]
     rfl
@@ -1141,7 +1146,7 @@ theorem canonical_brownianSample (d : ℕ) (μ : Measure (Vec d)) [IsProbability
   have hmp_snd : MeasurePreserving Prod.snd (canonicalSampleMeasure d μ) PW :=
     measurePreserving_snd
   have hbm_meas : Measurable (fun (b : RealBMSpace) (t : ℝ≥0) ↦ gluedBM t b) :=
-    measurable_pi_lambda _ fun t ↦ measurable_gluedBM t
+    Measurable.of_eval fun t ↦ measurable_gluedBM t
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i j
     have hmp : MeasurePreserving (fun ω : CanonicalSampleSpace d ↦ ω.2 (i, j))
@@ -1167,8 +1172,8 @@ theorem canonical_brownianSample (d : ℕ) (μ : Measure (Vec d)) [IsProbability
   · have hW_meas :
         Measurable (fun (w : (ℕ × Fin d) → RealBMSpace) (i : ℕ) (j : Fin d) (t : ℝ≥0) ↦
           gluedBM t (w (i, j))) :=
-      measurable_pi_lambda _ fun i ↦ measurable_pi_lambda _ fun j ↦
-        measurable_pi_lambda _ fun t ↦ (measurable_gluedBM t).comp (measurable_pi_apply (a := (i, j)))
+      Measurable.of_eval fun i ↦ Measurable.of_eval fun j ↦
+        Measurable.of_eval fun t ↦ (measurable_gluedBM t).comp (measurable_pi_apply (a := (i, j)))
     rw [hP_eq]
     exact indepFun_prod (X := id)
       (Y := fun (w : (ℕ × Fin d) → RealBMSpace) (i : ℕ) (j : Fin d) (t : ℝ≥0) ↦

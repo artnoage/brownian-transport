@@ -1,6 +1,11 @@
-import Torus.Line
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
+module
+
+public import Torus.Line
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Compact
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

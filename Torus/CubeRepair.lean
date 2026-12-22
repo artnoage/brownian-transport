@@ -1,8 +1,13 @@
-import Torus.Charge
-import Torus.Cube
-import Torus.CubeFiber
-import Torus.Clip
-import Torus.GlueTriangle
+module
+
+public import Torus.Charge
+public import Torus.Cube
+public import Torus.CubeFiber
+public import Torus.Clip
+public import Torus.GlueTriangle
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

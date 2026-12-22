@@ -1,4 +1,9 @@
-import Torus.CommonIntensity
+module
+
+public import Torus.CommonIntensity
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A common positive limit at fixed parameters. The two samples in this
 formulation may live on different probability spaces. -/

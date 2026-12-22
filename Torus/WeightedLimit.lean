@@ -1,6 +1,11 @@
-import Torus.CompactModel
-import Torus.CodeSupport
-import Mathlib.MeasureTheory.MeasurableSpace.Prod
+module
+
+public import Torus.CompactModel
+public import Torus.CodeSupport
+public import Mathlib.MeasureTheory.MeasurableSpace.Prod
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

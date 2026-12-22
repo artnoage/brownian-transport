@@ -1,4 +1,9 @@
-import Torus.Decode
+module
+
+public import Torus.Decode
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A compact state space for cell observations. The compactification
 does not impose a deterministic bound on the mass of a cell. -/
@@ -71,7 +76,7 @@ theorem measurable_place : Measurable (place (d := d)) := by
 def cellUniform (d : ℕ) := (phase d).map place
 
 instance cellUniform_probability (d : ℕ) : IsProbabilityMeasure (cellUniform d) :=
-  Measure.isProbabilityMeasure_map measurable_place.aemeasurable
+  SharpTorus.isProbabilityMeasure_map measurable_place.aemeasurable
 
 theorem cellUniform_map (d : ℕ) : (cellUniform d).map Subtype.val = phase d := by
   rw [cellUniform, Measure.map_map measurable_subtype_coe measurable_place]

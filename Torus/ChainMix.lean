@@ -1,4 +1,9 @@
-import Torus.ChainSeries
+module
+
+public import Torus.ChainSeries
+public import Torus.Compat
+
+@[expose] public section
 
 /-! An additive limit of Green coefficients gives the binomial
 convolution of the corresponding moments. -/

@@ -1,4 +1,9 @@
-import Torus.SourceMean
+module
+
+public import Torus.SourceMean
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Marginals of the retained and incoming pieces. -/
 

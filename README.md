@@ -1,77 +1,47 @@
-# Brownian transport on the ball and the flat torus
+# Brownian transport on the ball and the flat torus: Lean 4 proof
 
-A path paints the places it visits. What does it cost to spread that paint evenly? A shortcut across a seam can make a single trip 576 times cheaper. In the limit studied here, shortcuts cannot lower the leading price of the whole painting.
+Run a Brownian motion on the flat torus of dimension $d$ for a long time $T$. Move the mass of its occupation measure to the uniform measure, where a unit of mass moved over a distance $a$ costs $a^p$. Mariani and Trevisan ([arXiv:2307.10325v2](https://arxiv.org/abs/2307.10325v2)) showed that the expected cost is asymptotically at most $c\,T^{1-p/(d-2)}$, where $c$ is the constant of the corresponding limit for independent Brownian paths in a ball. They asked (Section 1.3, question 1) whether this bound is the limit.
 
-**[Download the film · 24:02](https://github.com/artnoage/brownian-transport/releases/download/v1.0/brownian-transport.mp4)** · [Release and captions](https://github.com/artnoage/brownian-transport/releases/tag/v1.0) · [Proof guide](paper/brownian-transport.pdf) · [TeX](paper/brownian-transport.tex) · [Lean theorem](Torus/Result.lean)
+**Theorem** (`BrownianTransport.common_limit`). It is, for $d=3$ and $0<p<1/2$, for $d=4$ and $0<p<1$, and for $d\ge5$ and every $p>0$. The ball limit is proved as well, with the same constant $0<c<\infty$.
 
-[![The film shows a cyan Brownian path and the uniform gold distribution of the same mass.](film/preview.jpg)](https://github.com/artnoage/brownian-transport/releases/tag/v1.0)
+The theorem concerns expected costs. It gives no value for $c$ and no almost sure statement.
 
-The animated film builds the argument from a two-tap transport problem to the boundary repair. It includes English narration by George via ElevenLabs, switchable English subtitles and 17 chapter markers. The [transcript](film/transcript.md), [chapter list](film/chapters.txt), [SRT](film/brownian-transport.en.srt) and [WebVTT](film/brownian-transport.en.vtt) are available separately. Its two-dimensional diagrams are illustrations.
+## Files
 
-## The theorem
-
-This repository gives a Lean proof of [Left to Solve problem arxiv-2307.10325](https://lefttosolve.com/p/arxiv-2307.10325), based on [Mariani and Trevisan, §1.3, question 1](https://arxiv.org/abs/2307.10325v2). Write $\mathcal C_{p,U}$ for the minimum cost of transporting the occupation in $U$ to the uniform measure of the same mass there. Each unit transported a distance $a$ costs $a^p$.
-
-* On the unit ball $D$, $\sigma_n$ sums the occupations of $n$ independent Brownian motions started uniformly on the sphere and run forever. The distance is Euclidean.
-* On the unit flat torus, $\mu_T$ is the occupation of one uniformly started Brownian motion up to real time $T$. The distance is periodic.
-
-With $\alpha=1-p/(d-2)$ and $a_d=2\pi^{d/2}/\Gamma(d/2-1)$, the result is
-
-$$
-\lim_{n\to\infty}
-\frac{\mathbb E\,\mathcal C_{p,D}(\sigma_n)}{|D|(n/a_d)^\alpha}
-=
-\lim_{T\to\infty}
-\frac{\mathbb E\,\mathcal C_{p,\mathbb T^d}(\mu_T)}{T^\alpha}
-= c_{d,p}\in(0,\infty).
-$$
-
-| Dimension | Powers covered |
+| File | Content |
 | --- | --- |
-| 3 | $0<p<1/2$ |
-| 4 | $0<p<1$ |
-| 5 and higher | Every $p>0$ |
+| [`Challenge.lean`](Challenge.lean) | The definitions and the statement, for a reader to audit. It imports only Mathlib. |
+| [`Solution.lean`](Solution.lean) | The same statement, proved from `Torus.Result`. |
+| [`Torus/`](Torus) | The proof. Start at [`Result.lean`](Torus/Result.lean). |
+| [`comparator.json`](comparator.json), [`formalization.yaml`](formalization.yaml) | Settings and metadata for the [Palomar registry](https://palomar-registry.org). |
 
-The cost retains the actual mass and has no root. The expectation is taken before the limit. The result gives no numerical value for the constant or almost sure convergence claim. [`SharpTorus.sharp_limit`](Torus/Result.lean) also identifies the same constant as the limit of expected costs per volume in growing cubes of a stationary random measure.
+## How the proof goes
 
-## Follow the argument
+1. After rescaling, the occupation seen from a typical place has the same limit law for both experiments ([`UniqueField`](Torus/UniqueField.lean)).
+2. The cost per volume is asymptotically at most the cost on a large cube of this limiting random measure ([`AllTorus`](Torus/AllTorus.lean), [`BallLargePower`](Torus/BallLargePower.lean)).
+3. For the lower bound the optimal plan is not cut into boxes. The whole plan is passed to a stationary limit ([`FieldEnergy`](Torus/FieldEnergy.lean)).
+4. That one plan gives plans on large cubes. For $p<1$ the edges that cross the boundary are replaced directly ([`Crossing`](Torus/Crossing.lean)). For $p\ge1$ a smooth cutoff is used, and averaging the plan with its mirror image cancels the main error ([`SymmetricCost`](Torus/SymmetricCost.lean), [`SourceCancellation`](Torus/SourceCancellation.lean)).
 
-| Film | Question | Guide | Lean entry points |
-| --- | --- | --- | --- |
-| 00:00 | Why can the order of averaging and optimizing change the answer? | p. 1 | [Problem](Torus/Problem.lean), [Assembly](Torus/Assembly.lean) |
-| 03:47 | What fixes the exponent, and where might a constant come from? | pp. 1–2 | [Scales](Torus/Scales.lean), [BallMoments](Torus/BallMoments.lean) |
-| 07:39 | Why do both experiments give the same cost in a fixed cube? | pp. 2–3 | [TorusRenewal](Torus/TorusRenewal.lean), [PowerMesh](Torus/PowerMesh.lean), [CommonPrices](Torus/CommonPrices.lean) |
-| 09:25 | What does it cost to merge locally uniform boxes? | p. 4 | [WeightedDyadic](Torus/WeightedDyadic.lean), [BallLargePower](Torus/BallLargePower.lean) |
-| 12:05 | Can a cheap plan survive in an infinite landscape? | pp. 4–5 | [MarkLimit](Torus/MarkLimit.lean), [FieldEnergy](Torus/FieldEnergy.lean) |
-| 13:57 | Why does direct repair stop working at one? | p. 6 | [Crossing](Torus/Crossing.lean), [TwoScaleRepair](Torus/TwoScaleRepair.lean) |
-| 16:38 | What cancels the long-distance error? | pp. 6–7 | [SymmetricCost](Torus/SymmetricCost.lean), [BoxDrift](Torus/BoxDrift.lean), [SourceCancellation](Torus/SourceCancellation.lean) |
-| 21:03 | Why does the inequality loop close? | pp. 4, 8 | [FixedPrice](Torus/FixedPrice.lean), [SharpPrice](Torus/SharpPrice.lean), [Result](Torus/Result.lean) |
+For $p>1$ and $d\ge5$ the torus limit can also be deduced from Corollary 8.10 of [Goldman, Huesmann, Trevisan and Wachtel](https://hexagonmath.org/2611.01214v1), whose method for $p\ge1$ has the same outline as step 4. We know of no earlier proof for $p\le1$.
 
-Mariani and Trevisan identified the positive ball limit and obtained the torus upper bound. The reverse comparison is the main difficulty. The proof uses local limits, stationary plans and a repair that preserves the signs of the jumps. See [the historical notes and sources](film/reading.md) for related work on boundary costs.
+## Check it
 
-## Check the proof
-
-The modular proof has 283 modules plus an [axiom audit](Torus/Audit.lean). [Result.lean](Torus/Result.lean) proves `OMA.S_arxiv_2307_10325.main` verbatim and then `OMA.solution`. It also proves the three obligations of the existing [R1 reduction](statements/arxiv-2307.10325.R1.lean) in `SharpTorus.sharp_torus`.
-
-Lean 4.33.1 and the Mathlib revision are pinned in [lean-toolchain](lean-toolchain) and [lakefile.toml](lakefile.toml). With Lean via elan, Lake and Python 3 installed, run the following from the repository root.
+Lean 4.37.1 and Mathlib v4.37.1 are pinned. With [elan](https://github.com/leanprover/elan) installed:
 
 ```sh
-python3 scripts/goal.py --check
-lake update
 lake exe cache get
-lake build Torus.Result
-lake env lean Torus/Audit.lean
-lake env leanchecker --fresh Torus.Result
+lake build
+echo 'import Solution
+#print axioms BrownianTransport.common_limit' > /tmp/ax.lean && lake env lean /tmp/ax.lean
+lake env leanchecker --fresh Solution
 ```
 
-The [input snapshots](statements) preserve the upstream statements for comparison. The original problem file contains the upstream `sorry`. The modular proof imports neither snapshot. It uses [the definitions and proposition](Torus/Problem.lean) and proves the full target. The fresh check and the [saved evidence](code-checks) serve different purposes. To inspect the recorded run, use `python3 scripts/audit.py --replayed`.
+The only `sorry` is the one in `Challenge.lean`. The proof depends on `propext`, `Classical.choice` and `Quot.sound`.
 
-The [single-file export](challenge/arxiv-2307.10325.lean) imports the original challenge statement. Run `lake env python3 scripts/check_single.py` to compile it in isolation and check the type and dependencies of `OMA.solution`. The [size and verification record](code-checks/README.md#challenge-policy) explains how the export became 16.4% smaller. The modular proof and film remain unchanged.
+## About this branch
 
-The 2,691,223-byte export exceeds the ordinary 512 KiB cap. We have requested a [size allowance](https://github.com/lefttosolve2/open-math-agents/issues/327661) for the [single proof](https://github.com/lefttosolve2/open-math-agents/pull/327650). The [ball reduction](https://github.com/lefttosolve2/open-math-agents/pull/327728) and [two comparison reductions](https://github.com/lefttosolve2/open-math-agents/pull/327769) are a second route through the existing R1. Each reduction leaves explicit mathematical steps to prove. See [Left to Solve](https://lefttosolve.com/p/arxiv-2307.10325) for the official verdict.
+This is a port of the modules on the [`main`](https://github.com/artnoage/brownian-transport/tree/main) branch, which use Lean 4.33.1, to the module system and Lean 4.37.1. The mathematical content is unchanged. The [`main`](https://github.com/artnoage/brownian-transport/tree/main) branch also has the text, the film and the single-file version for [Left to Solve](https://lefttosolve.com/p/arxiv-2307.10325).
 
-## Credits and sources
+## Credits
 
-The formal proof and exposition were developed by Codex with Gemini and Hermes under the direction of Vaios Laschos. The original formal statement is credited to [@OriRune](https://github.com/OriRune) and the R1 reduction to [@skycreeper233](https://github.com/skycreeper233). See the [upstream repository](https://github.com/lefttosolve2/open-math-agents), [LICENSE](LICENSE) and [NOTICE](NOTICE).
-
-The [TeX source](paper) includes the text, the finite-mesh and sampling sections, and a small script for the page furniture and PDF checks. From `paper/`, run `uv run build.py` with TeX Live, latexmk and uv installed.
+Author: Vaios Laschos. The proof and the Lean code were produced by AI systems (Codex, Gemini, Hermes and Claude) working under his direction. The formal statement was written by [@OriRune](https://github.com/OriRune) for Left to Solve. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

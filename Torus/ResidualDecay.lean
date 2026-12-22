@@ -1,5 +1,10 @@
-import Torus.ResidualMean
-import Torus.FieldTail
+module
+
+public import Torus.ResidualMean
+public import Torus.FieldTail
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Two vanishing errors in the averaged boundary comparison. -/
 

@@ -1,5 +1,10 @@
-import Torus.CoverDefect
-import Torus.NearUniform
+module
+
+public import Torus.CoverDefect
+public import Torus.NearUniform
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A closed set missing the uniform cell and receiving positive
 occupation weight in every finite torus and every weak limit. -/

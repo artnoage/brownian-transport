@@ -1,11 +1,16 @@
-import Torus.Problem
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.MeasureTheory.Function.Floor
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.GiryMonad
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.Process.FiniteDimensionalLaws
+module
+
+public import Torus.Problem
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -107,7 +112,7 @@ lemma measurable_dyadicRecon_comp {α : Type*} [MeasurableSpace α]
 lemma measurable_codePath {d : ℕ} :
     Measurable (fun p : ℝ × PathCode d => codePath p.2 p.1) := by
   unfold codePath
-  refine measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun j => ?_
   have h1 : Measurable (fun p : ℝ × PathCode d => p.2.1 j) :=
     (measurable_pi_apply j).comp (measurable_fst.comp measurable_snd)
   have ht : Measurable (fun p : ℝ × PathCode d => p.1.toNNReal) :=
@@ -161,7 +166,7 @@ lemma measurable_codeBallOccupation {d : ℕ} (n : ℕ) :
 lemma measurable_codeTorusPath {d : ℕ} :
     Measurable (fun p : ℝ × SampleCode d => fun j : Fin d =>
       Int.fract (codePath (p.2.1 0, p.2.2 0) p.1 j)) := by
-  refine measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun j => ?_
   refine measurable_fract.comp ?_
   have hcode : Measurable (fun p : ℝ × SampleCode d =>
       (p.1, (p.2.1 0, p.2.2 0))) :=
@@ -216,19 +221,19 @@ lemma brownianSample_aemeasurable_W_eval (hS : BrownianSample P W Y μ)
 lemma brownianSample_aemeasurable_W_dyadic_coord (hS : BrownianSample P W Y μ)
     (i : ℕ) (j : Fin d) :
     AEMeasurable (fun ω (p : ℕ × ℕ) => W i j (dyadicTime p) ω) P :=
-  aemeasurable_pi_lambda _ fun p => brownianSample_aemeasurable_W_eval hS i j (dyadicTime p)
+  AEMeasurable.of_eval fun p => brownianSample_aemeasurable_W_eval hS i j (dyadicTime p)
 
 lemma brownianSample_aemeasurable_W_dyadic_path (hS : BrownianSample P W Y μ) (i : ℕ) :
     AEMeasurable (fun ω (j : Fin d) (p : ℕ × ℕ) => W i j (dyadicTime p) ω) P :=
-  aemeasurable_pi_lambda _ fun j => brownianSample_aemeasurable_W_dyadic_coord hS i j
+  AEMeasurable.of_eval fun j => brownianSample_aemeasurable_W_dyadic_coord hS i j
 
 lemma brownianSample_aemeasurable_W_dyadic_all (hS : BrownianSample P W Y μ) :
     AEMeasurable (fun ω (i : ℕ) (j : Fin d) (p : ℕ × ℕ) => W i j (dyadicTime p) ω) P :=
-  aemeasurable_pi_lambda _ fun i => brownianSample_aemeasurable_W_dyadic_path hS i
+  AEMeasurable.of_eval fun i => brownianSample_aemeasurable_W_dyadic_path hS i
 
 lemma brownianSample_aemeasurable_Y_all (hS : BrownianSample P W Y μ) :
     AEMeasurable (fun ω i => Y i ω) P :=
-  aemeasurable_pi_lambda _ fun i => (hS.2.2.2.1 i).1
+  AEMeasurable.of_eval fun i => (hS.2.2.2.1 i).1
 
 lemma brownianSample_aemeasurable_sampleCode (hS : BrownianSample P W Y μ) :
     AEMeasurable (sampleCode W Y) P :=
@@ -308,7 +313,7 @@ lemma measurable_dyadicMotionVersion_eval (hS : BrownianSample P W Y μ)
 lemma measurable_dyadicMotionVersion_path (hS : BrownianSample P W Y μ)
     (i : ℕ) (j : Fin d) :
     Measurable (fun ω t => dyadicMotionVersion hS i j t ω) :=
-  measurable_pi_lambda _ fun t => measurable_dyadicMotionVersion_eval hS i j t
+  Measurable.of_eval fun t => measurable_dyadicMotionVersion_eval hS i j t
 
 lemma measurable_dyadicInitialVersion (hS : BrownianSample P W Y μ) (i : ℕ) :
     Measurable (dyadicInitialVersion hS i) :=
@@ -397,7 +402,7 @@ lemma brownianSample_aemeasurable_W_path (hS : BrownianSample P W Y μ)
 lemma brownianSample_aemeasurable_W_all (hS : BrownianSample P W Y μ) :
     AEMeasurable (fun ω i j t => W i j t ω) P := by
   refine ⟨fun ω i j t => dyadicMotionVersion hS i j t ω,
-    measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j =>
+    Measurable.of_eval fun i => Measurable.of_eval fun j =>
       measurable_dyadicMotionVersion_path hS i j, ?_⟩
   filter_upwards [ae_dyadicVersion_eq hS] with ω hω
   funext i j t
@@ -482,7 +487,7 @@ lemma brownianSample_lintegral_torusOccupation (hS : BrownianSample P W Y μ) (T
   have hae := ae_dyadicVersion_eq hS
   have hpath_meas : Measurable (fun p : ℝ × Ω => fun j : Fin d =>
       Int.fract (path W' Y' 0 p.2 p.1 j)) := by
-    refine measurable_pi_lambda _ fun j => measurable_fract.comp ?_
+    refine Measurable.of_eval fun j => measurable_fract.comp ?_
     exact (measurable_pi_apply j).comp (measurable_path_dyadicVersion hS 0)
   have h1 : ∫⁻ ω, (∫⁻ x, f x ∂(torusOccupation W Y T ω)) ∂P =
       ∫⁻ ω, (∫⁻ t in Set.Icc (0 : ℝ) T, f (fun j => Int.fract (path W' Y' 0 ω t j))) ∂P := by
@@ -523,7 +528,7 @@ lemma brownianSample_lintegral_ballOccupation_apply (hS : BrownianSample P W Y �
   rw [brownianSample_lintegral_ballOccupation hS n hind]
   refine Finset.sum_congr rfl fun i _ => lintegral_congr fun t => ?_
   have hmeas_pt : AEMeasurable (fun ω => path W Y i ω t) P :=
-    aemeasurable_pi_lambda _ fun j =>
+    AEMeasurable.of_eval fun j =>
       ((measurable_pi_apply j).comp_aemeasurable (hS.2.2.2.1 i).1).add
         (brownianSample_aemeasurable_W_eval hS i j t.toNNReal)
   rw [← lintegral_indicator_one hs, lintegral_map' hind.aemeasurable hmeas_pt]
@@ -541,7 +546,7 @@ lemma brownianSample_lintegral_torusOccupation_apply (hS : BrownianSample P W Y 
   rw [brownianSample_lintegral_torusOccupation hS T hind]
   refine lintegral_congr fun t => ?_
   have hmeas_pt : AEMeasurable (fun ω j => Int.fract (path W Y 0 ω t j)) P :=
-    aemeasurable_pi_lambda _ fun j =>
+    AEMeasurable.of_eval fun j =>
       measurable_fract.comp_aemeasurable
         (((measurable_pi_apply j).comp_aemeasurable (hS.2.2.2.1 0).1).add
           (brownianSample_aemeasurable_W_eval hS 0 j t.toNNReal))
@@ -571,7 +576,7 @@ lemma brownianSample_iIndepFun_coord_restrict (hS : BrownianSample P W Y μ)
 lemma brownianSample_iIndepFun_coord_dyadic (hS : BrownianSample P W Y μ) (i : ℕ) :
     iIndepFun (fun j : Fin d => fun ω (p : ℕ × ℕ) => W i j (dyadicTime p) ω) P :=
   (brownianSample_iIndepFun_coord hS i).comp (fun _ f p => f (dyadicTime p))
-    (fun _ => measurable_pi_lambda _ fun p => measurable_pi_apply (dyadicTime p))
+    (fun _ => Measurable.of_eval fun p => measurable_pi_apply (dyadicTime p))
 
 lemma brownianSample_iIndepFun_motion_restrict (hS : BrownianSample P W Y μ) (I : Finset ℝ≥0) :
     iIndepFun (fun ij : ℕ × Fin d => fun ω => I.restrict (W ij.1 ij.2 · ω)) P :=
@@ -580,12 +585,12 @@ lemma brownianSample_iIndepFun_motion_restrict (hS : BrownianSample P W Y μ) (I
 lemma brownianSample_iIndepFun_motion_dyadic (hS : BrownianSample P W Y μ) :
     iIndepFun (fun ij : ℕ × Fin d => fun ω (p : ℕ × ℕ) => W ij.1 ij.2 (dyadicTime p) ω) P :=
   hS.2.2.1.comp (fun _ f p => f (dyadicTime p))
-    (fun _ => measurable_pi_lambda _ fun p => measurable_pi_apply (dyadicTime p))
+    (fun _ => Measurable.of_eval fun p => measurable_pi_apply (dyadicTime p))
 
 lemma brownianSample_indepFun_Y_W_restrict (hS : BrownianSample P W Y μ) (I : Finset ℝ≥0) :
     IndepFun (fun ω i => Y i ω) (fun ω i j => I.restrict (W i j · ω)) P := by
   have hψ : Measurable (fun (w : ℕ → Fin d → ℝ≥0 → ℝ) (i : ℕ) (j : Fin d) => I.restrict (w i j)) :=
-    measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j =>
+    Measurable.of_eval fun i => Measurable.of_eval fun j =>
       (Finset.measurable_restrict I).comp
         ((measurable_pi_apply j).comp (measurable_pi_apply i))
   exact hS.2.2.2.2.2.comp measurable_id hψ
@@ -594,8 +599,8 @@ lemma brownianSample_indepFun_Y_W_dyadic (hS : BrownianSample P W Y μ) :
     IndepFun (fun ω i => Y i ω) (fun ω i j (p : ℕ × ℕ) => W i j (dyadicTime p) ω) P := by
   have hψ : Measurable (fun (w : ℕ → Fin d → ℝ≥0 → ℝ) (i : ℕ) (j : Fin d) (p : ℕ × ℕ) =>
       w i j (dyadicTime p)) :=
-    measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j =>
-      measurable_pi_lambda _ fun p =>
+    Measurable.of_eval fun i => Measurable.of_eval fun j =>
+      Measurable.of_eval fun p =>
         (measurable_pi_apply (dyadicTime p)).comp
           ((measurable_pi_apply j).comp (measurable_pi_apply i))
   exact hS.2.2.2.2.2.comp measurable_id hψ
@@ -603,7 +608,7 @@ lemma brownianSample_indepFun_Y_W_dyadic (hS : BrownianSample P W Y μ) :
 lemma brownianSample_indepFun_Y_W_eval (hS : BrownianSample P W Y μ) (i : ℕ) (t : ℝ≥0) :
     IndepFun (Y i) (fun ω j => W i j t ω) P := by
   have hψ : Measurable (fun (w : ℕ → Fin d → ℝ≥0 → ℝ) (j : Fin d) => w i j t) :=
-    measurable_pi_lambda _ fun j =>
+    Measurable.of_eval fun j =>
       (measurable_pi_apply t).comp ((measurable_pi_apply j).comp (measurable_pi_apply i))
   exact hS.2.2.2.2.2.comp (measurable_pi_apply i) hψ
 
@@ -620,10 +625,10 @@ lemma brownianSample_iIndepFun_W_dyadic_paths (hS : BrownianSample P W Y μ) :
       (fun ω (i : ℕ) (j : Fin d) (p : ℕ × ℕ) => W i j (dyadicTime p) ω) := rfl
   have hmeas_pair : AEMeasurable
       (fun ω (ij : ℕ × Fin d) (p : ℕ × ℕ) => W ij.1 ij.2 (dyadicTime p) ω) P :=
-    aemeasurable_pi_lambda _ fun ij => brownianSample_aemeasurable_W_dyadic_coord hS ij.1 ij.2
+    AEMeasurable.of_eval fun ij => brownianSample_aemeasurable_W_dyadic_coord hS ij.1 ij.2
   have _ : ∀ (i : ℕ) (j : Fin d),
       IsProbabilityMeasure (P.map (fun ω (p : ℕ × ℕ) => W i j (dyadicTime p) ω)) :=
-    fun i j => Measure.isProbabilityMeasure_map (brownianSample_aemeasurable_W_dyadic_coord hS i j)
+    fun i j => SharpTorus.isProbabilityMeasure_map (brownianSample_aemeasurable_W_dyadic_coord hS i j)
   have hmap_pair :
       P.map (fun ω (ij : ℕ × Fin d) (p : ℕ × ℕ) => W ij.1 ij.2 (dyadicTime p) ω) =
         Measure.infinitePi
@@ -647,10 +652,10 @@ lemma brownianSample_iIndepFun_pathCode (hS : BrownianSample P W Y μ) :
   change iIndepFun (fun i : s => pathCode W Y i.1) P
   rw [iIndepFun_iff_map_fun_eq_pi_map (fun i : s => brownianSample_aemeasurable_pathCode hS i.1)]
   have _ : ∀ i : s, IsProbabilityMeasure (P.map (Y i)) :=
-    fun i => Measure.isProbabilityMeasure_map (hS.2.2.2.1 i).1
+    fun i => SharpTorus.isProbabilityMeasure_map (hS.2.2.2.1 i).1
   have _ : ∀ i : s,
       IsProbabilityMeasure (P.map (fun ω (j : Fin d) (p : ℕ × ℕ) => W i j (dyadicTime p) ω)) :=
-    fun i => Measure.isProbabilityMeasure_map (brownianSample_aemeasurable_W_dyadic_path hS i)
+    fun i => SharpTorus.isProbabilityMeasure_map (brownianSample_aemeasurable_W_dyadic_path hS i)
   apply (MeasurableEquiv.arrowProdEquivProdArrow (Vec d) (Fin d → ℕ × ℕ → ℝ) s).map_measurableEquiv_injective
   have hcomp :
       ⇑(MeasurableEquiv.arrowProdEquivProdArrow (Vec d) (Fin d → ℕ × ℕ → ℝ) s) ∘
@@ -658,7 +663,7 @@ lemma brownianSample_iIndepFun_pathCode (hS : BrownianSample P W Y μ) :
       fun ω => (fun (i : s) => Y i ω,
         fun (i : s) (j : Fin d) (p : ℕ × ℕ) => W i j (dyadicTime p) ω) := rfl
   have hmeas_s : AEMeasurable (fun ω (i : s) => pathCode W Y i.1 ω) P :=
-    aemeasurable_pi_lambda _ fun i : s => brownianSample_aemeasurable_pathCode hS i.1
+    AEMeasurable.of_eval fun i : s => brownianSample_aemeasurable_pathCode hS i.1
   rw [AEMeasurable.map_map_of_aemeasurable
       (MeasurableEquiv.arrowProdEquivProdArrow (Vec d) (Fin d → ℕ × ℕ → ℝ) s).measurable.aemeasurable
       hmeas_s,
@@ -668,8 +673,8 @@ lemma brownianSample_iIndepFun_pathCode (hS : BrownianSample P W Y μ) :
     (brownianSample_indepFun_Y_W_dyadic hS).comp
       (Finset.measurable_restrict s) (Finset.measurable_restrict s)
   rw [hind_s.map_prod_eq_prod_map_map
-      (aemeasurable_pi_lambda _ fun i : s => (hS.2.2.2.1 i.1).1)
-      (aemeasurable_pi_lambda _ fun i : s => brownianSample_aemeasurable_W_dyadic_path hS i.1)]
+      (AEMeasurable.of_eval fun i : s => (hS.2.2.2.1 i.1).1)
+      (AEMeasurable.of_eval fun i : s => brownianSample_aemeasurable_W_dyadic_path hS i.1)]
   have hY_s : P.map (fun ω (i : s) => Y i.1 ω) = Measure.pi (fun i : s => P.map (Y i.1)) :=
     (hS.2.2.2.2.1.restrict s).map_fun_eq_pi_map (fun i : s => (hS.2.2.2.1 i.1).1)
   have hW_s : P.map (fun ω (i : s) (j : Fin d) (p : ℕ × ℕ) => W i.1 j (dyadicTime p) ω) =
@@ -704,9 +709,9 @@ lemma isPreBrownianReal_map_dyadic_eq {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω�
   have : IsProbabilityMeasure P₁ := hB₁.isGaussianProcess.isProbabilityMeasure
   have : IsProbabilityMeasure P₂ := hB₂.isGaussianProcess.isProbabilityMeasure
   have h1 : AEMeasurable (fun ω (p : ℕ × ℕ) => B₁ (dyadicTime p) ω) P₁ :=
-    aemeasurable_pi_lambda _ fun p => hB₁.aemeasurable (dyadicTime p)
+    AEMeasurable.of_eval fun p => hB₁.aemeasurable (dyadicTime p)
   have h2 : AEMeasurable (fun ω (p : ℕ × ℕ) => B₂ (dyadicTime p) ω) P₂ :=
-    aemeasurable_pi_lambda _ fun p => hB₂.aemeasurable (dyadicTime p)
+    AEMeasurable.of_eval fun p => hB₂.aemeasurable (dyadicTime p)
   have hfin : ∀ I : Finset (ℕ × ℕ),
       P₁.map (fun ω => I.restrict (fun p => B₁ (dyadicTime p) ω)) =
         P₂.map (fun ω => I.restrict (fun p => B₂ (dyadicTime p) ω)) := by
@@ -715,7 +720,7 @@ lemma isPreBrownianReal_map_dyadic_eq {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω�
     let J : Finset ℝ≥0 := I.image dyadicTime
     let φ : (J → ℝ) → (I → ℝ) :=
       fun x p => x ⟨dyadicTime p.1, Finset.mem_image_of_mem dyadicTime p.2⟩
-    have hφ : Measurable φ := measurable_pi_lambda _ fun p => measurable_pi_apply _
+    have hφ : Measurable φ := Measurable.of_eval fun p => measurable_pi_apply _
     have hcomp₁ : (fun ω => I.restrict (fun p => B₁ (dyadicTime p) ω)) =
         φ ∘ (fun ω => J.restrict (B₁ · ω)) := rfl
     have hcomp₂ : (fun ω => I.restrict (fun p => B₂ (dyadicTime p) ω)) =
@@ -729,7 +734,7 @@ lemma isPreBrownianReal_map_dyadic_eq {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω�
   simp_rw [hfin] at hp1
   have _ : ∀ I : Finset (ℕ × ℕ),
       IsProbabilityMeasure (P₂.map (fun ω => I.restrict (fun p => B₂ (dyadicTime p) ω))) :=
-    fun I => Measure.isProbabilityMeasure_map ((Finset.measurable_restrict I).comp_aemeasurable h2)
+    fun I => SharpTorus.isProbabilityMeasure_map ((Finset.measurable_restrict I).comp_aemeasurable h2)
   exact hp1.unique hp2
 
 lemma brownianSample_map_sampleCode_eq {Ω₁ Ω₂ : Type} [MeasurableSpace Ω₁] [MeasurableSpace Ω₂]
@@ -836,11 +841,11 @@ lemma brownianSample_neg (hS : BrownianSample P W Y μ) :
   · intro i j
     filter_upwards [hS.2.1 i j] with ω hω using hω.neg
   · exact hS.2.2.1.comp (fun _ f t => -f t)
-      (fun _ => measurable_pi_lambda _ fun t => (measurable_pi_apply t).neg)
+      (fun _ => Measurable.of_eval fun t => (measurable_pi_apply t).neg)
   · have hψ : Measurable (fun (w : ℕ → Fin d → ℝ≥0 → ℝ) (i : ℕ) (j : Fin d) (t : ℝ≥0) =>
         -w i j t) :=
-      measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j =>
-        measurable_pi_lambda _ fun t =>
+      Measurable.of_eval fun i => Measurable.of_eval fun j =>
+        Measurable.of_eval fun t =>
           measurable_neg.comp
             ((measurable_pi_apply t).comp
               ((measurable_pi_apply j).comp (measurable_pi_apply i)))
@@ -854,11 +859,11 @@ lemma brownianSample_smul (hS : BrownianSample P W Y μ) {c : ℝ≥0} (hc : c �
     filter_upwards [hS.2.1 i j] with ω hω
     exact continuous_const.mul (hω.comp (continuous_const.mul continuous_id))
   · exact hS.2.2.1.comp (fun _ f t => (Real.sqrt (c : ℝ))⁻¹ * f (c * t))
-      (fun _ => measurable_pi_lambda _ fun t => measurable_const.mul (measurable_pi_apply (c * t)))
+      (fun _ => Measurable.of_eval fun t => measurable_const.mul (measurable_pi_apply (c * t)))
   · have hψ : Measurable (fun (w : ℕ → Fin d → ℝ≥0 → ℝ) (i : ℕ) (j : Fin d) (t : ℝ≥0) =>
         (Real.sqrt (c : ℝ))⁻¹ * w i j (c * t)) :=
-      measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j =>
-        measurable_pi_lambda _ fun t =>
+      Measurable.of_eval fun i => Measurable.of_eval fun j =>
+        Measurable.of_eval fun t =>
           measurable_const.mul
             ((measurable_pi_apply (c * t)).comp
               ((measurable_pi_apply j).comp (measurable_pi_apply i)))
@@ -875,7 +880,7 @@ lemma brownianSample_map_initial (hS : BrownianSample P W Y μ)
       (hS.2.2.2.1 i).2]
   · exact hS.2.2.2.2.1.comp (fun _ => φ) (fun _ => hφ)
   · have hΦ : Measurable (fun (y : ℕ → Vec d) (i : ℕ) => φ (y i)) :=
-      measurable_pi_lambda _ fun i => hφ.comp (measurable_pi_apply i)
+      Measurable.of_eval fun i => hφ.comp (measurable_pi_apply i)
     exact hS.2.2.2.2.2.comp hΦ measurable_id
 
 end SampleProperties

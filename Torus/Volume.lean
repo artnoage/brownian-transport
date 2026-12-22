@@ -1,4 +1,9 @@
-import Torus.Dilation
+module
+
+public import Torus.Dilation
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The exact two normalized functions in Goal are costs per unit volume
 of the blown-up occupations. -/

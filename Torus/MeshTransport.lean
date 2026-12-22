@@ -1,4 +1,9 @@
-import Torus.Weak
+module
+
+public import Torus.Weak
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Finite-mesh transport interfaces

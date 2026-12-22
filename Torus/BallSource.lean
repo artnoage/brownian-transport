@@ -1,7 +1,12 @@
-import Torus.BallTag
-import Torus.RootFits
-import Torus.CellAverage
-import Torus.Collar
+module
+
+public import Torus.BallTag
+public import Torus.RootFits
+public import Torus.CellAverage
+public import Torus.Collar
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Source endpoint convergence for ball observations
@@ -307,7 +312,7 @@ lemma integral_cell_ballTag_eq_gridProduct
   let φ : Ω → CellSpace d := fun ω => cellShift i (ballField h n ω)
   have hφ : Measurable φ := (continuous_cellShift i).measurable.comp (measurable_ballField h n)
   let ν : Measure (CellSpace d) := P.map φ
-  have : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map hφ.aemeasurable
+  have : IsProbabilityMeasure ν := SharpTorus.isProbabilityMeasure_map hφ.aemeasurable
   have : IsFiniteMeasure ν := ⟨by simp⟩
   have : IsFiniteMeasure (cellUniform d) := ⟨by simp⟩
   have : IsFiniteMeasure (ν.prod (cellUniform d)) := inferInstance
@@ -345,7 +350,7 @@ lemma gridProductIntegral_abs_le
   let φ : Ω → CellSpace d := fun ω => cellShift j (ballField h n ω)
   have hφ : Measurable φ := (continuous_cellShift j).measurable.comp (measurable_ballField h n)
   let ν : Measure (CellSpace d) := P.map φ
-  have : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map hφ.aemeasurable
+  have : IsProbabilityMeasure ν := SharpTorus.isProbabilityMeasure_map hφ.aemeasurable
   have : IsFiniteMeasure ν := ⟨by simp⟩
   have : IsFiniteMeasure (cellUniform d) := ⟨by simp⟩
   have : IsFiniteMeasure (ν.prod (cellUniform d)) := inferInstance

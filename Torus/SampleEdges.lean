@@ -1,5 +1,10 @@
-import Torus.Observe
-import Torus.BallFirstMoment
+module
+
+public import Torus.Observe
+public import Torus.BallFirstMoment
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Exact normalization for the two sample laws. On the torus the use of an
 integer number of cells smaller than the rescaling length only reduces cost. -/

@@ -1,4 +1,9 @@
-import Torus.FreeChain
+module
+
+public import Torus.FreeChain
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A power rule for tails of nonnegative measurable functions, with
 no finiteness hypothesis. Only the two-time diagonal has to be removed. -/

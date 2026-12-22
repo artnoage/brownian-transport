@@ -1,5 +1,10 @@
-import Torus.BallTag
-import Torus.MarkLimit
+module
+
+public import Torus.BallTag
+public import Torus.MarkLimit
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The two offsets from an interior root. The occupation-biased offset
 is controlled by uniform integrability of the cell masses. -/

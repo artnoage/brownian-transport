@@ -1,5 +1,10 @@
-import Torus.GreenScale
-import Torus.SampleEdges
+module
+
+public import Torus.GreenScale
+public import Torus.SampleEdges
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Every nonempty free chain started in the equilibrium distribution
 acquires exactly the factor 1/n after the ball rescaling. -/

@@ -1,5 +1,10 @@
-import Torus.Views
-import Torus.Conclusion
+module
+
+public import Torus.Views
+public import Torus.Conclusion
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Record the environment seen at each endpoint of an optimal plan. The
 density on its volume marginal is random, including on the event of zero mass. -/

@@ -1,4 +1,9 @@
-import Torus.SamplePlans
+module
+
+public import Torus.SamplePlans
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The two real integrals appearing in the conjecture are genuine finite expectations. -/
 

@@ -1,4 +1,9 @@
-import Torus.OrderedFuture
+module
+
+public import Torus.OrderedFuture
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Ordered moments at infinite horizon. The induction only uses the
 finite-dimensional Markov law and the power rule for tails. -/

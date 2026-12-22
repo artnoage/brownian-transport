@@ -1,4 +1,9 @@
-import Torus.ProfileLimit
+module
+
+public import Torus.ProfileLimit
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A formula for the limiting constant in terms of actual expected
 fixed-window costs. The formula specifies a number without choosing

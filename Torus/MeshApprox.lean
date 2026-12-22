@@ -1,7 +1,12 @@
-import Torus.Charge
-import Torus.Merge
-import Torus.GlueTriangle
-import Torus.MeshCost
+module
+
+public import Torus.Charge
+public import Torus.Merge
+public import Torus.GlueTriangle
+public import Torus.MeshCost
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Deterministic mesh approximation of a box transport cost

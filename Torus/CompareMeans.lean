@@ -1,4 +1,9 @@
-import Torus.Conclusion
+module
+
+public import Torus.Conclusion
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

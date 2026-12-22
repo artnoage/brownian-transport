@@ -1,6 +1,11 @@
-import Torus.BallCollarWeighted
-import Torus.TorusLargePower
-import Torus.Higher
+module
+
+public import Torus.BallCollarWeighted
+public import Torus.TorusLargePower
+public import Torus.Higher
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -31,11 +36,11 @@ lemma transportCost_smul_le {K : Set (Vec d)} {p c : ℝ}
   let π' : Measure (Vec d × Vec d) := ENNReal.ofReal c • (π : Measure (Vec d × Vec d))
   have hfst' : Measure.map Prod.fst π' = ENNReal.ofReal c • μ := by
     dsimp only [π']
-    rw [Measure.map_smul]
+    rw [Measure.map_smul _ measurable_fst.aemeasurable]
     exact congrArg (ENNReal.ofReal c • ·) hπfst
   have hsnd' : Measure.map Prod.snd π' = ENNReal.ofReal c • ν := by
     dsimp only [π']
-    rw [Measure.map_smul]
+    rw [Measure.map_smul _ measurable_snd.aemeasurable]
     exact congrArg (ENNReal.ofReal c • ·) hπsnd
   refine (transportCost_le_of_coupling p euclid_nonneg_pair hfst' hsnd').trans_eq ?_
   dsimp only [π']
@@ -1238,7 +1243,7 @@ theorem ball_density_repair_tendsto {Ω : Type} [MeasurableSpace Ω] {P : Measur
             not_false_eq_true]
       have hSbad_eq : P Sbad = P Sbad' := by
         refine measure_congr ?_
-        change ∀ᵐ ω ∂P, (ω ∈ Sbad) = (ω ∈ Sbad')
+        change ∀ᵐ ω ∂P, (ω ∈ Sbad ↔ ω ∈ Sbad')
         filter_upwards [hζ'_ae] with ω hω
         simp only [Sbad, Sbad', aBall, Set.mem_ofPred_eq, hω]
       have htail_le : (P Sbad).toReal ≤ BtailBall * L ^ (-(((d : ℝ) - 2) / 2) * p) := by

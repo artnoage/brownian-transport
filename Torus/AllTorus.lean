@@ -1,5 +1,10 @@
-import Torus.TorusLargePower
-import Torus.SymmetricCost
+module
+
+public import Torus.TorusLargePower
+public import Torus.SymmetricCost
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Uniform bounds for all admissible torus powers, including real
 horizons, and extraction at the full lower limit. -/
@@ -40,7 +45,10 @@ theorem torus_convex_bound (hd : 5 ≤ d) (hp : 1 ≤ p)
   simp_rw [weightedCost_one_eq_uniformCost] at hb
   change _ ≤ torusUniformConst d p * weightMass _ (box (0 : Vec d) L) at hb
   rw [he] at hb
-  rw [← torus_volume_formula hd3 h p ht',torusPerVolume,box_real_volume _ hl'.le]
+  rw [← torus_volume_formula hd3 h p ht',torusPerVolume]
+  change (∫ ω, uniformCost p (flatAt L) (box 0 L) (blowUp L (torusOccupation W Y T ω)) ∂P) /
+    volume.real (box 0 L) ≤ _
+  rw [box_real_volume _ hl'.le]
   refine (div_le_iff₀ (pow_pos hl' d)).mpr (le_trans ?_ hb)
   have htower := torus_partition_law hd3 h ht'
   have hv : volume (box (0 : Vec d) L) ≠ 0 := by

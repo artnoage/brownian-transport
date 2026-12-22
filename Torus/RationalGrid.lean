@@ -1,4 +1,9 @@
-import Torus.Comparison
+module
+
+public import Torus.Comparison
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Finite rational side lengths suffice to control a continuum of
 scales by one-sided enlargement. The dyadic starting point moves slightly

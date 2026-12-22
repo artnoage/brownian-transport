@@ -1,6 +1,11 @@
-import Torus.CellMixing
-import Mathlib.Analysis.MeanInequalitiesPow
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
+module
+
+public import Torus.CellMixing
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Cancellation of block averages for arbitrary large finite subsets of the
 lattice grid.  The proof uses covariance counting for bounded observables,

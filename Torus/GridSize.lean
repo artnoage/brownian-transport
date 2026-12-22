@@ -1,5 +1,10 @@
-import Torus.SampleEdges
-import Torus.Horizon
+module
+
+public import Torus.SampleEdges
+public import Torus.Horizon
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

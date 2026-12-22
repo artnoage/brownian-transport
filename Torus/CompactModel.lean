@@ -1,4 +1,9 @@
-import Torus.CellSpace
+module
+
+public import Torus.CellSpace
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Compactness and the cell model for any candidate law. -/
 
@@ -39,7 +44,7 @@ theorem shiftInvariant_limit {Q : ℕ → ProbabilityMeasure (CellSpace d)}
   have hc := continuous_cellShift i
   refine ⟨hc.measurable, ?_⟩
   have hm := (ProbabilityMeasure.continuous_map hc).continuousAt.tendsto.comp h
-  have he : (fun n ↦ (Q n).map hc.measurable.aemeasurable) =ᶠ[atTop] Q := by
+  have he : (fun n ↦ (Q n).map (cellShift i)) =ᶠ[atTop] Q := by
     filter_upwards [hQ] with n hn
     exact Subtype.ext (hn i).map_eq
   exact congrArg (fun P : ProbabilityMeasure (CellSpace d) ↦ (P : Measure (CellSpace d)))
@@ -61,7 +66,7 @@ def compactModel (R : Measure (CellSpace d)) [IsProbabilityMeasure R]
     action := cellShift_add
     zero := cellShift_zero
     a := Subtype.val
-    locate := continuous_subtype_val
+    locate := continuous_subtypeVal
     cell := fun k i ↦ k.property i (Set.mem_univ _)
     uniform := cellUniform_map d
     random := hn

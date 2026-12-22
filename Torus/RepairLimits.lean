@@ -1,4 +1,9 @@
-import Torus.CutoffGrid
+module
+
+public import Torus.CutoffGrid
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The three limiting operations in the boundary comparison. -/
 

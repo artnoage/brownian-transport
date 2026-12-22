@@ -1,4 +1,9 @@
-import Torus.CommonReflection
+module
+
+public import Torus.CommonReflection
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Convex averaging of stationary transport kernels. -/
 
@@ -21,7 +26,7 @@ theorem halfSum_id (μ : Measure A) : halfSum μ μ = μ := by
 
 theorem halfSum_map (μ ν : Measure A) {f : A → B} (hf : Measurable f) :
     (halfSum μ ν).map f = halfSum (μ.map f) (ν.map f) := by
-  rw [halfSum,Measure.map_add _ _ hf,Measure.map_smul,Measure.map_smul]
+  rw [halfSum,Measure.map_add _ _ hf,Measure.map_smul _ hf.aemeasurable,Measure.map_smul _ hf.aemeasurable]
   rfl
 
 instance isProbabilityMeasure_halfSum (μ ν : Measure A)

@@ -1,7 +1,12 @@
-import Torus.EdgeLaw
-import Mathlib.MeasureTheory.SetAlgebra
-import Mathlib.Probability.Kernel.CompProdEqIff
-import Mathlib.Probability.Kernel.Composition.Lemmas
+module
+
+public import Torus.EdgeLaw
+public import Mathlib.MeasureTheory.SetAlgebra
+public import Mathlib.Probability.Kernel.CompProdEqIff
+public import Mathlib.Probability.Kernel.Composition.Lemmas
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Restore the source offset in the marked law before taking the conditional plan. -/
 

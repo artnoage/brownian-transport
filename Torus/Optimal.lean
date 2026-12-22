@@ -1,5 +1,10 @@
-import Torus.Minimum
-import Mathlib.MeasureTheory.Function.Floor
+module
+
+public import Torus.Minimum
+public import Mathlib.MeasureTheory.Function.Floor
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Exact measurable minimizers for the transport cost, even for an unbounded
 family of finite masses. -/

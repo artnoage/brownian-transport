@@ -1,4 +1,9 @@
-import Torus.Merge
+module
+
+public import Torus.Merge
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Local finite-restriction versions of one-level merging and the diameter
 bound.

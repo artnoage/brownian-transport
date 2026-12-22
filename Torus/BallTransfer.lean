@@ -1,5 +1,10 @@
-import Torus.LimitAt
-import Torus.BallTarget
+module
+
+public import Torus.LimitAt
+public import Torus.BallTarget
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Connect the pointwise field law to the two global ball observables.
 Here the source averaging identity and the occupation averaging identity

@@ -1,7 +1,12 @@
-import Torus.CodeCut
-import Torus.CellEncoding
-import Torus.WeightedLimit
-import Torus.UniformMesh
+module
+
+public import Torus.CodeCut
+public import Torus.CellEncoding
+public import Torus.WeightedLimit
+public import Torus.UniformMesh
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Express a finite family of code coordinates as one family of bounded
 Brownian tests. A common shift of the root handles negative cell indices. -/

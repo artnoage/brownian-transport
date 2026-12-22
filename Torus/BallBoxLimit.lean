@@ -1,5 +1,10 @@
-import Torus.MeanMesh
-import Torus.MeshMoments
+module
+
+public import Torus.MeanMesh
+public import Torus.MeshMoments
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A true local transport limit for the ball, for every positive
 side and every 0 < p ≤ 1. No random field identification is assumed. -/

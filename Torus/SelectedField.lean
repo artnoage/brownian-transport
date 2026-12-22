@@ -1,6 +1,11 @@
-import Torus.LebesgueCell
-import Torus.Nonuniform
-import Torus.FieldLower
+module
+
+public import Torus.LebesgueCell
+public import Torus.Nonuniform
+public import Torus.FieldLower
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Selection at the lower limit of the actual torus costs. No uniqueness
 or joint convergence assumption is needed to choose this field. -/

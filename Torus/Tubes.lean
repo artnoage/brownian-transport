@@ -1,4 +1,9 @@
-import Torus.Ticks
+module
+
+public import Torus.Ticks
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A path snapshot covers a box of radius r. Its r-neighborhood in the
 transport metric lies in a box of radius 2r, also across the periodic faces. -/

@@ -1,5 +1,10 @@
-import Torus.TorusBlocks
-import Torus.ChainBound
+module
+
+public import Torus.TorusBlocks
+public import Torus.ChainBound
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -898,7 +903,7 @@ private lemma stronglyMeasurable_torusTailMeasLoc {d : ℕ} (L : ℝ) (W : Set (
       have hker := measurable_centeredKernelMeas_comp L hq1 hq2
       have hq3 : Measurable (fun q : ((Fin (j + 1) → ℝ) × Vec d) × Vec d =>
           (fun i : Fin j => q.1.1 i.succ)) :=
-        measurable_pi_lambda _ fun i =>
+        Measurable.of_eval fun i =>
           (measurable_pi_apply i.succ).comp (measurable_fst.comp measurable_fst)
       have htail : Measurable (fun q : ((Fin (j + 1) → ℝ) × Vec d) × Vec d =>
           torusTailMeasLoc d L W V j (fun i => q.1.1 i.succ) q.2) :=
@@ -1365,7 +1370,7 @@ theorem torusOrdered_eq_torusWeightedSum {d : ℕ} (hd : 3 ≤ d) {L R B : ℝ}
     rw [abs_of_nonneg (hV_nn y hy)]; exact hV_le y hy
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
       intro A hA0 hAL
       cases k with
       | zero =>

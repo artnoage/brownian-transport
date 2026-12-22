@@ -1,8 +1,13 @@
-import Torus.RowDrift
-import Torus.Plan
-import Torus.Phase
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.MeanInequalities
+module
+
+public import Torus.RowDrift
+public import Torus.Plan
+public import Torus.Phase
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.MeanInequalities
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Displacement cancellation in physical boxes on the marked glued plan.
 
@@ -259,7 +264,7 @@ lemma card_piFinset_le_of_one {ι : Type*} [Fintype ι] [DecidableEq ι]
       A ^ (Fintype.card ι - 1) := by
     have hle : (∏ k ∈ ({j}ᶜ : Finset ι), (S k).card) ≤
         ∏ _k ∈ ({j}ᶜ : Finset ι), A := by
-      refine Finset.prod_le_prod' ?_
+      refine Finset.prod_le_prod ?_
       intro k _hk
       exact hA k
     calc

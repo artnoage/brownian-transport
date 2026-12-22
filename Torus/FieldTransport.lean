@@ -1,4 +1,9 @@
-import Torus.SharpLower
+module
+
+public import Torus.SharpLower
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Explicit marginal and integrability certificates for the selected field.
 The infinite measure is random. All bounded-box costs in its profile
@@ -39,7 +44,7 @@ theorem CellModel.Approximants.transport (h : M.Approximants p b) (hp : 0 < p) :
   have hi' : Integrable (fun z ↦ euclideanNorm z ^ p) (jumpLaw M.P κ M.a) :=
     (integrable_map_measure hg.aestronglyMeasurable hj.aemeasurable).mpr hki
   have hmar := CellModel.marginals hr
-  refine ⟨_, _, Measure.isProbabilityMeasure_map hj.aemeasurable, hm, ht', hmar, hi',
+  refine ⟨_, _, SharpTorus.isProbabilityMeasure_map hj.aemeasurable, hm, ht', hmar, hi',
     ht'.energy_pos hm hp hi' (hmar.mono fun _ hw ↦ hw.2) ?_, hid.trans_le hke⟩
   intro hn
   apply M.random

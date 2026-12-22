@@ -1,4 +1,9 @@
-import Torus.PairObservation
+module
+
+public import Torus.PairObservation
+public import Torus.Compat
+
+@[expose] public section
 
 /-! From separated Green chains to mixing for finite continuous observations. -/
 

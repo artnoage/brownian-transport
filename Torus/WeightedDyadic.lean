@@ -1,6 +1,11 @@
-import Torus.TwoScaleRepair
-import Torus.Cost
-import Torus.Tower
+module
+
+public import Torus.TwoScaleRepair
+public import Torus.Cost
+public import Torus.Tower
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -1236,7 +1241,7 @@ theorem weighted_dyadic_step [IsProbabilityMeasure P]
           not_false_eq_true]
     have hSbad_eq : P Sbad = P Sbad' := by
       refine measure_congr ?_
-      change ∀ᵐ ω ∂P, (ω ∈ Sbad) = (ω ∈ Sbad')
+      change ∀ᵐ ω ∂P, (ω ∈ Sbad ↔ ω ∈ Sbad')
       filter_upwards [hη_ae] with ω hω
       simp only [Sbad, Sbad', Set.mem_ofPred_eq, hω]
     have hbad_int : Integrable (fun ω => if weightedRatio w (Par α) (η ω) < 1 / 2 then Cbad else 0) P :=

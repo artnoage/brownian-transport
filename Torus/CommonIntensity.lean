@@ -1,5 +1,10 @@
-import Torus.FieldEnergy
-import Torus.FieldIdentities
+module
+
+public import Torus.FieldEnergy
+public import Torus.FieldIdentities
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Identification of the common field does not require the existence of
 a stationary transport at the exponent being tested. -/

@@ -1,4 +1,9 @@
-import Torus.CellIntensity
+module
+
+public import Torus.CellIntensity
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Recovering finite local mass laws from a weak field limit
@@ -49,7 +54,7 @@ lemma measurable_localMassVector {k : ℕ} (j : Fin k → Grid d)
     {B : Fin k → Set (UnitCell d)} (hB : ∀ i, MeasurableSet (B i)) :
     Measurable (localMassVector (d := d) j B) := by
   unfold localMassVector
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   have hm : Measurable (fun e : CellSpace d => decodeCell (e (j i)) (B i)) :=
     (Measure.measurable_coe (hB i)).comp
       (measurable_decodeCell.comp (measurable_pi_apply (j i)))
@@ -80,7 +85,7 @@ lemma continuousOn_decodeCellFinite_cap (N : ℝ≥0) :
   let K : Set (CellCode (UnitCell d)) := cellCode '' C
   let f : C → CellCode (UnitCell d) := fun μ => cellCode (μ : FiniteMeasure (UnitCell d))
   have hfcont : Continuous f :=
-    continuous_testCode.comp continuous_subtype_val
+    continuous_testCode.comp continuous_subtypeVal
   have hfinj : Function.Injective f := by
     intro μ ν h
     apply Subtype.ext
@@ -99,7 +104,7 @@ lemma continuousOn_decodeCellFinite_cap (N : ℝ≥0) :
   let g : Set.range f → FiniteMeasure (UnitCell d) :=
     fun z => (e.symm z).val
   have hg_cont : Continuous g :=
-    continuous_subtype_val.comp e.symm.continuous
+    continuous_subtypeVal.comp e.symm.continuous
   have hg_eq : (Set.range f).domRestrict
       (fun z : CellCode (UnitCell d) => decodeCellFinite z) = g := by
     funext z
@@ -361,18 +366,18 @@ theorem localMeasurements_tendsto {k : ℕ} (j : Fin k → Grid d)
     (hQint : ∀ n, UnitCellIntensity (Q n))
     (hRint : UnitCellIntensity R) :
     Tendsto (fun n => (Q n).map
-        (measurable_localMassVector (d := d) j hB).aemeasurable) atTop
-      (𝓝 (R.map (measurable_localMassVector (d := d) j hB).aemeasurable)) := by
+        (localMassVector (d := d) j B)) atTop
+      (𝓝 (R.map (localMassVector (d := d) j B))) := by
   let F : CellSpace d → Fin k → ℝ := localMassVector j B
   have hFmeas : Measurable F := measurable_localMassVector j hB
   refine MeasureTheory.tendsto_of_forall_isOpen_le_liminf_nat'
-    (μ := R.map hFmeas.aemeasurable) (μs := fun n => (Q n).map hFmeas.aemeasurable) ?_
+    (μ := R.map F) (μs := fun n => (Q n).map F) ?_
   intro G hG
   rcases continuousOn_iff'.mp (continuousOn_localMassVector (d := d) j hB) G hG with
     ⟨U, hUopen, hUeq⟩
   have hlimU := ProbabilityMeasure.le_liminf_measure_open_of_tendsto hQ hUopen
   have hQpre : ∀ n,
-      ((Q n).map hFmeas.aemeasurable : Measure (Fin k → ℝ)) G =
+      ((Q n).map F : Measure (Fin k → ℝ)) G =
         (Q n : Measure (CellSpace d)) U := by
     intro n
     rw [ProbabilityMeasure.map_apply' (Q n) hFmeas.aemeasurable hG.measurableSet]
@@ -389,7 +394,7 @@ theorem localMeasurements_tendsto {k : ℕ} (j : Fin k → Grid d)
       _ = (Q n : Measure (CellSpace d)) (U ∩ localMassGood j B) := by rw [hUeq]
       _ = (Q n : Measure (CellSpace d)) U := measure_inter_conull hzero
   have hRpre :
-      ((R.map hFmeas.aemeasurable : ProbabilityMeasure (Fin k → ℝ)) :
+      ((R.map F : ProbabilityMeasure (Fin k → ℝ)) :
         Measure (Fin k → ℝ)) G =
         (R : Measure (CellSpace d)) U := by
     rw [ProbabilityMeasure.map_apply' R hFmeas.aemeasurable hG.measurableSet]
@@ -406,7 +411,7 @@ theorem localMeasurements_tendsto {k : ℕ} (j : Fin k → Grid d)
       _ = (R : Measure (CellSpace d)) (U ∩ localMassGood j B) := by rw [hUeq]
       _ = (R : Measure (CellSpace d)) U := measure_inter_conull hzero
   rw [hRpre]
-  have hfun : (fun n => (((Q n).map hFmeas.aemeasurable :
+  have hfun : (fun n => (((Q n).map F :
       ProbabilityMeasure (Fin k → ℝ)) : Measure (Fin k → ℝ)) G) =
       fun n => (Q n : Measure (CellSpace d)) U := by
     funext n

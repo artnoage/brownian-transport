@@ -1,5 +1,10 @@
-import Torus.MovingMesh
-import Torus.FieldTransport
+module
+
+public import Torus.MovingMesh
+public import Torus.FieldTransport
+public import Torus.Compat
+
+@[expose] public section
 
 /-! A test for a random measure to have the same finite mass law as
 the ball limit. This test involves only integer moments. -/
@@ -33,7 +38,7 @@ theorem FieldTransport.intensity {M : CellModel d} {p b : ℝ} (h : FieldTranspo
 
 theorem aemeasurable_cellMass (hμ : AEMeasurable μ P) (hA : ∀ i, MeasurableSet (A i)) :
     AEMeasurable (fun ω ↦ cellMass (μ ω) A) P :=
-  aemeasurable_pi_lambda _ fun i ↦
+  AEMeasurable.of_eval fun i ↦
     ENNReal.measurable_toReal.comp_aemeasurable ((Measure.measurable_coe (hA i)).comp_aemeasurable hμ)
 
 theorem MassMoments.law [IsProbabilityMeasure P] (h : MassMoments P μ A)
@@ -41,7 +46,7 @@ theorem MassMoments.law [IsProbabilityMeasure P] (h : MassMoments P μ A)
     ∃ Q : ProbabilityMeasure (Fin m → ℝ), IsWindowLimit (massTests A) Q ∧
       (Q : Measure (Fin m → ℝ)) = P.map (fun ω ↦ cellMass (μ ω) A) := by
   have hm := aemeasurable_cellMass hμ hA
-  refine ⟨⟨_,Measure.isProbabilityMeasure_map hm⟩,⟨?_,?_⟩,rfl⟩
+  refine ⟨⟨_,SharpTorus.isProbabilityMeasure_map hm⟩,⟨?_,?_⟩,rfl⟩
   · have he : MeasurableSet {x : Fin m → ℝ | ∀ i, 0 ≤ x i} := by
       simp only [Set.ofPred_forall]
       exact MeasurableSet.iInter fun i ↦ measurableSet_le measurable_const (measurable_pi_apply i)

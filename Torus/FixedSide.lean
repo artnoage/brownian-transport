@@ -1,4 +1,9 @@
-import Torus.LocalCosts
+module
+
+public import Torus.LocalCosts
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Dyadic subdivision with the bottom side prescribed before the domain.
 Padding the enclosing box costs only a dimension-dependent constant in

@@ -1,4 +1,9 @@
-import Torus.Refined
+module
+
+public import Torus.Refined
+public import Torus.Compat
+
+@[expose] public section
 
 /-! No boundary-window limit is assumed. The local upper estimates below
 are for full boxes, at fixed ranges of side lengths. -/

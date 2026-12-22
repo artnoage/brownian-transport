@@ -1,6 +1,11 @@
-import Torus.BallFirstMoment
-import Torus.PeriodicHeat
-import Torus.Volume
+module
+
+public import Torus.BallFirstMoment
+public import Torus.PeriodicHeat
+public import Torus.Volume
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

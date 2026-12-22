@@ -1,4 +1,9 @@
-import Torus.RandomOrigin
+module
+
+public import Torus.RandomOrigin
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The exact law of the cell array seen from a uniform point of a torus
 with integer length. Only the representative of an a.e. measurable function

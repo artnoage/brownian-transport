@@ -1,4 +1,9 @@
-import Torus.IncomingCharge
+module
+
+public import Torus.IncomingCharge
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Geometric hypotheses and estimates for the actual cut plan. -/
 

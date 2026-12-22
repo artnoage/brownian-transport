@@ -1,6 +1,11 @@
-import Torus.FieldLimit
-import Torus.FiniteMarks
-import Torus.WeightedLimit
+module
+
+public import Torus.FieldLimit
+public import Torus.FiniteMarks
+public import Torus.WeightedLimit
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

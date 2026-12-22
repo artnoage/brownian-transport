@@ -1,4 +1,9 @@
-import Torus.FieldComparison
+module
+
+public import Torus.FieldComparison
+public import Torus.Compat
+
+@[expose] public section
 
 /-! No curvature or wrapping error on sufficiently small boxes. The
 identity uses only support of the two marginals of each candidate plan. -/

@@ -1,6 +1,11 @@
-import Torus.MeshApprox
-import Torus.Expected
-import Torus.MeanMerge
+module
+
+public import Torus.MeshApprox
+public import Torus.Expected
+public import Torus.MeanMerge
+public import Torus.Compat
+
+@[expose] public section
 
 /-!
 # Expected mesh approximation for locally finite random inputs
@@ -138,7 +143,7 @@ lemma integrable_meshCost_cellMass {c : Vec d} {R p : ℝ}
   have hmass_int : Integrable (fun ω => (μ ω S).toReal) P :=
     integrable_toReal_of_lintegral_ne_top hmeas_mass hlin_ne
   have hcell_ae : AEMeasurable (fun ω => cellMass (μ ω) A) P := by
-    refine aemeasurable_pi_lambda (fun ω => cellMass (μ ω) A) ?_
+    refine AEMeasurable.of_eval ?_
     intro i
     have hcoord : AEMeasurable (fun ω => μ ω (A i)) P :=
       (Measure.measurable_coe (hA i)).comp_aemeasurable hμ

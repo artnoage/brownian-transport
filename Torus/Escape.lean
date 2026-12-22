@@ -1,4 +1,9 @@
-import Torus.Weak
+module
+
+public import Torus.Weak
+public import Torus.Compat
+
+@[expose] public section
 
 /-! No independent tightness assumption on the edge law. It follows from convergence
 of its source view and the cost of leaving compact subsets of the mark space. -/
@@ -29,7 +34,7 @@ def Confined (src : X → Y) (c : X → ℝ) : Prop :=
 
 theorem tight_of_cost (μs : ℕ → ProbabilityMeasure X)
     {src : X → Y} (hs : Continuous src) {σ : ProbabilityMeasure Y}
-    (hs' : Tendsto (fun i ↦ (μs i).map hs.measurable.aemeasurable) atTop (𝓝 σ))
+    (hs' : Tendsto (fun i ↦ (μs i).map src) atTop (𝓝 σ))
     {c : X → ℝ} (hc : Continuous c) (hn : ∀ x, 0 ≤ c x) (hconf : Confined src c)
     {B : ℕ → ℝ} {b : ℝ} (hB : Tendsto B atTop (𝓝 b))
     (hi : ∀ i, Integrable c (μs i : Measure X))

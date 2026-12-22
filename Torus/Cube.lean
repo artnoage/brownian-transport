@@ -1,6 +1,11 @@
-import Torus.Cut
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Measure.Real
+module
+
+public import Torus.Cut
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.Measure.Real
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Euclidean transport geometry for the public function-space model. -/
 

@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Weak extraction of a marked edge. The two projections need not be coordinate
 projections. In particular the second one may shift the environment by a discrete mark. -/
@@ -55,8 +60,8 @@ theorem weak_limit_with_marginals (μs : ℕ → ProbabilityMeasure X)
     (ht : IsTightMeasureSet (Set.range fun i ↦ (μs i : Measure X)))
     {src dst : X → Y} (hs : Continuous src) (hd : Continuous dst)
     (σ δ : ProbabilityMeasure Y)
-    (hs' : Tendsto (fun i ↦ (μs i).map hs.measurable.aemeasurable) atTop (𝓝 σ))
-    (hd' : Tendsto (fun i ↦ (μs i).map hd.measurable.aemeasurable) atTop (𝓝 δ))
+    (hs' : Tendsto (fun i ↦ (μs i).map src) atTop (𝓝 σ))
+    (hd' : Tendsto (fun i ↦ (μs i).map dst) atTop (𝓝 δ))
     {c : X → ℝ} (hc : Continuous c) (hn : ∀ x, 0 ≤ c x)
     {B : ℕ → ℝ} {b : ℝ} (hb : 0 ≤ b) (hB : Tendsto B atTop (𝓝 b))
     (hi : ∀ i, Integrable c (μs i : Measure X))
@@ -66,7 +71,7 @@ theorem weak_limit_with_marginals (μs : ℕ → ProbabilityMeasure X)
       (∫ x, c x ∂(μ : Measure X)) ≤ b := by
   obtain ⟨μ, φ, hm, h⟩ := tight_sequence_subseq μs ht
   have proj {f : X → Y} (hf : Continuous f) {ν : ProbabilityMeasure Y}
-      (hl : Tendsto (fun i ↦ (μs i).map hf.measurable.aemeasurable) atTop (𝓝 ν)) :
+      (hl : Tendsto (fun i ↦ (μs i).map f) atTop (𝓝 ν)) :
       (μ : Measure X).map f = ν := by
     have H := tendsto_nhds_unique
       (ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ h hf)

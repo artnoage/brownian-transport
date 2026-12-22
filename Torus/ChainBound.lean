@@ -1,4 +1,9 @@
-import Torus.ChainCoeff
+module
+
+public import Torus.ChainCoeff
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Factorial bounds for the candidate moments, with the same coefficient
 recursion used for the finite-path and periodic expansions. -/

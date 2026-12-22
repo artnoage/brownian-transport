@@ -1,6 +1,11 @@
-import Torus.Offsets
-import Torus.Escape
-import Torus.Cube
+module
+
+public import Torus.Offsets
+public import Torus.Escape
+public import Torus.Cube
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The integer mark and the two bounded offsets determine the true displacement.
 The sign is chosen so that the plan runs from occupation to Lebesgue measure. -/

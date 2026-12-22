@@ -1,4 +1,9 @@
-import Torus.Variance
+module
+
+public import Torus.Variance
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 

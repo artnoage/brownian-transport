@@ -1,4 +1,9 @@
-import Torus.ResidualGrid
+module
+
+public import Torus.ResidualGrid
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The grid provides a residual competitor and two explicit upper bounds. -/
 

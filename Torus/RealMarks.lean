@@ -1,4 +1,9 @@
-import Torus.RealHorizon
+module
+
+public import Torus.RealHorizon
+public import Torus.Compat
+
+@[expose] public section
 
 /-! For a fixed mark map, uniform observations are independent of time.
 The terminal interval adds a positive measure to the unnormalized target. -/
@@ -70,7 +75,7 @@ theorem torusOccupation_monotone_ae (h : BrownianSample P W Y (phase d)) (hst : 
     ∀ᵐ ω ∂P, torusOccupation W Y S ω ≤ torusOccupation W Y T ω := by
   filter_upwards [brownianSample_ae_continuous_all h] with ω hω
   have hm : Measurable (fun (t : ℝ) j ↦ Int.fract (path W Y 0 ω t j)) :=
-    measurable_pi_lambda _ fun j ↦ measurable_fract.comp
+    Measurable.of_eval fun j ↦ measurable_fract.comp
       (measurable_const.add ((hω 0 j).measurable.comp continuous_real_toNNReal.measurable))
   refine Measure.le_iff.mpr fun B hB ↦ ?_
   rw [torusOccupation,torusOccupation,Measure.map_apply hm hB,Measure.map_apply hm hB]

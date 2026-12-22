@@ -1,7 +1,12 @@
-import Torus.TorusWindowLaw
-import Torus.PowerMesh
-import Torus.RationalCosts
-import Torus.GridSize
+module
+
+public import Torus.TorusWindowLaw
+public import Torus.PowerMesh
+public import Torus.RationalCosts
+public import Torus.GridSize
+public import Torus.Compat
+
+@[expose] public section
 
 namespace SharpTorus
 
@@ -160,7 +165,7 @@ def torusVectorReal (W : Motion d Ω) (Y : ℕ → Ω → Vec d)
 lemma aemeasurable_torusVectorReal (hS : BrownianSample P W Y (phase d))
     (hF : ∀ i, Measurable (F i)) (T : ℝ) (a : Vec d) :
     AEMeasurable (torusVectorReal W Y F T a) P :=
-  aemeasurable_pi_lambda _ fun i =>
+  AEMeasurable.of_eval fun i =>
     aemeasurable_scaledTorusTestReal hS ((hF i).comp (measurable_const.add measurable_id)) T
 
 /-- Law of `torusVectorReal W Y F T a` as a `ProbabilityMeasure (Fin m → ℝ)`. -/
@@ -168,7 +173,7 @@ def torusWindowLawReal (hS : BrownianSample P W Y (phase d))
     (hF : ∀ i, Measurable (F i)) (T : ℝ) (a : Vec d) : ProbabilityMeasure (Fin m → ℝ) :=
   have : IsProbabilityMeasure P := brownianSample_isProbabilityMeasure hS
   ⟨P.map (torusVectorReal W Y F T a),
-    Measure.isProbabilityMeasure_map (aemeasurable_torusVectorReal hS hF T a)⟩
+    SharpTorus.isProbabilityMeasure_map (aemeasurable_torusVectorReal hS hF T a)⟩
 
 theorem torusWindowLawReal_nonneg (hS : BrownianSample P W Y (phase d))
     (hF : ∀ i, Measurable (F i)) (T : ℝ) (a : Vec d) :

@@ -1,5 +1,10 @@
-import Torus.Volume
-import Torus.BallFirstMoment
+module
+
+public import Torus.Volume
+public import Torus.BallFirstMoment
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The two blown-up occupations have exactly the same mean intensity, including
 measurable windows meeting the boundary of the rescaled domain. -/

@@ -1,5 +1,10 @@
-import Torus.GridCancellation
-import Torus.SourceExpansion
+module
+
+public import Torus.GridCancellation
+public import Torus.SourceExpansion
+public import Torus.Compat
+
+@[expose] public section
 
 /-! The cutoff error for each fixed grid cell is the scaled Taylor difference
 on its target box. The number of cells is fixed during passage to the limit. -/

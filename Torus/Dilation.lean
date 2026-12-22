@@ -1,5 +1,10 @@
-import Torus.Rescale
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import Torus.Rescale
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Torus.Compat
+
+@[expose] public section
 
 /-! Scale the two marginals of uniformCost together, including the random mass. -/
 
@@ -32,7 +37,7 @@ theorem blowUp_reference (hL : 0 < L) (ht : MeasurableSet T) (hpre : (L • ·) 
     rw [← hpre, ← Measure.restrict_map (measurable_const_smul L) ht, hmap,
       Measure.restrict_smul]
   rw [blowUp, Measure.smul_apply, smul_eq_mul, Measure.map_apply (measurable_const_smul L) ht,
-    hpre, blowUp, Measure.map_smul, hr, smul_smul, smul_smul]
+    hpre, blowUp, Measure.map_smul _ (measurable_const_smul L).aemeasurable, hr, smul_smul, smul_smul]
   congr 1
   symm
   rw [ENNReal.eq_div_iff hv hv']
