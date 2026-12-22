@@ -1,0 +1,87 @@
+\section{Keeping the plan in the limit}\label{sec:planlimit}
+\noindent\textit{Aim.} Turn cheap plans on larger and larger domains into one stationary plan on $\R^d$, at no greater cost.
+\textit{Why not cut first?} Because we would then have to compare the cost of the pieces with the ordinary cost, and for $p\le1$ that comparison is not available (Section~\ref{sec:wall}).
+
+\subsection{What has to survive}
+A limit of plans can fail in two ways. Mass may be sent further and further away, so that a marginal is lost. And the limiting plan may
+pair the right amounts of mass without remembering \emph{which} realization of the random measure it belongs to. The bound on the $p$-th moment of
+the displacement prevents the first. The second is prevented by recording the plan and its environment together.
+
+\begin{proposition}\label{prop:plan}
+Let $\nu$ be the field of Proposition~\ref{prop:field}, and let $b$ be the $\liminf$ of $e_L$ along either experiment, in the range \eqref{eq:range}. There are a random measure $\pi$ on $\R^d\times\R^d$,
+defined on the same probability space as $\nu$, and a probability measure $\rho$ on $\R^d$ such that
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item almost surely $\pi$ has first marginal $\nu$ and second marginal $dx$;
+\item for every measurable $F\ge0$,
+\begin{equation}\label{eq:stat}
+\E\int F(y,x)\,\pi(dy,dx)=\int\!\!\int F(y,y+z)\,dy\,\rho(dz);
+\end{equation}
+\item $\displaystyle 0<e:=\int\abs z^p\,\rho(dz)\le b$.
+\end{enumerate}
+\lean{CommonField.torus_energy_all}{AllTorus}
+\lean{CommonField.ball_energy}{BallTransfer}
+\end{proposition}
+Property (ii) says that on average the plan looks the same from everywhere, with displacement law $\rho$. The number $e$ is its cost per unit volume.
+
+\subsection{Sampling one edge}
+We describe the proof for the torus. Divide $\T_L$ into cells of side $h_L=L/\lfloor L\rfloor\to1$, indexed by $i$, and write $E_i$ for the occupation in cell $i$, viewed as a
+measure on the unit cube and divided by $h_L^d$. The array $E=(E_i)$ describes $\zeta_L$ completely. Write $\tau_jE$ for the array recentred at cell $j$.
+
+\emph{Near-optimal plans.} Choose along the $\liminf$ plans $\pi_L$ from $\zeta_L$ to $dx$ whose expected cost per volume differs from $e_L$ by $o(1)$ and which depend measurably on the
+path. Such a choice is elementary. On a fine enough finite mesh the problem is a finite table. The minimum is attained at an extreme table, and every extreme table arises by going through the entries in some order and making each as large as the remaining
+row and column sums allow. There are finitely many orders, so we take the first that is optimal. (Lean selects an exact optimal plan measurably, see \nolinkurl{measurable_optimal_plan} in \nolinkurl{Optimal.lean}.)
+
+\emph{The record.} Draw an edge $(y,x)$ from $\pi_L$ divided by the volume $L^d$. Averaged over the path, this is a probability measure, since the expected mass per volume is one.
+Let $i$ be the cell of $x$ and write $x=h_L(i+u)$ and $y=h_L(i+k+v)$ with $k\in\Z^d$ and $u,v\in[0,1)^d$, using the shortest displacement on the torus. Record
+\[
+(\tau_iE,\,u,\,k,\,v),\qquad\text{with law }\Theta_L .
+\]
+
+\subsection{The two ends see different laws}\label{sec:ends}
+Look at the array from the uniform end $x$ of the edge, then from its occupied end $y$.
+\begin{lemma}\label{lem:ends}
+Let $R$ be the law of the limiting array. As $L\to\infty$,
+\[
+(\tau_iE,u)\Rightarrow R(dE)\,du,\qquad (\tau_{i+k}E,v)\Rightarrow R(dE)\,E_0(dv).
+\]
+\lean{torus_marks_limit}{MarkLimit}
+\lean{CommonField.torus_observations}{RealObservations}
+\end{lemma}
+The difference matters even though the mean density is one. Take three cells with masses $1$, $2$ and $7$. A point chosen by volume falls in each with probability $\frac13$. A point chosen
+from the mass falls in them with probabilities $\frac1{10}$, $\frac2{10}$ and $\frac7{10}$. Replacing $E_0$ by its mean in the second law would produce a plan with the right average target and the wrong
+target in almost every realization.
+\begin{proof}
+Summing the first record over all cells $i$ and integrating over $x$ gives the average over cells of the law of the recentred array, with an independent uniform offset. By stationarity it is the law of the array. For the second,
+group the edges by the cell $j=i+k$ of $y$, taken modulo $\lfloor L\rfloor$. Since the first marginal of $\pi_L$ is $\zeta_L$, a bounded test function $f$ gives the average over $j$ of $\E\int f(\tau_jE,v)\,E_j(dv)$. The local limit of Section~\ref{sec:local}
+applies to continuous $f$ that depend on finitely many cells. It was stated for cells of side one and not $h_L$, but this makes no difference: since $\E\,\zeta_L=dx$, replacing an integrable test function $F(x)$ by $h_L^{-d}F(x/h_L)$ changes
+its integral by at most $\int\abs{h_L^{-d}F(x/h_L)-F(x)}\,dx\to0$ on average. (Lean avoids the point by comparing $T$ with the last time at which $L$ was an integer.) The integral is at most $\norm f_\infty$ times the mass of one cell, and the second-moment bound makes these masses uniformly integrable.
+\end{proof}
+
+\subsection{Compactness}
+The displacement satisfies $h_L\abs{k+v-u}=d_{\T_L}(y,x)$, so
+\[
+\int h_L^p\abs{k+v-u}^p\,d\Theta_L\longrightarrow b,\qquad
+\Theta_L\{\abs k>K\}\le C(b+1)K^{-p}\quad\text{for }K\ge2\sqrt d\text{ and large }L .
+\]
+Together with Lemma~\ref{lem:ends} this makes the laws $\Theta_L$ tight. Let $\Theta$ be a weak limit. For each fixed $k$ the recentring $\tau_k$ is continuous, so truncating at $\abs k\le K$ and
+letting $K\to\infty$ shows that both identities of Lemma~\ref{lem:ends} hold for $\Theta$. Truncating the cost gives $\int\abs{k+v-u}^p\,d\Theta\le b$. Energy may be lost here. Only the inequality is used.
+
+\subsection{Putting the plan back together}
+Disintegrate $\Theta(dE,du,dk,dv)=R(dE)\,\kappa(E;du,dk,dv)$. By the first identity $\kappa(E;\cdot)$ is a probability measure with uniform $u$-marginal. Call it the \emph{row} of the cell at the origin. Given
+an array $E$, let every cell $i$ send its volume out according to $\kappa(\tau_iE;\cdot)$, from $x=i+u$ to $y=i+k+v$, and let $\pi$ be the sum of all these pieces, translated by a uniform vector of $[0,1)^d$.
+
+The second marginal of $\pi$ is $dx$ by construction. For the first, let $f$ be a bounded function of the array and $g\ge0$ a function on the cell. Using the invariance of $R$ under each integer shift and then the second
+identity,
+\[
+\E\Bigl[f(E)\!\int g\,d(\text{mass arriving in cell }0)\Bigr]=\int f(\tau_kE)\,g(v)\,d\Theta=\int R(dE)\,f(E)\int g(v)\,E_0(dv).
+\]
+Since $f$ is arbitrary, the mass arriving in cell $0$ equals $E_0$ for almost every array, not just on average. By stationarity this holds in every cell, which proves (i). Property (ii) follows from the
+invariance under integer shifts and the uniform translation, with $\rho$ the law of $z=x-y=u-k-v$ under $\Theta$. This gives $e\le b$. If $e$ were zero then $\pi$ would live on the diagonal and
+$\nu=dx$ almost surely, contrary to Proposition~\ref{prop:props}. So $e>0$.
+\lean{extract_rows}{Extract}
+
+For the ball the same proof applies with cells of side one. Cells that meet the sphere have vanishing relative volume. The target is now $m_L\,dx$ with a random $m_L$, but $m_L\to1$ in $L^1$, so the first identity of Lemma~\ref{lem:ends} is unchanged in the limit. \qed
+
+\begin{remark}\label{rem:function}
+By construction $\pi$ is a function of the array and of one uniform translation. It contains no further randomness. This will matter in Section~\ref{sec:coin}.
+\end{remark}

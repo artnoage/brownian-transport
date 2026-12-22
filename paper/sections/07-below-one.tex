@@ -1,0 +1,29 @@
+\section{Powers below one}\label{sec:below}
+\noindent\textit{Aim.} Restrict the fixed plan $\pi$ to a cube of side $r$ and repair the damage at a cost that is negligible compared with the volume.
+
+Write $F(r)=r^{-d}\,\E\,\C_{p,Q_r}(\nu)$.
+\begin{proposition}\label{prop:below}
+Let $0<p<1$, and let $\pi,\rho,e$ be as in Proposition~\ref{prop:plan}. For every $r>0$,
+\begin{equation}\label{eq:direct}
+F(r)\le e+2d^{p/2}\int r^p\min\Bigl(1,\frac{\sqrt d\,\abs z}r\Bigr)\rho(dz),
+\end{equation}
+and the integral tends to zero as $r\to\infty$. Hence $\limsup_{r\to\infty}F(r)\le e$.
+\lean{directRepair_of_stationary}{Stationary}
+\lean{DirectRepair.lower}{Limits}
+\end{proposition}
+\begin{proof}
+Let $Q=Q_r$ and $m=\nu(Q)/\abs Q$. We need a plan from $\nu|_Q$ to $m\,dx|_Q$. Keep $\theta\,\pi|_{Q\times Q}$ with $\theta=\min(1,m)$. Its first marginal is at most $\nu|_Q$ and its second at most $m\,dx|_Q$. Let
+$I=\pi(Q\times Q^c)$ and $O=\pi(Q^c\times Q)$ be the masses that cross the boundary in the two directions. The mass still to be matched is $I$ if $m\ge1$, and $mO\le O$ if $m<1$. Match it in any
+way, at a distance of at most $\sqrt d\,r$. By \eqref{eq:stat} the kept part costs at most $e\abs Q$ on average, and
+\[
+\E I=\E O=\int\abs{Q\setminus(Q-z)}\,\rho(dz)\le\abs Q\int\min\Bigl(1,\frac{\sqrt d\abs z}r\Bigr)\rho(dz).
+\]
+This proves \eqref{eq:direct}. For fixed $z$ the integrand is at most $\sqrt d\,\abs z\,r^{p-1}\to0$. Since $\min(1,t)\le t^p$ for $p\le 1$, it is also at most $(\sqrt d\,\abs z)^p$, which is $\rho$-integrable. Dominated convergence
+finishes the proof.
+\end{proof}
+The Lean statement of \eqref{eq:direct} has $1+\abs z$ in place of $\sqrt d\,\abs z$, an unspecified constant in front of the integral, and holds for large $r$. The limit is the same.
+
+\begin{remark}[Why the plan had to be fixed first]\label{rem:order}
+Suppose that for each $r$ we had a different plan, in which a fraction $r^{-p}$ of the edges has length $r$ and the rest have length zero. The mean cost is $1$ for every $r$, and so is the error
+$r^p\cdot r^{-p}$. A uniform bound on the cost does not make the error small. Dominated convergence needs one displacement law, and that is what Section~\ref{sec:planlimit} provides.
+\end{remark}

@@ -1,0 +1,155 @@
+\section{One local law for both experiments}\label{sec:local}
+\noindent\textit{Aim.} Show that, seen inside any fixed window after the blow-up of Section~\ref{sec:blowup}, the ball and the torus converge in law to the same stationary random measure $\nu$ on $\R^d$, and establish its symmetries, mixing, non-uniformity and mass concentration.
+\textit{Obstacle.} The two experiments have opposite global structures: $n$ independent transient paths in the ball versus one recurrent path wrapping around the torus. Constructing Brownian interlacements as a Poisson cloud of bi-infinite paths and coupling both finite models to it would require heavy potential-theoretic machinery. Instead, we compute every integer moment of local integrals directly by ordering the visit times. Both models converge to the same factorial-bounded sequence of moments, which uniquely determines the limiting law.
+
+\subsection{A two-visit example}\label{sec:two-visit}
+Let $V\ge0$ be a bounded measurable function supported in a fixed cube $Q_r=[0,r)^d$, and let $P_t$ be the standard heat semigroup on $\R^d$, with free Green operator $G F(x)=\int_0^\infty (P_t F)(x)\,dt$. Set
+\[
+J_0(V)=\int_{\R^d}V\dx,\qquad J_1(V)=\int_{\R^d}V(x)\,(G V)(x)\dx .
+\]
+For either blown-up occupation measure $\zeta_L$, the first moment of $\int V\,d\zeta_L$ is $\int V\dx=J_0(V)$. Now look at the second moment, $\E\bigl(\int V\,d\zeta_L\bigr)^2$:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{In the ball} $D_L$, $\zeta_L$ sums $n=a_d L^{d-2}$ independent paths. Two visits to $V$ either come from \emph{two distinct paths}—$n(n-1)$ pairs, each contributing $(J_0(V)/n)^2$, for a total $(1-n^{-1})J_0(V)^2\to J_0(V)^2$—or from the \emph{same path}. Ordering the two times $0<s<t$ on one path gives $2!\,n\cdot n^{-1}J_1(V)=2J_1(V)$ by the Markov property and the equilibrium entrance law.
+\item \emph{On the torus} $\T_L$, there is only one path up to time $L^d$. Ordering two visit times $0<s<t<L^d$ gives $2\int_0^{L^d}ds\int_0^{L^d-s}du\iint V(x)\,p_u^L(x,y)\,V(y)\dx\,dy\,L^{-d}$, where $p_u^L$ is the periodic heat kernel. Split $p_u^L=L^{-d}+(p_u^L-L^{-d})$. The constant mode $L^{-d}$ resets the position uniformly and integrates over $0<s+u<L^d$ to $\frac12 L^{2d}\cdot L^{-2d}\cdot 2J_0(V)^2=J_0(V)^2$. The centred kernel $p_u^L-L^{-d}$ approximates the free heat kernel and gives $2J_1(V)$.
+\end{itemize}
+In both experiments the second moment tends to $J_0(V)^2+2J_1(V)$. The general $k$-th moment works in the same way: independent paths in the ball correspond to renewals through the constant mode on the torus.
+
+\subsection{Ordered moments and Green chains}
+For a measurable $V:\R^d\to[0,\infty)$ define the Green-chain integrals $J_j(V)$ ($j\ge0$) recursively by $g_0\equiv1$, $g_{j+1}=G(V g_j)$, and
+\[
+J_j(V)=\int_{\R^d} V(x)\,g_j(x)\dx .
+\]
+Note that $J_j(V)$ is invariant under translations of $V$. Define the composition coefficients $C_{b,k}(V)$ ($b,k\ge0$) by $C_{0,0}=1$, $C_{0,k}=0$ for $k\ge1$, and
+\[
+C_{b+1,k}(V)=\sum_{j=0}^{k-1} J_j(V)\,C_{b,\,k-1-j}(V)
+\]
+(so $C_{b,k}$ is the coefficient of $z^k$ in $(\sum_{j\ge0}J_j z^{j+1})^b$, vanishing whenever $b>k$), and set
+\begin{equation}\label{eq:Mk}
+M_k(V)=k!\sum_{b=0}^k \frac{C_{b,k}(V)}{b!} .
+\end{equation}
+
+\begin{lemma}[Exact moments and convergence]\label{lem:moments}
+Let $d\ge3$, $r>0$, $B\ge0$, and let $V:\R^d\to[0,\infty)$ be measurable with $V\le B\one_{Q_r}$. For every integer $k\ge0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \emph{Ball.} If $n\ge1$ and $a+Q_r\subset D_{L_n}$ with $L_n=(n/a_d)^{1/(d-2)}$, then
+\[
+\E\biggl[\Bigl(\int V(x-a)\,\zeta_{L_n}(dx)\Bigr)^k\biggr]
+=k!\sum_{b=0}^n\binom{n}{b}n^{-b}\,C_{b,k}(V)\xrightarrow{n\to\infty} M_k(V),
+\]
+uniformly in $a$.
+\item \emph{Torus.} If $L>0$ and $a+Q_r\subset [0,L)^d$ (at horizon $T=L^{d-2}$), the $k$-th moment of $\int V(x-a)\,\zeta_L(dx)$ equals $k!$ times the deterministic ordered periodic integral on $[0,L^d]$ and converges to $M_k(V)$ as $L\to\infty$, independently of $a$.
+\item \emph{Factorial growth.} There is $C=C(d,r,B)<\infty$ such that $M_k(V)\le k!\,C^k$ for all $k\ge0$.
+\end{enumerate}
+\lean{scaledBallTest_moment}{BallMoments}
+\lean{scaledTorusTest_moment}{TorusMoments}
+\lean{tendsto_torusOrdered}{TorusRenewal}
+\end{lemma}
+\begin{proof}
+(i) For a single rescaled path in $D_{L_n}$, the $(j+1)$-th moment of $\int V(x-a)\int_0^\infty\delta_{B_t}(dx)\,dt$ is computed by ordering $0<t_0<\dots<t_j<\infty$, which contributes $(j+1)!$. Applying the Markov property iteratively from $t_j$ back to $t_0$ produces the operator $g_j$; integrating the first time $t_0$ against the uniform starting law on $\partial D_{L_n}$ evaluates the equilibrium potential of the sphere inside $D_{L_n}$, which is constant and equal to $1/a_d L_n^{d-2}=n^{-1}$. Thus each single path has $(j+1)$-th moment $(j+1)!\,n^{-1}J_j(V)$. Expanding the $k$-th power of the sum of $n$ independent identically distributed path contributions and grouping multinomial terms by the number $b$ of active paths gives $k!\sum_{b=0}^n\binom{n}{b}n^{-b}C_{b,k}(V)$. Since $C_{b,k}=0$ for $b>k$ and $\binom{n}{b}n^{-b}\to1/b!$, the sum converges to $M_k(V)$.
+
+(ii) Lifting $V(\cdot-a)$ periodically to $\R^d$, ordering $k$ visit times on $[0,L^d]$, and using translation invariance of the stationary torus path identifies the $k$-th moment with $k!$ times the ordered integral of $V$ against $k-1$ steps of the periodic heat kernel $p_t^L$, integrated against initial density $L^{-d}$ on $[0,L)^d$ (independent of $a$). Split each step as $p_t^L=L^{-d}+(p_t^L-L^{-d})$. Each occurrence of the constant term $L^{-d}$ decouples the future from the past and introduces a free waiting time; expanding all $k-1$ gaps breaks the $k$ visits into $b\in\{1,\dots,k\}$ blocks of consecutive centred-kernel steps separated by $b$ free waiting times (including the initial time $t_0$). Integrating the $b$ free times over the remaining simplex of total budget $L^d-\Sigma$ (where $\Sigma$ is the sum of the intra-block times) produces $(L^d-\Sigma)_+^b/b!$. Dividing by $(L^d)^b$ gives $(1-\Sigma/L^d)_+^b/b!\to1/b!$. On each block of $j+1$ visits, the time integral of $p_t^L-L^{-d}$ converges to the free Green operator $G$ uniformly on $Q_r$: for $t\le L^2$, nonzero lattice translates in the periodic Gaussian sum contribute $O(t^{-d/2}e^{-cL^2/t})$, whose integral is $O(L^{2-d})$, as is $\int_0^{L^2}L^{-d}\,dt$; for $t\ge L^2$, Fourier expansion gives $\abs{p_t^L-L^{-d}}\le CL^{-d}e^{-ct/L^2}$, whose integral is again $O(L^{2-d})$, while $\int_{L^2}^\infty\int_{Q_r}p_t(x,y)\,dy\,dt=O(L^{2-d})$. Dominated convergence yields $M_k(V)$.
+
+(iii) Since $d\ge3$, splitting the time integral of $P_t\one_{Q_r}$ at $t=1$ bounds $\sup_x(G V)(x)\le K:=B\,C_{d,r}<\infty$. Inducting on $j$ gives $g_j\le K^j$ and $J_j(V)\le(Br^d)K^j$. Putting $C_0=\max(Br^d,K)$ gives $J_j(V)\le C_0^{j+1}$, hence $C_{b,k}(V)\le\binom{k-1}{b-1}C_0^k$ (for $1\le b\le k$) and $M_k(V)\le k!\,(2C_0)^k$.
+\end{proof}
+
+\subsection{Moment determinacy and the unique local field}
+\begin{lemma}[Multivariate moment determinacy on {$[0,\infty)^m$}]\label{lem:moment-unique}
+Let $(\mu_n)$ be probability measures on $[0,\infty)^m$ and let $M:\Z_{\ge0}^m\times\Z_{\ge0}\to[0,\infty)$ satisfy: for every $c\in\Z_{\ge0}^m$ there is $C_c\ge0$ with $M(c,k)\le k!\,C_c^k$ for all $k\ge0$, and
+\[
+\int (c\cdot x)^k\,\mu_n(dx)\xrightarrow{n\to\infty} M(c,k)\qquad(k\ge0).
+\]
+Then $(\mu_n)$ converges weakly to a unique probability measure $\mu$ on $[0,\infty)^m$ having moments $M(c,k)$.
+\lean{tendsto_of_factorial_moments}{MomentUniqueness}
+\lean{measure_eq_of_factorial_moments}{MomentUniqueness}
+\end{lemma}
+\begin{proof}
+Taking $c=(1,\dots,1)$ and $k=1$ gives a uniform bound on $\int\sum_i x_i\,d\mu_n$, so $(\mu_n)$ is tight by Markov's inequality. Along any weakly convergent subsequence $\mu_{n_j}\Rightarrow\mu$, the closed orthant $[0,\infty)^m$ retains full mass, and for each $c$ and $k$ the uniform bound on the $(2k)$-th moment of $c\cdot x$ makes $(c\cdot x)^k$ uniformly integrable, so $\int(c\cdot x)^k\,d\mu=M(c,k)$.
+
+It remains to show that two finite measures $\mu,\mu'$ on $[0,\infty)^m$ with the same factorial-bounded moments agree. Fix $c\in\Z_{\ge0}^m$, put $C=\max(1,C_c)$, and let $\lambda,\lambda'$ be the pushforwards of $\mu,\mu'$ by $x\mapsto c\cdot x$. Whenever $s\ge0$, $0\le h\le(4C)^{-1}$ and $\int t^j e^{-st}\,d\lambda=\int t^j e^{-st}\,d\lambda'$ for all $j\ge0$, expanding $e^{-ht}=\sum_{k\ge0}(-h)^k t^k/k!$ and using $\frac{(j+k)!}{k!}\le j!\,2^{j+k}$ bounds the $k$-th term in $L^1$ by $j!(2C)^j 2^{-k}$, which is summable. Fubini propagates the equality of all tilted moments from $s$ to $s+h$. Stepping from $s=0$ in increments of $(4C)^{-1}$ reaches $s=1$, yielding $\int e^{-c\cdot x}\,d\mu=\int e^{-c\cdot x}\,d\mu'$ for every $c\in\Z_{\ge0}^m$.
+
+Now map $[0,\infty)^m$ continuously and injectively into the compact cube $[0,1]^m$ by $\Phi(x)=(e^{-x_1},\dots,e^{-x_m})$, with measurable left inverse $y\mapsto(-\log y_1,\dots,-\log y_m)$ on $(0,1]^m$. The equality above says that $\Phi_\#\mu$ and $\Phi_\#\mu'$ have the same integral against every monomial $\prod_{i=1}^m y_i^{c_i}$. By Stone--Weierstrass the polynomials are dense in $C([0,1]^m)$, so $\Phi_\#\mu=\Phi_\#\mu'$, and pulling back by the left inverse gives $\mu=\mu'$. Hence every subsequential limit coincides, and the whole sequence converges weakly.
+\end{proof}
+
+To pass from finite lists of local tests to a global random measure on $\R^d$, we encode the restriction of a locally finite measure to each unit cell $i+[0,1)^d$ ($i\in\Z^d$) by its total mass and its integrals against a fixed countable separating family of continuous functions on $[0,1]^d$, compactified in $[0,1]^{\mathbb N}$ (\nolinkurl{CellCode} in \nolinkurl{CellSpace.lean}). The product over $i\in\Z^d$ is a compact metrizable space of cell arrays, on which the integer shift $\tau_j$ acts continuously.
+
+\begin{proposition}[Common local limit]\label{prop:field}
+Let $d\ge3$. For every finite list $F_1,\dots,F_m$ of bounded nonnegative measurable functions supported in $Q_r$, the joint law of $\bigl(\int F_i(x-a)\,\zeta_L(dx)\bigr)_{i=1}^m$ converges weakly—uniformly over all translates $a$ with $a+Q_r$ inside $D_L$ or $[0,L)^d$—to the same unique limit $Q_F$. Moreover, there is a unique probability law $R$ on the space of cell arrays such that:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item the recentred torus array converges weakly to $R$ as the side grows, and at every fixed $x_0\in D$ the dilated ball array recentred at the cell of $Lx_0$ converges weakly to $R$;
+\item reconstructing the measure across all cells $i+[0,1)^d$ and translating by an independent uniform vector in $[0,1)^d$ yields a stationary random locally finite measure $\nu$ on $\R^d$ with $\E\,\nu=dx$, whose finite-window laws coincide with $Q_F$.
+\end{enumerate}
+\lean{ball_torus_same_window_law}{TorusWindowLaw}
+\lean{unique_common_field}{UniqueField}
+\end{proposition}
+\begin{proof}
+For any $c\in\Z_{\ge0}^m$, the combination $c\cdot(\int F_i\,d\zeta_L)$ is the integral of $V_c=\sum_{i=1}^m c_i F_i$. Lemma~\ref{lem:moments} supplies the exact convergence of all moments to $M_k(V_c)$ with factorial growth, uniformly in the translate $a$ in both domains, so Lemma~\ref{lem:moment-unique} gives the unique common window law $Q_F$ for both experiments.
+
+On the compact cell-array space, sequential compactness yields a weak limit $R$ along a subsequence of integer-sided tori. Any continuous function of the cell array is uniformly approximated by a continuous function depending on finitely many cells, which is in turn realized as a function of finitely many bounded local test integrals (\nolinkurl{CodeCut.lean}, \nolinkurl{CodeTests.lean}). Because the joint law of those integrals converges to the unique $Q_F$ in both the torus (along all sides) and the ball (at every interior point $x_0\in D$, since a fixed box around $Lx_0$ eventually lies inside $D_L$), every bounded continuous test on the cell-array space converges to its $R$-integral, independently of the sample or subsequence. This gives both existence and uniqueness of $R$. For every continuous $\varphi$ on $[0,1]^d$, the integrals $\int\varphi\,dE_0$ are bounded by $\norm\varphi_\infty$ times the cell mass, which has a uniform second moment (Lemma~\ref{lem:moments} with $k=2$) and is therefore uniformly integrable; hence their expectations converge along the weak limit to $\int\varphi\dx$. Thus the limiting cell has intensity measure $dx$, so $\E\,E_0(A)=\abs A$ for every measurable $A\subset[0,1)^d$. Translating the reconstructed measure by an independent uniform vector in $[0,1)^d$ turns $\Z^d$-invariance into full $\R^d$-stationarity with $\E\,\nu=dx$.
+\end{proof}
+
+\subsection{Symmetries, mixing, non-uniformity and concentration}
+\begin{proposition}[Properties of the limiting field]\label{prop:props}
+The limiting array law $R$ and reconstructed measure $\nu$ of Proposition~\ref{prop:field} satisfy:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \emph{Second moment.} Every unit cell has finite second moment $\E[\nu(i+[0,1)^d)^2]\le C_d<\infty$, and the same uniform bound holds for finite tori and balls.
+\item \emph{Translation and reflection invariance.} $R$ is invariant under every integer shift $\tau_j$ ($j\in\Z^d$) and under spatial reflection $x\mapsto-x$ (composed with the unit shift aligning half-open cells). Hence $\nu$ is stationary and reflection-invariant.
+\item \emph{Mixing.} For every $f\in L^1(R)$ and bounded measurable $g$,
+\[
+\int f(E)\,g(\tau_j E)\,R(dE)\longrightarrow\Bigl(\int f\,dR\Bigr)\Bigl(\int g\,dR\Bigr)\qquad(\abs{j}\to\infty).
+\]
+\item \emph{Non-uniformity.} $\P(\nu=dx)<1$.
+\end{enumerate}
+\lean{CommonField.reflection}{CommonReflection}
+\lean{CommonField.mixing}{CommonMixing}
+\lean{limit_cell_nonuniform}{Nonuniform}
+\end{proposition}
+\begin{proof}
+(i) This is Lemma~\ref{lem:moments} with $k=2$ and $V=\one_{Q_1}$.
+
+(ii) Invariance of $R$ under $\tau_j$ passes immediately from translation invariance of the stationary torus. For reflection, consider the ball $D_{L_n}$ at the origin $0\in D$. Negating all $n$ Brownian motions and their uniform starting points on $\partial D$ preserves the ball law (\nolinkurl{ReflectSample.lean}). Since the occupation measure assigns zero mass to integer hyperplanes almost surely, negating coordinates maps the cell array to its reflected image shifted by one unit lattice vector (since $-(0,1)^d=(-1,0)^d$), which is continuous on valid cell arrays (\nolinkurl{MirrorContinuity.lean}). Passing to the unique weak limit $R$ at $0\in D$ and undoing the unit shift via $\tau_{-1}$-invariance proves reflection invariance of $R$.
+
+(iii) Let $V,W$ be bounded nonnegative measurable functions supported in $Q_r$, and set $W_z(x)=W(x-z)$. Expand the Green chain $J_k(V+W_z)$ as a sum of $2^{k+1}$ words in the letters $V$ and $W_z$. The two pure words give $J_k(V)+J_k(W)$. Every mixed word contains at least one Green step from the support of $V$ to the support of $W_z$ (or vice versa), across distance at least $\abs z-\sqrt d\,r$. Because $d\ge3$, the Green kernel decays like $\abs{x-y}^{2-d}$, so every mixed word tends to $0$ as $\abs z\to\infty$ (\nolinkurl{greenSplit_tendsto} in \nolinkurl{GreenSeparation.lean}). Thus $J_k(V+W_z)\to J_k(V)+J_k(W)$ for every $k\ge0$. Substituting this into the generating series $(\sum J_j t^{j+1})^b$ shows that the limiting moments $M_k(V+W_z)$ factor into the binomial convolution $\sum_{m=0}^k\binom{k}{m}M_m(V)M_{k-m}(W)$, which are the moments of the sum of two independent copies (\nolinkurl{ChainMix.lean}, \nolinkurl{ProductMoments.lean}). By Lemma~\ref{lem:moment-unique}, the joint law of two windows separated by $j\in\Z^d$ converges weakly to the product law as $\abs j\to\infty$. Approximating $f\in L^1(R)$ and bounded $g$ by bounded continuous functions of finitely many cells yields mixing.
+
+(iv) On a torus $\T_L$ of integer side $L=n$, place a time grid with spacing $\alpha c^2$, where $\alpha=1/(4d)$ and $c=c(d)>0$ is small. On each time interval $[t_m,t_m+\alpha c^2]$ the expected squared displacement from $B_{t_m}$ is at most $d\alpha c^2=c^2/4$, so by Markov's inequality $\P(\abs{B_t-B_{t_m}}\ge c)\le\frac14$. Hence the random union $A$ of cubes of side $2c$ centred at $B_{t_m}$ captures at least $\frac34$ of the expected occupation time $L^d$ (more than the $\frac14$ floor used in the formal bound). Let $B$ be the union of concentric doubled cubes of side $4c$; its total volume is at most $\bigl(\lfloor L^d/(\alpha c^2)\rfloor+1\bigr)(4c)^d$, which for small $c$ is at most $\frac18 L^d$ because $d\ge3$ (\nolinkurl{torus_grid_size}).
+
+To control every random union $A$ by a single weak neighbourhood $U$ of Lebesgue measure on $[0,1]^d$, shift the cell intersections $(A-i)\cap[0,1)^d$ and $(B-i)\cap[0,1)^d$ to sets $A_i\subset B_i\subset[0,1]^d$. Since $A$ and $\T_L\setminus B$ are separated by distance at least $c$, the cutoff function $\varphi_i(x)=\max\bigl(0,\,1-c^{-1}\mathrm{dist}(x,A_i)\bigr)$ (or $0$ if $A_i=\emptyset$) takes values in $[0,1]$, is $(1/c)$-Lipschitz on $[0,1]^d$, and satisfies $\one_{A_i}\le\varphi_i\le\one_{B_i}$. By Arzel\`a--Ascoli, the family of all $(1/c)$-Lipschitz functions $[0,1]^d\to[0,1]$ is compact in $C([0,1]^d)$ and therefore admits a finite $(1/128)$-net. Let $U$ be the weak open neighbourhood of Lebesgue measure on $[0,1]^d$ on which total mass is $<2$ and each net element's integral exceeds its Lebesgue integral by less than $\frac1{128}$. Then every $\mu\in U$ satisfies uniformly
+\[
+\mu(A_i)\le\int\varphi_i\,d\mu\le\int\varphi_i\dx+\frac1{32}\le\abs{B_i}+\frac1{32}
+\]
+for every realization of $A$ (Lean achieves the same uniformity via a finite $(c/3)$-cover in \nolinkurl{nearUniform}, \nolinkurl{NearUniform.lean}). Summing over all $L^d$ cells of $\T_L$, dividing by $L^d$ and taking expectations gives
+\[
+\frac34\le\frac{\E\,\abs B}{L^d}+\frac1{32}+\frac1{L^d}\E\sum_{i:\,E_i\notin U}E_i([0,1)^d)
+\le\frac18+\frac1{32}+(R_n\otimes E_0)\{E_0\notin U\},
+\]
+where $R_n$ is the finite-torus array law. Thus the closed set $\{E_0\notin U\}$ has $(R_n\otimes E_0)$-measure at least $\frac34-\frac18-\frac1{32}=\frac{19}{32}>\frac3{32}$ uniformly in $n\ge1$ (Lean records the bound $\frac3{32}$ from its $\frac14$ capture floor). Because the cell masses are uniformly integrable, $R_n\otimes E_0\Rightarrow R\otimes E_0$, so Portmanteau passes this positive lower bound to $R\otimes E_0$ and rules out $E_0=\mathrm{Leb}$ almost surely.
+\end{proof}
+
+\begin{proposition}[Mass concentration at every order]\label{prop:conc}
+Let $d\ge3$, $C_0\ge0$, $r\ge1$ and $h\ge1$. For every measurable set $A\subset\R^d$ with $\abs A\le C_0 r^d$ (in particular, every Borel set of diameter at most $C_0^{1/d}r$),
+\[
+\norm{\nu(A)-\abs A}_{L^h(\P)}\le C_{d,C_0,h}\,r^{(d+2)/2},
+\]
+and the same bound holds uniformly in $L$ for $\zeta_L(A)-\abs A$ whenever $A\subset D_L$ (ball) or $A\subset[0,L)^d$ (torus, for every real horizon $T=L^{d-2}>0$). In particular, for every $p\in\R$,
+\[
+r^p\,\P\bigl(\nu(Q_r)<\tfrac12 r^d\bigr)\longrightarrow0\qquad(r\to\infty).
+\]
+\lean{CommonField.mass_even}{FieldConcentration}
+\lean{CommonField.low_probability_vanishes}{FieldTail}
+\lean{ball_blowUp_rpow_moment_le}{BallHigherMoments}
+\lean{torus_blowUp_even_moment_le}{TorusHigherMoments}
+\end{proposition}
+\begin{proof}
+By H\"older's inequality it suffices to bound even integer moments $h=2m$. First note the elementary heat-kernel estimate: for any measurable $A\subset\R^d$ with $\abs A\le C_0 r^d$, splitting the time integral at $t=r^2$ gives
+\begin{equation}\label{eq:green-vol}
+\sup_{x\in\R^d}(G\one_A)(x)
+\le\int_0^{r^2}1\,dt+\int_{r^2}^\infty (2\pi t)^{-d/2}\abs A\,dt
+\le C_{d,C_0}\,r^2 .
+\end{equation}
+The same bound holds for the time-integrated centred periodic heat kernel on $\T_L$.
+
+\emph{Ball.} Write $\zeta_L(A)-\abs A=\sum_{i=1}^n (Z_i-\E Z_i)$, a sum of $n$ independent centred variables with $\E Z_i=\abs A/n$. By the single-path identity of Lemma~\ref{lem:moments}(i) and \eqref{eq:green-vol}, $\E Z_i^j\le j!\,n^{-1}\abs A\,(C r^2)^{j-1}$ for every $j\ge1$. Expanding $\E\bigl(\sum_{i=1}^n (Z_i-\E Z_i)\bigr)^{2m}$, every term in which some path index appears only once vanishes by independence and centring. Thus at most $k\le m$ distinct indices appear in each surviving term, and centering changes each single-path moment by at most a constant factor via Jensen's inequality. Choosing $k$ paths gives $\binom{n}{k}\le n^k$, canceling the $n^{-k}$ factor, while the product of Green bounds contributes $\abs A^k (r^2)^{2m-k}$. Summing over $1\le k\le m$ gives at most $C_m\sum_{k=1}^m\abs A^k r^{4m-2k}\le C'_m r^{(d+2)m}$, since $\abs A\le C_0 r^d$ and $r\ge1$.
+
+\emph{Torus.} Fix $A\subset[0,L)^d$ and consider the shifted test $V_\lambda=\one_A+\lambda\frac{\abs A}{L^d}\one_{[0,L)^d}$. Because $\zeta_L([0,L)^d)=L^d$ deterministically, $\int V_\lambda\,d\zeta_L=\zeta_L(A)+\lambda\abs A$. For every $\lambda\ge0$, $V_\lambda\ge0$, so the exact ordered periodic moment formula of Lemma~\ref{lem:moments}(ii) expresses $\E[(\zeta_L(A)+\lambda\abs A)^{2m}]$ as a polynomial of degree $2m$ in $\lambda$, equal to the ordered renewal sum of $V_\lambda$. By Lagrange interpolation through the $2m+1$ nonnegative nodes $\lambda=0,1,\dots,2m$, this polynomial identity continues to $\lambda=-1$ (\nolinkurl{torus_centered_moment_eq_weightedSum} in \nolinkurl{TorusHigherMoments.lean}). At $\lambda=-1$ the test $F=\one_A-\frac{\abs A}{L^d}$ has spatial mean zero on $\T_L$, so every singleton block in the renewal expansion integrates to zero and disappears. Hence every surviving partition of the $2m$ times into $b$ blocks has every block of size at least two, forcing $b\le m$. By \eqref{eq:green-vol}, a block of size $j+1\ge2$ contributes at most $C\abs A r^{2j}$, so multiplying over the $b$ blocks yields at most $C_m\sum_{b=1}^m\abs A^b r^{2(2m-b)}\le C'_m r^{(d+2)m}$.
+
+\emph{Limiting field and low-mass tail.} The same cancellation of singleton blocks in the limiting moment sum $M_{2m}$ gives $\E[(\nu(A)-\abs A)^{2m}]\le (2m)!\,(4C_d)^{2m} r^{(d+2)m}$ (\nolinkurl{field_centered_even_moments} in \nolinkurl{CenteredBound.lean}, specialized to cubes in \nolinkurl{CommonField.mass_even}). Finally, Markov's inequality on $\{(\nu(Q_r)-r^d)^{2k}\ge(r^d/2)^{2k}\}$ gives $\P(\nu(Q_r)<\frac12 r^d)\le C_{d,k}\,r^{-(d-2)k}$; taking $k>p/(d-2)$ makes $r^p\,\P(\nu(Q_r)<\frac12 r^d)\to0$.
+\end{proof}

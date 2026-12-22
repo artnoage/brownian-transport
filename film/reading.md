@@ -1,6 +1,6 @@
 # Where the questions came from
 
-[Film and subtitles](https://github.com/artnoage/brownian-transport/releases/tag/v1.0) · [Transcript](transcript.md) · [Proof guide](../paper/brownian-transport.pdf)
+[Film and subtitles](https://github.com/artnoage/brownian-transport/releases/tag/v1.0) · [Transcript](transcript.md) · [Paper](../paper/brownian-transport.pdf)
 
 The opening seam, the taps and cups, and the coin are teaching examples. The dates below concern the literature. Preprint dates can precede journal publication.
 

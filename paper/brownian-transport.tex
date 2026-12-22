@@ -1,383 +1,65 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=28mm]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage{newtxtext}
 \usepackage{amsmath,amsthm,mathtools}
-\usepackage{newtxtext,newtxmath}
-\usepackage[scale=.95]{sourcesanspro}
-\usepackage{microtype,xcolor}
+\usepackage[varvw]{newtxmath}
+\usepackage{microtype,booktabs,tabularx,xcolor,enumitem}
 \definecolor{sea}{HTML}{006862}
-\definecolor{navy}{HTML}{172D40}
-\definecolor{ink}{HTML}{172732}
-\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
-  pdftitle={Brownian transport on the ball and the flat torus}]{hyperref}
-\pagestyle{empty}
-\linespread{1.12}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt plus 1pt minus 1pt}
-\setlength{\abovedisplayskip}{6pt}
-\setlength{\belowdisplayskip}{6pt}
-\setlength{\abovedisplayshortskip}{4pt}
-\setlength{\belowdisplayshortskip}{4pt}
-\newcommand{\R}{\mathbb R}
-\newcommand{\T}{\mathbb T}
-\newcommand{\E}{\mathbb E}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\calC}{\mathcal C}
-\newcommand{\dx}{\,dx}
-\newcommand{\dy}{\,dy}
-\newcommand{\dt}{\,dt}
-\newcommand{\av}{\fint}
-\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
-\newcommand{\one}{\mathbf{1}}
-\newcommand{\capB}{\operatorname{Cap}}
-\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
-\newcommand{\topic}[2]{\clearpage\pdfbookmark[1]{#2}{s#1}%
-{\sffamily\bfseries\color{navy}\fontsize{21}{24}\selectfont
-{\color{sea}#1}\hspace{9pt}#2\par}\vspace{3pt}}
-\newcommand{\MT}{\textup{[MT]}}
-\newcommand{\GHTW}{\textup{[GHTW]}}
-\newcommand{\avg}[1]{\langle #1\rangle}
-\newcommand{\cP}{\mathcal P}
-\allowdisplaybreaks[1]
-\raggedbottom
-\newcommand{\src}[1]{\textsf{\color{sea}\small#1}}
-\newcommand{\lean}[1]{\par\vfill\noindent{\color{sea}\rule{\linewidth}{.6pt}}\par
-{\sffamily\small\raggedright\hyphenpenalty=10000\color{navy}\textbf{Lean modules}\quad #1\par}}
-\newcommand{\C}{\mathcal C}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\ub}{\mathrm{vol}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\vp}{\varphi}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Brownian transport on the ball and the flat torus},pdfauthor={Vaios Laschos}]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}
+\newcommand{\C}{\mathcal C}\newcommand{\one}{\mathbf 1}
+\newcommand{\dx}{\,dx}\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\Abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\avint}{\mathop{\,\rlap{-}\!\!\int}\nolimits}
+\newcommand{\avQ}{\avint_{\!\!Q}}
+% Lean tag: \lean{declaration}{File}
+\newcommand{\lean}[2]{\par\noindent{\footnotesize\sffamily\color{sea}Lean: \nolinkurl{#1} (\nolinkurl{#2.lean})}\par}
+% The four beats of every level of the ladder
+\newcommand{\beat}[1]{\par\smallskip\noindent\textit{#1.}\ }
+\title{Brownian transport on the ball and the flat torus}
+\author{Vaios Laschos}
+\date{22 December 2026}
 \begin{document}
-\color{ink}
-\pdfbookmark[0]{The common constant}{start}
-{\sffamily\bfseries\color{navy}\fontsize{25}{28}\selectfont
-Brownian transport on the ball\\and the flat torus\par}
-{\sffamily\color{sea}\large A guide to the Lean proof of problem 2307.10325\par}
-\vspace{6pt}
-Two ways of distributing Brownian occupation produce the same leading transport
-cost. One uses independent paths entering a ball. The other follows one path
-for a long time in a periodic domain. The common constant can also be measured
-in growing cubes cut from a single stationary random measure.
-
-\sub{The two experiments}
-For a set $U$ of finite positive volume, let $\C_{p,U}(\mu)$ be the infimum of
-$\int d(x,y)^p\,d\pi$ over couplings of $\mu|_U$ and
-$\mu(U)\,dx|_U/|U|$. This cost retains the actual mass in $U$.
-Use Euclidean distance on the unit ball $D$ and the shortest periodic distance
-on the unit flat torus $\T^d$. Set
-\[
-  \alpha=1-\frac p{d-2},\qquad
-  a_d=\frac{2\pi^{d/2}}{\Gamma(d/2-1)}.
-\]
-Let $\sigma_n$ be the sum of the infinite-time occupation measures of $n$
-independent standard Brownian motions started uniformly on the unit sphere.
-Let $\mu_T$ be the occupation up to real time $T$ of a standard Brownian motion
-started uniformly on $\T^d$. Each experiment has the independence
-assumptions of \src{BrownianSample}. The two experiments may be on different
-probability spaces.
-
-\sub{The result}
-In dimension three take $0<p<1/2$, in dimension four take $0<p<1$,
-and in every dimension $d\ge5$ take any $p>0$. Then
-\[
- \boxed{\quad
- \lim_{n\to\infty}\frac{\E\C_{p,D}(\sigma_n)}
-             {|D|(n/a_d)^\alpha}
- =
- \lim_{T\to\infty}\frac{\E\C_{p,\T^d}(\mu_T)}{T^\alpha}
- = c_{d,p}\in(0,\infty).\quad}
-\]
-The expectation comes before taking the limit. Neither normalized expression
-uses a root. The statement includes the regimes $\alpha=0$ and $\alpha<0$
-when the dimension permits them.
-
-\sub{Where to start}
-\href{https://github.com/artnoage/brownian-transport/blob/main/Torus/Result.lean}{\src{Result.lean}} proves the original theorem and the three statements in
-reduction R1. Its theorem \src{sharp\_limit} also gives the growing-cube
-formula on page 8. This guide explains the main estimates. The accompanying
-Lean files contain the proofs.
-\lean{Problem, Scales, Assembly, SharpPrice, Result}
-
-\topic{1}{The same law on a fixed box}
-Dilate space by $L=(n/a_d)^{1/(d-2)}$ on the ball and by $L=T^{1/(d-2)}$
-on the torus. Multiply the pushed-forward occupation measure by $L^2$.
-The new volume is $L^d$ times the old one and the new cost is $L^{2+p}$
-times the old cost. Thus the original normalized quantities are exactly the
-expected costs per unit volume in these enlarged domains.
-
-\sub{Why local observations agree}
-Consider a bounded nonnegative step function $V$ supported in a fixed box.
-An ordered list of $j+1$ visits in free space has weight
-\[
- J_j=\int\prod_{i=0}^j V(x_i)
-             \prod_{i=1}^j G(x_i-x_{i-1})\,dx_0\cdots dx_j,
- \qquad G(x)=\int_0^\infty p_t(x)\dt,
-\]
-where $p_t$ is the free Brownian heat kernel. Write $C_{b,k}$ for the
-coefficient of $z^k$ in $(\sum_{j\ge0}J_j z^{j+1})^b$. Only finitely many
-terms can contribute at fixed $k$.
-
-On the ball, the entrance potential is constant in the interior. After
-rescaling, each nonempty list on one path contributes a factor $1/n$.
-Independence gives the following exact moment and its limit for the
-integral of $V$ against the rescaled occupation.
-\[
-  k!\sum_{b=0}^n {n\choose b}n^{-b} C_{b,k}
-       \ \longrightarrow\ k!\sum_{b=0}^k C_{b,k}/b!.
-\]
-On the torus the rescaled time is $L^d$. In each gap split the periodic
-heat kernel into $L^{-d}$ and a centered kernel. A constant factor separates
-two ordered lists. Integrating their available times yields the factorial
-in the denominator. The centered lists tend to the free Green integrals.
-This gives the same moments, uniformly over translates inside the domain.
-
-\sub{From observations to transport}
-Factorial moment bounds determine the joint law of finitely many mesh
-masses. A second-moment bound controls the contribution from large total
-mass. Approximation by a finite transport problem then gives the common
-expected cost $H_{d,p}(r)$ in a fixed cube of side $r$. Refining the
-description to all unit cells determines a unique array law $R$. Assemble
-its cells and apply an independent uniform shift to obtain the stationary
-measure $\nu$ of mean density one. The proof identifies
-\[
-  F(r):=r^{-d}\E\C_{p,[0,r)^d}(\nu)=H_{d,p}(r)/r^d .
-\]
-\lean{BallMoments, TorusRenewal, TorusRealWindow, MomentUniqueness, PowerMesh,
-UniqueField, CommonPrices}
-
-\input{finite-box.tex}
-\topic{3}{Two bounds meet at the same price}
-Put $q=\max(1,p)$ and $G(r)=F(r)^{1/q}$. Write $f$ for the $q$-th root
-of either normalized expected cost. The proof compares $f$ with
-$\lambda=\limsup_{r\to\infty}G(r)$ in two directions. It can do so before
-knowing that $G$ converges.
-
-\sub{From local plans to the whole domain}
-Start at side $r$ between $M$ and $2M$, then merge adjoining cubes dyadically.
-At each step a local matching has already replaced the occupation in every
-child by its own mean density. Only the differences between these densities
-need to move. The resulting comparison, for any fixed tolerance $\eps>0$,
-all sufficiently large $M$ and then sufficiently large samples, is
-\[
-  f\le G(r)+\eps+A M^\beta,\qquad
-  \beta=\min(p,1)-\frac{d-2}{2}<0.
-\]
-The root makes the increments additive when $p\ge1$. For $p<1$ the cost
-itself is subadditive. The dyadic sum is finite because $\beta<0$ throughout
-the stated range. This gives $\limsup f\le\lambda$.
-
-For the higher powers, a key input on sets $U$ of volume at most $Cs^d$
-at scale $s\ge1$ is the centered moment bound for the rescaled occupation $\zeta$,
-\[
-   \E\big|\zeta(U)-|U|\big|^h\le C_{d,C,h}s^{(d+2)h/2},\qquad h\ge1.
-\]
-On a ball, the construction also uses a radial bi-Lipschitz map with controlled
-volume distortion and a separate estimate for cells touching the boundary.
-This avoids assuming a uniform lower bound on the volumes of cut cells.
-
-\sub{From the whole domain back to the field}
-Near a lower limit, record a sampled edge of a nearly optimal plan together
-with its surrounding cell array. Tightness follows from a bound on the
-$p$-moment of the displacement. Passing both endpoint laws to the limit
-produces a stationary plan $\pi(dy,dx)$ with occupation marginal $\nu$ at
-$y$ and Lebesgue marginal at $x$. Its energy per volume $e$ satisfies
-$e^{1/q}\le\liminf f$. A coarse merge bound first ensures bounded costs.
-
-The essential reverse inequality is $\lambda\le e^{1/q}$. It follows by
-turning $\pi$ into plans on large cubes at vanishing extra cost. Nontriviality
-of the occupation law also forces positivity, since energy zero would put
-all edges on the diagonal and make both marginals equal. Together the
-comparisons give, for each of the two domains,
-\[
-   0<\lambda \le e^{1/q}\le\liminf f\le\limsup f\le\lambda<\infty .
-\]
-\lean{WeightedDyadic, TorusLargePower, BallLargePower, RealObservations,
-FieldEnergy, Closure, Limits}
-
-\input{sampling.tex}
-\topic{5}{Repairing a cut transport plan}
-A plan cut to a cube $Q=[0,r)^d$ loses edges at its boundary. For $p<1$,
-the cost of a direct replacement is bounded by the volume of a crossing
-layer times a diameter cost. For a fixed jump this is of order $r^{p-1}$
-per volume. The integrable bound is a constant times one plus the jump's
-$p$-th power, so dominated convergence applies.
-
-\sub{Retain a smooth fraction when $p\ge1$}
-Here $d\ge5$. Fix $0<\delta<1/4$. Choose a smooth cutoff
-$\eta_r(y)=\eta(y/r)$, supported at distance at least $\delta r$ from the
-boundary, taking values in $[0,1-\delta]$. It equals $1-\delta$ on the
-inner cube with margin $2\delta r$. Write $w=1-\eta_r$.
-
-Retain the fraction $\eta_r(y)$ of every edge with $x\in Q$. The resulting
-density at $x$ is $f_0$. An edge with $\eta_r(y)>0$ and $x$
-outside $Q$ has length at least $\delta r$. Filling the corresponding
-deficit from a constant density $b$ costs a vanishing amount per volume,
-by integrability of the jump energy. Indeed, for the jump law $\rho$,
-\[
- r^p\rho(\|z\|\ge\delta r)
- \le\delta^{-p}\int_{\|z\|\ge\delta r}\|z\|^p\,d\rho(z)\longrightarrow0 .
-\]
-The residual $w\nu$ is matched
-on a fixed auxiliary grid to $v\,dx$, where on each block $B$,
-\[
-  v=a_B w,\qquad a_B=\frac{\int_B w\,d\nu}{\int_B w\,dx}.
-\]
-The grid makes $w$ vary by at most a factor of two on each block.
-The expected residual matching cost per volume is controlled by a constant
-times $1-(1-\delta)(1-4\delta)^d$, which vanishes with $\delta$.
-The ratio errors multiplied by $r^p$ decay as $O(r^{-p(d-4)/2})$ for a
-fixed grid.
-
-\sub{Correct the resulting density}
-Set $s=f_0+b+v$, of spatial mean $m=\nu(Q)/|Q|$. For $m\ge1/2$,
-write $P_k$ for averaging on $k^d$ equal subcubes and $\langle\cdot\rangle_Q$
-for the mean over $Q$. The cost per volume to make $s$ constant is at most
-\[
- C_{d,p}\left[(r/k)^p\langle|s-m|^p\rangle_Q
-            +r^p\langle|P_k s-m|^p\rangle_Q\right].
-\]
-The first term admits a bound small for large $k$ after expectation.
-The second needs cancellation. Centering removes $b$ exactly. The event
-$m<1/2$ is handled by the diameter bound and arbitrarily high centered moments.
-\lean{Crossing, BoxCutoff, SourceMean, IncomingCharge, ResidualSum, FieldTail,
-TwoScaleRepair, LocalCorrection}
-
-\topic{6}{Why the signed error disappears}
-For every subcube $B$ of the repair grid, the retained part satisfies
-\[
-  \int_B(f_0-\eta_r)\,dx
-   =\int_{x\in B}\big(\eta_r(y)-\eta_r(x)\big)\,\pi(dy,dx).
-\]
-The remaining estimate asks for the right side multiplied by $r/|B|$
-to tend to zero in $L^p$ over the random field and the shift. Taking
-absolute values inside the integral would discard the needed cancellation.
-
-\sub{Center the displacement without changing the cost}
-The field law is invariant under reflection. Average a plan with the plan
-obtained by reflecting the field and the endpoints together. The marginal
-constraints are unchanged and so is the mean cost. The displacement law
-is now symmetric. Its first moment exists for $p\ge1$, so every coordinate
-has mean zero.
-
-The field is mixing under integer translations. For a bounded centered cell
-observation, averaging the covariances proves decay of the second moment
-of its spatial average. Truncation and the $L^p$ contraction of averages
-extend the conclusion to centered $L^p$ observations. Counting the cells
-cut by a face transfers this estimate to the displacement averaged on a
-box, even if its center moves.
-
-\sub{Separate the linear term from the remainder}
-Put $z=y-x$. Taylor expansion at $x/r$ gives
-\[
- r\big(\eta(y/r)-\eta(x/r)\big)
-      =D\eta(x/r)[z]+\mathcal R_r(x,z).
-\]
-Freeze the derivative on a fixed finer grid. Each frozen term tends to zero
-by the box estimate, and the error is controlled by the modulus of continuity
-of the derivative times a bounded displacement moment. The grid can then
-be refined. For the other term one has
-\[
- |\mathcal R_r(x,z)|\le C_\eta\min\{\|z\|^2/r,\|z\|\}.
-\]
-The quadratic bound gives pointwise convergence. The linear bound gives
-an integrable $p$-th power under the stationary jump law. Jensen's inequality
-and the identity for expected endpoint integrals now suffice. No extra jump
-moment is required.
-
-Choose the cutoff first, then a sufficiently fine repair grid, then let
-$r\to\infty$. This proves $\lambda\le e^{1/p}$ and completes the reverse
-inequality at the higher powers.
-\lean{CommonReflection, SymmetricCost, CommonMixing, BlockCancel, BoxDrift,
-SourceExpansion, SourceCancellation, BoundaryLimit}
-
-\topic{7}{The constant and the proof record}
-Both normalized costs converge to $\lambda^q$. One can also replace the
-upper limit of the field price by a genuine limit.
-\[
-  c_{d,p}=\lim_{r\to\infty}\frac{H_{d,p}(r)}{r^d}
-          =\lim_{r\to\infty}\frac{\E\C_{p,[0,r)^d}(\nu)}{r^d}.
-\]
-
-\sub{A prescribed bottom scale}
-In the range $p<(d-2)/2$, a dyadic cover with a prescribed bottom side
-and an estimate for the partial cells on the ball give the needed lower
-bound on $G(r)$. For $d\ge5$ and $p\ge1$, fix $r\ge1$ and choose
-\[
-    L_N=2^N r,\qquad T_N=L_N^{d-2}.
-\]
-The enlarged torus is tiled exactly by cubes of side $r$. The torus limit
-already holds along $T_N$. At fixed $r$ the local expected costs approach
-$H_{d,p}(r)$ uniformly. The finite dyadic comparison, followed by
-$N\to\infty$, therefore bounds $\lambda$ by $G(r)+A r^\beta$ with
-$\beta<0$ and $A$ independent of $r$. This supplies the missing lower
-bound at every large $r$.
-
-\sub{Reading the Lean files}
-\src{Torus/Result.lean} proves \src{OMA.S\_arxiv\_2307\_10325.main} and
-\src{OMA.solution}. Its \src{SharpTorus.sharp\_torus} groups the original
-proposition and three additional proofs. H1 gives the positive ball limit.
-H2 and H3 transfer eventual bounds on the ball to the torus with arbitrarily
-small positive slack, from above and below respectively.
-
-\sub{Reproducing the statement check}
-The original inputs are stored separately from the proof. From the
-\href{https://github.com/artnoage/brownian-transport}{repository root},
-compare the definitions and the entire target with the pinned text.
-Then compile the proof, inspect axioms and replay the compiled result.
-\par{\small\ttfamily\color{sea}
-python3 scripts/goal.py {-}{-}check\\
-lake build Torus.Result\\
-lake env lean Torus/Audit.lean\\
-lake env leanchecker {-}{-}fresh Torus.Result\par}
-The toolchain is Lean 4.33.1 with Mathlib revision \src{0df444a360}.
-The modular build covers 283 source modules plus the audit. The original
-theorem and all three reduction statements depend only on standard Lean
-axioms. Saved compiler output and file digests are in \src{code-checks}.
-\lean{FixedSide, FixedBall, ProfileLimit, FixedPrice, SharpPrice, AllLimits, Result, Audit}
-
-\topic{8}{Sources and scope}
-\sub{The question}
-\href{https://arxiv.org/abs/2307.10325v2}{Mauro Mariani and Dario Trevisan,
-\emph{Wasserstein Asymptotics for Brownian Motion on the Flat Torus and
-Brownian Interlacements}} (2023 preprint). Theorem 1.1 identifies the
-positive limiting price for the ball. Theorem 1.2 gives an upper bound
-for the torus. This development proves equality of the two limits for the
-powers in \S1.3, question 1, as specified by the
-\href{https://lefttosolve.com/p/arxiv-2307.10325}{Left to Solve statement}.
-The formal argument also proves the ball result from its definitions.
-
-\sub{Earlier local models and rates}
-\href{https://arxiv.org/abs/1209.4531}{Alain-Sol Sznitman,
-\emph{On scaling limits and Brownian interlacements}} (2012 preprint)
-develops the infinite-space Brownian model. In this development the
-limiting cell array is characterized directly by local observations.
-
-\href{https://arxiv.org/abs/2205.01025}{Martin Huesmann, Francesco Mattesini
-and Dario Trevisan, \emph{Wasserstein Asymptotics for the Empirical Measure
-of Fractional Brownian Motion on a Flat Torus}} (2022 preprint) studies
-orders of magnitude in a broader family. The film uses the case of
-ordinary Brownian motion to distinguish the exponent from the coefficient.
-
-\sub{Boundary comparisons}
-\href{https://arxiv.org/abs/2611.17066}{Martin Huesmann and Arthur Wachtel,
-\emph{Asymptotic transportation cost of the optimal matching subject to
-different boundary conditions}} (2026) and
-\href{https://hexagonmath.org/2611.01214v1}{Michael Goldman, Martin Huesmann,
-Dario Trevisan and Arthur Wachtel, \emph{Equality of the ordinary and boundary
-asymptotic costs for the random matching problem}} (Hexagon, 2026) develop
-closely related comparisons. In particular, the latter treats Brownian
-interlacements. The cutoff and signed cancellation on pages 6--7 should be
-read in this context. This guide makes no claim of historical priority.
-
-\sub{Reading the result}
-The conclusion is about expectations. It supplies neither an evaluated
-numerical constant nor an almost sure convergence theorem. The
-\href{https://github.com/artnoage/brownian-transport/releases/tag/v1.0}{companion film}
-uses two-dimensional illustrations for geometry. The stated theorem starts
-in dimension three. The statement and reduction are credited to
-\src{@OriRune} and \src{@skycreeper233} respectively.
-\par\vfill{\color{sea}\rule{\linewidth}{.6pt}}\par
-{\sffamily\small\color{navy}Formal development and exposition by Codex with Gemini
-and Hermes under the direction of Vaios Laschos.}
+\begin{abstract}
+Run a Brownian motion for a long time $T$ on the flat torus of dimension $d\ge3$ and spread the time it
+spent in each place evenly over the torus, paying $\abs{x-y}^p$ per unit of mass moved. Mariani and Trevisan
+showed that the expected cost is asymptotically at most $c\,T^{1-p/(d-2)}$, where $c$ is the constant of an
+analogous problem for independent Brownian paths in a ball, and asked whether this is the true limit. We prove
+that it is, for $p<1/2$ in dimension three, $p<1$ in dimension four and every $p>0$ in dimension five and higher.
+The proof does not cut the optimal plan into boxes. It passes the whole plan to a stationary limit and turns that
+single plan into plans on large cubes. For $p<1$ the edges that cross the boundary can be replaced
+directly. For $p\ge1$ they cannot, and a cancellation between displacements is needed. Averaging the plan
+with its mirror image supplies this cancellation without any uniqueness of optimal plans, which is what allows
+$p=1$. For $p>1$ the limit can also be deduced from recent work of Goldman, Huesmann, Trevisan and Wachtel,
+and we give that argument. The complete proof has been checked in Lean~4.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}\tableofcontents
+\input{sections/01-question}
+\input{sections/02-ladder}
+\input{sections/03-setting}
+\input{sections/04-local-law}
+\input{sections/05-upper}
+\input{sections/06-plan-limit}
+\input{sections/07-below-one}
+\input{sections/08-above-one}
+\input{sections/09-closing}
+\input{sections/10-relation}
+\input{sections/11-formal}
+\input{sections/12-open}
+\input{sections/99-refs}
 \end{document}

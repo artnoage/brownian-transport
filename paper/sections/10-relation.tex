@@ -1,0 +1,50 @@
+\section{Relation to recent work}\label{sec:relation}
+\subsection{A short proof for \texorpdfstring{$p>1$}{p > 1} from the theorem of Goldman, Huesmann, Trevisan and Wachtel}
+The preprint \cite{GHTW} compares three costs of a stationary random measure on a large cube, and does not discuss Brownian motion on the torus. For $p>1$ its result does imply the torus limit. We
+found no written version of this deduction, so we give it. It is not part of the Lean proof.
+
+For a cube $Q$ let $\rho_Q(x)$ be the distance from $x$ to the complement of $Q$. For finite measures $\mu,\mu'$ on $Q$, not necessarily of equal mass, let $\mathcal B_Q(\mu,\mu')$ be the least cost when mass may be paired at price $\abs{x-y}^p$ and
+unpaired mass at $x$ pays $\rho_Q(x)^p$. For equal masses this is the boundary cost of \cite{GHTW}. For $p\ge1$, $\mathcal B_Q^{1/p}$ satisfies the triangle inequality.
+
+\begin{proposition}\label{prop:short}
+Let $d\ge5$ and $p>1$. Then \cite[Cor.~8.10]{GHTW} implies $\displaystyle\liminf_{T\to\infty}T^{-\alpha}\,\E\,\C_{p,\T^d}(\mu_T)\ge c_{d,p}$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: cut.} Fix $r\ge 1$. Blow up as in Section~\ref{sec:blowup} and, for $L>2r$, place $\lfloor L/r\rfloor^d$ disjoint open cubes of side $r$ in $\T_L$. Take an optimal plan and a shortest segment for each edge. If the ends $x,y$ lie
+in different cubes, the segment leaves the cube of $x$ after a length of at least the distance from $x$ to its wall, and enters the cube of $y$ for the last time at that moment or later, so \eqref{eq:cutedge} applies. If only one end lies in a cube, only that end pays. Hence the plan
+costs at least the sum of the boundary costs of the cubes, and by stationarity
+\[
+e_L\ge\Bigl(\frac{\lfloor L/r\rfloor\,r}{L}\Bigr)^d\,r^{-d}\,\E\,\mathcal B_{Q_r}(dx,\zeta_L).
+\]
+\emph{Step 2: let the torus grow.} In a fixed cube $\zeta_L$ converges in law to $\nu$ by Proposition~\ref{prop:field}, and $\nu$ is the occupation measure of Brownian interlacements at level one. Indeed, for bounded $V\ge0$ of compact support and small $z>0$, the latter satisfies $\E\exp(z\int V\,d\nu)=\exp\bigl(\sum_{j\ge0}J_j(V)z^{j+1}\bigr)$ \cite{Sznitman}, and by \eqref{eq:Mk} this is the generating function of the moments $M_k(V)$, which determine the law by Lemma~\ref{lem:moment-unique}. The functional $\mathcal B_Q(dx,\cdot)$ is lower semicontinuous and nonnegative, so Fatou's lemma for weak convergence gives $\liminf_Le_L\ge r^{-d}\,\E\,\mathcal B_{Q_r}(dx,\nu)$.
+
+\emph{Step 3: correct the density.} In \cite{GHTW} the uniform measure has the mass of $\nu$, that is density $a=\nu(Q_r)/r^d$ and not $1$. Dilate $Q_r$ about its centre by the factor $a^{1/d}$. This turns density $a$ into density $1$ and moves points by at most $Cr\abs{a-1}$. Mass
+that would leave the cube, or that is missing near the boundary when $a<1$, is exchanged with the boundary over a distance of the same order. So $\mathcal B_{Q_r}(a\,dx,dx)\le C\,r^{d}\,(1+a)\,(r\abs{a-1})^p$. Since $1+a\le2+\abs{a-1}$, Proposition~\ref{prop:conc} bounds its expectation per volume by
+$Cr^{p(1-\beta)}$, which tends to zero since $\beta>1$.
+
+\emph{Step 4: let the tile grow.} By Steps 2 and 3 and the triangle inequality for $(\E\,\mathcal B_{Q_r})^{1/p}$,
+\[\liminf_{L\to\infty}e_L\ge\limsup_{r\to\infty}r^{-d}\,\E\,\mathcal B_{Q_r}(a\,dx,\nu).\]
+By \cite[Cor.~8.10]{GHTW} the right-hand side is the limit of the ordinary costs $r^{-d}\,\E\,\C_{p,Q_r}(\nu)$, which is $c_{d,p}$.
+\end{proof}
+For $p=2$ the same proof works with \cite[Thm.~4.3]{GHT} in Step 4, and confirms the expectation expressed there. 
+
+\subsection{Where this stops}
+For $p=1$ Steps 1 to 3 still hold, and by \cite[Thm.~2.2]{HW} the lower bound they give is the least cost of a stationary plan. What is missing is the other half, that large cubes can attain this cost. This is what Proposition~\ref{prop:above} supplies.
+For $p<1$ Step 1 loses the factor $2^{1-p}$. It can be saved with the asymmetric boundary cost of \cite{DSS,HW}, but then Step 4 has no source. In dimensions three and four Step 3 fails as well, because $\beta\le1$.
+
+\subsection{What is shared and what is different}
+For $p\ge1$ our Section~\ref{sec:above} and \cite{GHTW} have the same outline: a smooth interior cutoff, a separate match near the boundary, a flux whose averages vanish by ergodicity, and a two-scale estimate that converts this into a small cost. That preprint
+came first and we knew it. The boundary repair goes back to \cite{GHT}, and the use of stationary plans to \cite{HS,HW}. The differences are these.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+& \cite{GHTW} & This paper\\\midrule
+Starting point & A boundary-optimal plan on a cube & A near-optimal plan on the whole torus or ball\\[2pt]
+Limiting plan & The optimal stationary plan, which must be unique & Any plan produced by compactness\\[2pt]
+Zero mean displacement & Reflection symmetry and uniqueness & Averaging the plan with its mirror image\\[2pt]
+Powers & $p>1$ for interlacements, $p\ge1$ for atomic measures & All $p>0$ in the range \eqref{eq:range}\\[2pt]
+Moving a density & Negative Sobolev norms & One-dimensional monotone maps\\[2pt]
+Random measures & A general class & The Brownian field only\\[2pt]
+Conclusion & Equality of three costs on cubes & The limits on the torus and in the ball\\\bottomrule
+\end{tabularx}
+\end{center}
+The theorem of \cite{GHTW} is more general in one direction, since it covers Poisson and compound Poisson measures and has consequences for bipartite matching that are not touched here.

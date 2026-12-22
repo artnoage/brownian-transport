@@ -1,0 +1,82 @@
+% --- Verification snapshot metadata (update this block if porting to a newer Lean/Palomar release) ---
+\newcommand{\leanVersion}{4.33.1}
+\newcommand{\leanToolchain}{leanprover/lean4:v4.33.1}
+\newcommand{\mathlibRev}{0df444a360eaa60ab8c11dca51a86af692955474}
+\newcommand{\repoShortCommit}{615a51b}
+\newcommand{\repoFullCommit}{615a51bd33f80990413466e9fdde7a321282e0fe}
+\newcommand{\leanModuleCount}{283}
+\newcommand{\leanTotalFiles}{284}
+\newcommand{\leanLineCount}{65{,}834}
+\newcommand{\leanAuditLineCount}{3{,}251}
+\newcommand{\leanDeclCount}{2{,}966}
+\newcommand{\leanThmCount}{2{,}353}
+\newcommand{\goalBytes}{935}
+\newcommand{\goalShaShort}{608dffef\dots42ad}
+\newcommand{\replayShaShort}{fffa69ba\dots07a9}
+\newcommand{\singleExportBytes}{2{,}691{,}223}
+\newcommand{\singleExportMiB}{2.57}
+\newcommand{\singleExportSha}{84c4556df703ecc71d2e7ddaff4b28095666590535cf4db7c4043b1b6e5c46d7}
+\newcommand{\portVersion}{4.37.1}
+\newcommand{\portMathlib}{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}
+\newcommand{\portCommit}{8fde44d5fbc0d66306977f8a8ea566d3df5756b6}
+% ----------------------------------------------------------------------------------------------------
+
+\section{The formal proof}\label{sec:formal}
+\noindent\textit{Aim.} Record what the Lean~4 kernel checked in the public repository, the axioms and verification logs, how to rerun the check, and every point where our prose simplifies the formal encoding.
+
+\subsection{What was checked}
+The Lean~4 proof is archived in the public repository \url{https://github.com/artnoage/brownian-transport}; the figures below record commit \texttt{\repoShortCommit}, targeting Lean~\leanVersion\ (\texttt{\leanToolchain}):
+\[
+\begin{aligned}
+\text{repository commit:} &\quad\text{\footnotesize\ttfamily\repoFullCommit},\\
+\text{Mathlib revision:}  &\quad\text{\footnotesize\ttfamily\mathlibRev}.
+\end{aligned}
+\]
+The Lake configuration sets \texttt{autoImplicit = false} and \texttt{relaxedAutoImplicit = false}. Two builds of this version are recorded in the repository under \nolinkurl{code-checks/}.
+
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Modular library.} The directory \nolinkurl{Torus/} contains \leanModuleCount\ definition and proof modules ($\leanLineCount$ lines) plus an automatically generated axiom-audit module \nolinkurl{Torus/Audit.lean} ($\leanAuditLineCount$ lines; \leanTotalFiles\ files total). The audit covers $\leanDeclCount$ named declarations, including $\leanThmCount$ named theorems and lemmas. Every numbered theorem, lemma and proposition in Sections~\ref{sec:setting}--\ref{sec:closing} carries its Lean declaration and module name immediately after its statement; the top-level entry points are \nolinkurl{OMA.S_arxiv_2307_10325.main} and \nolinkurl{SharpTorus.sharp_limit} in \nolinkurl{Torus/Result.lean}.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Statement identity.} Running \texttt{python3 scripts/goal.py -{}-check} confirms that \nolinkurl{OMA.S_arxiv_2307_10325.main} in \nolinkurl{Torus/Result.lean} matches all $\goalBytes$ bytes of the pinned upstream statement in \nolinkurl{statements/} (SHA-256 \texttt{\goalShaShort}) with no added hypotheses, and also verifies the three obligations of the upstream \nolinkurl{R1} reduction (\nolinkurl{SharpTorus.sharp_torus}).
+\item \emph{Clean build and axioms.} The isolated build log (\nolinkurl{code-checks/compile.txt}) compiles every module once in dependency order with $0$ errors and $0$ compiler warnings. Every audited declaration depends only on Lean's three standard axioms: \nolinkurl{propext}, \nolinkurl{Classical.choice} and \nolinkurl{Quot.sound}.
+\item \emph{Fresh kernel replay.} A second independent run of \texttt{leanchecker -{}-fresh} on \nolinkurl{Torus.Result} passed from an empty environment (\nolinkurl{code-checks/replay.txt}, bound to source manifest SHA-256 \texttt{\replayShaShort}).
+\end{itemize}
+\item \emph{Single-file export.} Consolidating the dependency closure of \nolinkurl{unique_common_field} and \nolinkurl{CommonField.sharp_limits} into a single file importing the upstream statement produces \nolinkurl{challenge/arxiv-2307.10325.lean}: $\singleExportBytes$ bytes ($\approx \singleExportMiB\,$MiB), with SHA-256
+\[
+\text{\footnotesize\ttfamily\singleExportSha}.
+\]
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Isolated check and size cap.} The isolated check \nolinkurl{scripts/check_single.py} (recorded in \nolinkurl{code-checks/challenge.json}) compiles the export cleanly with $0$ warnings, proves \nolinkurl{OMA.solution} using only \nolinkurl{propext}, \nolinkurl{Classical.choice} and \nolinkurl{Quot.sound}, and passes the shared-code rules. Because $\singleExportBytes$ bytes exceeds the ordinary $512\,$KiB submission cap on Left to Solve, the linter records a single size failure.
+\item \emph{Submission status.} As of 22 December 2026, the single-file pull request and size-allowance request on Left to Solve are open and unmerged; accordingly, we do not describe the problem as solved on Left to Solve.
+\end{itemize}
+\item \emph{Port to Lean~\portVersion.} The branch \texttt{palomar} of the same repository contains the modular proof for Lean~\portVersion\ and Lean's module system, with unchanged mathematics:
+\[
+\begin{aligned}
+\text{branch commit:} &\quad\text{\footnotesize\ttfamily\portCommit},\\
+\text{Mathlib v\portVersion:}  &\quad\text{\footnotesize\ttfamily\portMathlib}.
+\end{aligned}
+\]
+There \nolinkurl{Challenge.lean} (135 lines, importing only Mathlib) holds the fifteen definitions, each with an explanation, and the statement \nolinkurl{BrownianTransport.common_limit}. It is the file to read in order to judge what has been proved. \nolinkurl{Solution.lean} proves the same statement. We printed the statement and the definitions in full detail from both files, and the two outputs are identical. The proof again uses only the three standard axioms.
+\end{enumerate}
+
+\subsection{How to rerun the verification}
+From the root of the repository at commit \texttt{\repoShortCommit}, with \nolinkurl{elan}, \nolinkurl{lake} and Python~3 installed:
+\begin{verbatim}
+python3 scripts/goal.py --check
+lake update && lake exe cache get
+lake build Torus.Result
+lake env lean Torus/Audit.lean
+lake env leanchecker --fresh Torus.Result
+lake env python3 scripts/check_single.py
+\end{verbatim}
+To inspect the archived evidence logs without running Lean, run \texttt{python3 scripts/audit.py -{}-replayed}. On the branch \texttt{palomar}, run \texttt{lake exe cache get} and \texttt{lake build}.
+
+\subsection{Where the text simplifies the formal proof}
+The mathematical route, hypotheses and order of limits in this paper match the Lean development. Five expository simplifications should be noted:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Cell-array coding.} In Sections~\ref{sec:local} and~\ref{sec:planlimit} we speak of an array $E=(E_i)$ of finite measures on $[0,1)^d$. Lean encodes each cell as a point of a compact Hilbert-cube space \texttt{CellCode (UnitCell d)} storing normalized integrals against a countable dense list of continuous tests, with a measurable decoding map \nolinkurl{decodeCell} valid almost surely (\nolinkurl{CellSpace.lean}, \nolinkurl{CellEncoding.lean}).
+\item \emph{Auxiliary $p=\frac14$ transport in Proposition~\ref{prop:fixed-box}.} To certify unit intensity of the assembled field on every box inside \nolinkurl{CommonField.price} (\nolinkurl{CommonPrices.lean}), Lean borrows a single auxiliary stationary transport at $p=\frac14$ (\nolinkurl{CommonField.quarter_transport}) before identifying \texttt{ballBoxValue d p r} with $r^d F(r)$ for arbitrary $p>0$.
+\item \emph{Crossing constant in Section~\ref{sec:below}.} Proposition~\ref{prop:below} writes $\sqrt d\,\abs z$ and all $r>0$; the formal statements \nolinkurl{StationaryMean.cube_lower} (\nolinkurl{StationaryMass.lean}) and \nolinkurl{cell_crossing_integral_tendsto} (\nolinkurl{Crossing.lean}) use $1+\abs z$ (from unit-cell rounding), an unspecified dimensional constant, and large $r$.
+\item \emph{Block-integrated cutoff in Section~\ref{sec:above}.} For readability, Section~\ref{sec:above} introduces a pointwise disintegration $\pi^x$ and density $f(x)=\int\eta_r(y)\,\pi^x(dy)$. In \nolinkurl{LocalCorrection.lean} and \nolinkurl{SourceExpansion.lean}, the repair bound acts directly on the block-averaged cutoff integral $\frac{r}{\abs{rB}}\int_{x\in rB}(\eta(y/r)-\eta(x/r))\,\pi(dy,dx)$ without selecting a global measurable family of disintegrations across realizations.
+\item \emph{Informal comparison in Section~\ref{sec:relation}.} Proposition~\ref{prop:short} (deriving $p>1$, $d\ge5$ from \cite{GHTW}) is an expository comparison and is not part of the Lean proof.
+\end{enumerate}

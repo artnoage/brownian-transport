@@ -1,0 +1,104 @@
+\section{From local plans to the whole domain}\label{sec:upper}
+\noindent\textit{Aim.} Show that for both the ball and the torus, in the full range \eqref{eq:range}, the normalized global cost $e_L$ satisfies $\limsup_{L\to\infty} e_L\le\limsup_{r\to\infty} F(r)$, where $F(r)=r^{-d}\,\E\,\C_{p,Q_r}(\nu)$.
+\textit{Obstacles.} Two technical bridges are needed. First, Proposition~\ref{prop:field} gives weak convergence of local test integrals, not immediately convergence of expected optimal transport costs on a fixed cube. Second, while the torus tiles cleanly by cubes, the ball has a curved boundary whose clipped pieces cannot be fed directly into the cube density lemma (Lemma~\ref{lem:density}) when $p\ge1$.
+
+\subsection{Uniform fixed-cube prices}
+\begin{proposition}[Common fixed-box limit]\label{prop:fixed-box}
+Let $d\ge3$, $p>0$ and $r>0$. Then as $L\to\infty$ (with real horizon $T=L^{d-2}$ on the torus),
+\[
+\sup_{a:\,a+Q_r\subset D_L}\Abs{\E\,\C_{p,\,a+Q_r}(\zeta_L)-r^d F(r)}\longrightarrow0,
+\qquad
+\sup_{a:\,a+Q_r\subset[0,L)^d}\Abs{\E\,\C_{p,\,a+Q_r}(\zeta_L)-r^d F(r)}\longrightarrow0 .
+\]
+Here $\C_{p,\,a+Q_r}$ uses the Euclidean distance in the ball and the flat torus distance on $\T_L$.
+\lean{CommonField.local_limits}{CommonPrices}
+\lean{CommonField.price}{CommonPrices}
+\lean{uniform_ball_box_limit_any}{PowerMesh}
+\lean{uniform_torus_box_limit_real}{TorusRealWindow}
+\end{proposition}
+\begin{proof}
+Fix $r>0$ and a mesh tolerance $\delta>0$. Partition $Q_r$ into finitely many measurable subcells $A_1,\dots,A_N$ of radius at most $\delta$ around distinct representatives $u_1,\dots,u_N\in\overline{Q_r}$ (\nolinkurl{BoxMesh.lean}). For any finite measure $\mu$ on $Q_r$ of total mass $M=\mu(Q_r)$, let $\C_p^{\mathrm{mesh}}(\mu)$ be the optimal transport cost between the atomic measure $\sum_{i=1}^N \mu(A_i)\delta_{u_i}$ and the atomic uniform target $\sum_{i=1}^N M\frac{\abs{A_i}}{r^d}\delta_{u_i}$. Moving each subcell $A_i$ onto its representative $u_i$ displaces every unit of mass by at most $\delta$, so both $\C_p(\mu|_{Q_r},\sum\mu(A_i)\delta_{u_i})$ and $\C_p(\frac{M}{r^d}dx|_{Q_r},\sum M\frac{\abs{A_i}}{r^d}\delta_{u_i})$ are at most $\delta^p M$.
+\begin{itemize}[leftmargin=1.5em]
+\item If $0<p\le1$, the metric triangle inequality for $\abs{x-y}^p$ directly gives
+\[
+\Abs{\C_{p,Q_r}(\mu)-\C_p^{\mathrm{mesh}}(\mu)}\le 2\delta^p M .
+\]
+\item If $p\ge1$, the triangle inequality for $\C_p^{1/p}$ gives $\abs{\C_{p,Q_r}(\mu)^{1/p}-\C_p^{\mathrm{mesh}}(\mu)^{1/p}}\le 2\delta\,M^{1/p}$. Since both $p$-th roots lie in $[0,\sqrt d\,r\,M^{1/p}]$, the mean value theorem for $t\mapsto t^p$ yields
+\[
+\Abs{\C_{p,Q_r}(\mu)-\C_p^{\mathrm{mesh}}(\mu)}\le 2p(\sqrt d\,r)^{p-1}\delta\,M .
+\]
+\end{itemize}
+In either case, taking expectations against $\zeta_L(\cdot+a)$ (or $\nu$) and using $\E\,\zeta_L(a+Q_r)=r^d=\E\,\nu(Q_r)$ makes the discretization error at most $C_{d,p,r}(\delta)\,r^d$, which vanishes as $\delta\downarrow0$, uniformly in $a$ and $L$.
+
+For a fixed mesh, $\C_p^{\mathrm{mesh}}$ is a continuous function of the $N$-tuple of cell masses $m_i=\mu(A_i)$ (Section~\ref{sec:table}) with linear growth $\C_p^{\mathrm{mesh}}\le (\sqrt d\,r)^p\sum_{i=1}^N m_i$. By Proposition~\ref{prop:field}, the vector of cell masses converges weakly to its unique limit $Q_A$, uniformly over all admissible shifts $a$ in both domains, and the uniform second-moment bound of Proposition~\ref{prop:props}(i) makes $\sum m_i$ uniformly integrable. Therefore the expected mesh cost converges uniformly in $a$ to the same limiting integral $\int\C_p^{\mathrm{mesh}}\,dQ_A$ in both the ball and the torus, and also equals that of $\nu$ (\nolinkurl{BoxMesh.torus_uniform}, \nolinkurl{FieldTransport.box_price_any}). On the torus, once $L\ge2r$, the flat distance agrees identically with Euclidean distance on $a+Q_r$. Letting $\delta\downarrow0$ gives the uniform convergence to $r^d F(r)$.
+\end{proof}
+
+\subsection{Dyadic merging on cubes and the torus}
+Recall from \eqref{eq:range} that the allowed parameter range splits into two overlapping cases: either $p<\beta=\frac{d-2}2$ (which covers all allowed powers in $d\in\{3,4\}$, and $0<p<1$ in $d\ge5$), or $p\ge1$ and $d\ge5$ (so $\beta>1$).
+
+\begin{proposition}[Global upper bound]\label{prop:upper}
+In the range \eqref{eq:range}, for both the ball and the torus,
+\[
+\limsup_{L\to\infty} e_L^{1/q}\le\limsup_{r\to\infty} F(r)^{1/q},
+\qquad\text{and in particular}\qquad
+\limsup_{L\to\infty} e_L\le\limsup_{r\to\infty} F(r)<\infty .
+\]
+\lean{CommonField.torus_levels_all}{AllTorus}
+\lean{CommonField.ball_levels_all}{AllLimits}
+\lean{CommonField.ball_large_power_upper}{BallLargePower}
+\lean{weighted_dyadic_tower}{WeightedDyadic}
+\end{proposition}
+
+We first prove the cube and torus bound, using the two ways of paying in \eqref{eq:twoways}. Fix a scale $M\ge1$ and any cube $Q$ of side $H\ge2M$. Choose $N\ge1$ so that $r_0=H/2^N\in[M,2M)$, and divide $Q$ into $2^{Nd}$ bottom cubes of side $r_0$. Solve the optimal transport problem on each bottom cube, leaving a piecewise-constant density equal to $a_U=\zeta_L(U)/\abs U$ on each bottom cell $U$. Then merge the $2^d$ children $U'$ of each parent cube $U$ (of side $r=2^j r_0$, $j=1,\dots,N$) from their child densities $a_{U'}$ to the parent density $a_U$:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Case 1: $p<\beta$.} Keep $\min(a_{U'},a_U)$ fixed in each child $U'$ and transport the remaining excess mass $\frac12\sum_{U'}\abs{U'}\abs{a_{U'}-a_U}$ across $U$, over a distance of at most $\sqrt d\,r$. By Proposition~\ref{prop:conc} (only the variance $h=2$ is needed), $\E\abs{a_{U'}-a_U}\le Cr^{-\beta}$, so the expected cost of merging $U$ is at most $C\abs U\,r^{p-\beta}$. Summing over all parents at level $j$ gives expected merging cost per volume $C(2^j r_0)^{p-\beta}$. Since $q=\max(p,1)$, the $q$-th root of this level cost is at most $C(2^j r_0)^{(p-\beta)/q}$, which is summable in $j\ge1$ because $p<\beta$.
+\item \emph{Case 2: $p\ge1$ and $d\ge5$ ($\beta>1$).} On $\{a_U\ge\frac12\}$, apply Lemma~\ref{lem:density} (which is purely deterministic and proven in Section~\ref{sec:above}) with reference density $a_U\ge\frac12$: the cost of moving the child densities to $a_U$ is at most $C r^p\sum_{U'}\abs{U'}\abs{a_{U'}-a_U}^p$. By Proposition~\ref{prop:conc} with $h=p$, its expectation is at most $C\abs U\,r^{p(1-\beta)}$. On $\{a_U<\frac12\}$, moving all mass $\le\frac12\abs U$ across diameter $\sqrt d\,r$ costs at most $(\sqrt d\,r)^p\abs U$, and Proposition~\ref{prop:conc} (Markov at an even order $2m\ge p$) bounds $\P(a_U<\frac12)$ by $Cr^{-p\beta}$, yielding the same expectation bound $C\abs U\,r^{p(1-\beta)}$. Taking $p$-th roots by Minkowski's inequality gives a level-$j$ error per volume at most $C(2^j r_0)^{1-\beta}$, summable in $j\ge1$ because $\beta>1$ (\nolinkurl{weighted_dyadic_tower} in \nolinkurl{WeightedDyadic.lean}).
+\end{itemize}
+In both cases, Minkowski's inequality for $(\E\,\C_p)^{1/q}$ combines the bottom cubes with the $N$ merging levels:
+\begin{equation}\label{eq:cube-merge}
+\Bigl(\frac{\E\,\C_{p,Q}(\zeta_L)}{\abs Q}\Bigr)^{1/q}
+\le \Bigl(\frac1{\abs Q}\sum_{\text{bottom }U}\E\,\C_{p,U}(\zeta_L)\Bigr)^{1/q}
+  + C\,M^{-\gamma},
+\end{equation}
+where $\gamma=(\beta-p)/q>0$ in Case 1 and $\gamma=\beta-1>0$ in Case 2. Taking $M=1$ and bounding the bottom cubes by diameter already proves $\sup_{r\ge1}F(r)<\infty$ (applying the same argument to $\nu$) and uniform upper boundedness of $e_L$ for $L\ge1$ (\nolinkurl{torus_bounds_all}, \nolinkurl{ball_uniform_upper}).
+
+For the torus $\T_L$, apply \eqref{eq:cube-merge} to $Q=[0,L)^d$. The flat torus distance is at most the Euclidean distance, so $\C_{p,\T_L}(\zeta_L)\le\C_{p,[0,L)^d}(\zeta_L)$. Although the bottom side $r_0\in[M,2M)$ varies with $L$, the convergence in Proposition~\ref{prop:fixed-box} is uniform for $r$ in the compact interval $[M,2M]$. Indeed, fix a finite partition of $[0,1)^d$ into subcubes $B_1,\dots,B_N$ of small radius and scale it by $r\in[M,2M]$ to obtain the mesh of $Q_r$ used in Proposition~\ref{prop:fixed-box}. When $r$ changes to $r'\in[M,2M]$, the mesh distances scale by $(r'/r)^p$, while each rescaled cell changes by the symmetric difference $rB_j\triangle r'B_j$ of volume $O(\abs{r-r'})$. Because $\E\,\zeta_L=dx$ (and $\E\,\nu=dx$), the expected change in each cell mass is at most $\abs{rB_j\triangle r'B_j}=O(\abs{r-r'})$ uniformly in $a$ and $L$. Moreover, the finite-mesh transport cost is globally Lipschitz in the vector of cell masses (removing any excess from rows and columns of an optimal table and sending the leftover mass across diameter $\sqrt d\,r$ changes the cost by at most $(\sqrt d\,r)^p\sum_j\abs{m_j-m'_j}$). Hence $\E\,\C_{p,a+Q_r}(\zeta_L)$ and $r^d F(r)$ are equicontinuous in $r\in[M,2M]$ uniformly in $a$ and $L$, so applying Proposition~\ref{prop:fixed-box} on a finite net of $[M,2M]$ upgrades it to uniform convergence on $[M,2M]$. (In Lean, the same step covers $[M,2M]$ with finitely many rational sides via \nolinkurl{RationalBoxes.finite_max} in \nolinkurl{FiniteScales.lean}.) Therefore the average bottom cost per volume is bounded by $\sup_{M\le r\le 2M}F(r)+o_L(1)$, giving $\limsup_{L\to\infty}e_L^{1/q}\le\sup_{M\le r\le 2M}F(r)^{1/q}+CM^{-\gamma}$. Letting $M\to\infty$ proves Proposition~\ref{prop:upper} for the torus.
+
+\subsection{Handling the boundary of the ball}
+On the ball $D_L$, cubes of a fixed grid do not tile the curved sphere $\partial D_L$. The two regimes handle the boundary differently.
+
+\emph{Case 1: $p<\beta$.} Enclose $D_L$ in $[-L,L)^d$ and bisect $[-L,L)^d$ down to bottom side $r_0\in[M,2M)$, keeping every clipped intersection $S=D_L\cap U$ of positive volume. At a parent cube $U$ of side $r=2^j r_0$, let $S'=D_L\cap U'$ denote its clipped children and set $a_S=\zeta_L(S)/\abs S$ and $a_{S'}=\zeta_L(S')/\abs{S'}$. Keeping $\min(a_{S'},a_S)\,dx$ fixed on each $S'$ leaves an excess mass to transport across $S$ (diameter at most $\sqrt d\,r$) equal to
+\begin{align*}
+\frac12\sum_{S'}\Abs{\zeta_L(S')-a_S\abs{S'}}
+&=\frac12\sum_{S'}\Abs{\bigl(\zeta_L(S')-\abs{S'}\bigr)-\frac{\abs{S'}}{\abs S}\bigl(\zeta_L(S)-\abs S\bigr)}\\
+&\le\frac12\sum_{S'}\Abs{\zeta_L(S')-\abs{S'}}+\frac12\Abs{\zeta_L(S)-\abs S},
+\end{align*}
+since $\sum_{S'}\abs{S'}/\abs S=1$. Because Proposition~\ref{prop:conc} (with $h=2$) requires only the volume bound $\abs{S'}\le\abs S\le r^d$, the expected excess mass is at most $C r^{(d+2)/2}$ per parent $U$, whatever the volume of the clipped piece $D_L\cap U$ (\nolinkurl{Bisection.lean}, \nolinkurl{UniformUpper.lean}, \nolinkurl{CommonField.ball_levels}). Transporting it over distance at most $\sqrt d\,r$ yields expected cost at most $C r^p\cdot r^{(d+2)/2}=C r^d\cdot r^{p-\beta}$ per parent. Summing over all $(2L/r)^d$ parents at level $j$ gives total expected cost $O(\abs{D_L}\,r^{p-\beta})$, and Minkowski's inequality for $(\E\,\C_p)^{1/q}$ gives a level-$j$ contribution per volume of at most $C(2^j r_0)^{(p-\beta)/q}$, summable in $j\ge1$. Bottom cubes contained in $D_L$ are controlled uniformly over $r_0\in[M,2M)$ by the compact-interval uniformity of Proposition~\ref{prop:fixed-box} established above. Bottom cubes meeting $\partial D_L$ lie inside the collar $D_L\setminus D_{L-\sqrt d\,2M}$, whose volume fraction is $O_M(L^{-1})\to0$, so their trivial diameter cost vanishes as $L\to\infty$. Sending $M\to\infty$ gives Proposition~\ref{prop:upper} for the ball when $p<\beta$.
+
+\emph{Case 2: $p\ge1$ and $d\ge5$.} Here Lemma~\ref{lem:density} requires genuine cubes. Fix $\eta\in(0,1)$ and divide $[-1,1)^d$ into $k^d$ equal subcubes, choosing $k=k(\eta)$ so large that the union of the subcubes strictly contained in the unit ball $D$ covers at least $(1-\eta)\abs D$. Let $U_i$ ($i\in I$) be their dilates by $L$ inside $D_L$, and define the two-valued collar weight (\nolinkurl{BallCollarWeighted.lean})
+\[
+w_L(y)=\begin{cases}\eta & \text{if }y\in\bigcup_{i\in I}U_i,\\ 1 & \text{if }y\in D_L\setminus\bigcup_{i\in I}U_i .\end{cases}
+\]
+Note that $M_L:=\int_{D_L} w_L\dx\le 2\eta\abs{D_L}$. Split the occupation measure as $\zeta_L=(1-\eta)\sum_{i\in I}\zeta_L|_{U_i}+w_L\zeta_L$, and build a plan to $m_L\,dx|_{D_L}$ in three steps (\nolinkurl{uniformCost_openBall_three_piece_le} in \nolinkurl{BallLargePower.lean}):
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Interior cubes.} On each cube $U_i$ (side $2L/k\to\infty$), apply \eqref{eq:cube-merge} and Proposition~\ref{prop:fixed-box} to transport $(1-\eta)\zeta_L|_{U_i}$ to $(1-\eta)m_i\,dx|_{U_i}$ (where $m_i=\zeta_L(U_i)/\abs{U_i}$). Summing over $i\in I$ gives expected cost at most $\bigl(\limsup_{r\to\infty}F(r)+o_L(1)\bigr)\abs{D_L}$.
+\item \emph{The collar weight via radial pullback.} Map $[-L,L]^d$ bi-Lipschitz onto $\overline{D_L}$ by
+\[
+\Phi(x)=\frac{\norm{x}_\infty}{\abs x}\,x\quad(x\ne0),\qquad \Phi(0)=0
+\]
+(\nolinkurl{BallCubePullback.lean}). Away from the coordinate diagonals $\Phi$ is smooth, homogeneous of degree one, and its Jacobian determinant $\abs{\det D\Phi}$ is bounded above and below by dimensional constants almost everywhere. Pull $w_L\zeta_L$ back to $[-L,L]^d$ with reference density $\lambda=(w_L\circ\Phi)\abs{\det D\Phi}$; pushing any plan forward by $\Phi$ multiplies transport costs by at most a dimensional constant. Bisect $[-L,L]^d$ down to bottom side $r_0=2L/2^J\in[1,2)$ and run the weighted dyadic merging of Lemma~\ref{lem:block} (which uses only Lemma~\ref{lem:density} and Proposition~\ref{prop:conc} on the images $\Phi(U)$, since $\Phi$ is bi-Lipschitz):
+\begin{itemize}[leftmargin=1.5em]
+\item Whenever $\Phi(U)$ misses the boundary faces of the interior cubes $U_i$, the weight $w_L$ is constant on $\Phi(U)$ and cancels out of the oscillation ratio $K=\sup_U\lambda/\inf_U\lambda$, which is then a pure dimensional constant independent of $\eta$. Such parents contribute $O\bigl(M_U r^{p(1-\beta)}\bigr)$ with a constant independent of $\eta$.
+\item On exceptional parents $U$ whose image meets an interface of $\bigcup_i U_i$, $K\le C/\eta$, giving a constant $C_\eta$ depending on $\eta$. However, for each fixed dyadic level $j\ge1$ above the bottom ($r=2^j r_0\le 2^{j+1}$), every exceptional image lies within distance $O(2^j)$ of finitely many dilated cube faces, so their combined volume is $O_k(2^j L^{d-1})=o_L(\abs{D_L})$. Since the full level-$j$ $p$-th root is uniformly dominated by the summable majorant $C_\eta 2^{j(1-\beta)}$, truncating at a large level $j_0$, sending $L\to\infty$, and then sending $j_0\to\infty$ gives
+\[
+\limsup_{L\to\infty}\frac{\E\,\C_p(w_L\zeta_L,\,a w_L\,dx)}{\abs{D_L}}\le C\,\frac{M_L}{\abs{D_L}}\le C\,\eta,
+\]
+with $C$ independent of $k$ and $\eta$, where $a=M_L^{-1}\int_{D_L} w_L\,d\zeta_L$.
+\end{itemize}
+\item \emph{Macroscopic density adjustment.} Adding Steps 1 and 2 matches $\zeta_L$ to $t_L\,dx$, where $t_L=a w_L+(1-\eta)\sum_{i\in I}m_i\one_{U_i}$ has the same total mass as $m_L\,dx$ on $D_L$. By Proposition~\ref{prop:conc}, each of $m_L-1$, $a-1$, and $m_i-1$ has $L^p$ norm $O_{k,\eta}(L^{-\beta})$. Pulling back by $\Phi$ to $[-L,L]^d$ and applying Lemma~\ref{lem:density} on $\{m_L\ge\frac12\}$ (and the diameter plus tail bound on $\{m_L<\frac12\}$) moves $t_L\,dx$ to $m_L\,dx$ at expected cost per volume $O_{k,\eta}(L^{p(1-\beta)})\to0$ (\nolinkurl{ball_density_repair_tendsto}).
+\end{enumerate}
+Combining the three steps by Minkowski's inequality for $(\E\,\C_p)^{1/p}$ gives
+\[
+\limsup_{L\to\infty} e_L^{1/p}\le\limsup_{r\to\infty} F(r)^{1/p}+C\,\eta^{1/p}.
+\]
+Letting $\eta\downarrow0$ completes the proof of Proposition~\ref{prop:upper}. \qed

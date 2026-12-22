@@ -2,7 +2,7 @@
 
 A path paints the places it visits. What does it cost to spread that paint evenly? A shortcut across a seam can make a single trip 576 times cheaper. In the limit studied here, shortcuts cannot lower the leading price of the whole painting.
 
-**[Download the film · 24:02](https://github.com/artnoage/brownian-transport/releases/download/v1.0/brownian-transport.mp4)** · [Release and captions](https://github.com/artnoage/brownian-transport/releases/tag/v1.0) · [Proof guide](paper/brownian-transport.pdf) · [TeX](paper/brownian-transport.tex) · [Lean theorem](Torus/Result.lean)
+**[Download the film · 24:02](https://github.com/artnoage/brownian-transport/releases/download/v1.0/brownian-transport.mp4)** · [Release and captions](https://github.com/artnoage/brownian-transport/releases/tag/v1.0) · [Paper](paper/brownian-transport.pdf) · [DOI](https://doi.org/10.5281/zenodo.25534857) · [TeX](paper/brownian-transport.tex) · [Lean theorem](Torus/Result.lean)
 
 [![The film shows a cyan Brownian path and the uniform gold distribution of the same mass.](film/preview.jpg)](https://github.com/artnoage/brownian-transport/releases/tag/v1.0)
 
@@ -36,18 +36,18 @@ The cost retains the actual mass and has no root. The expectation is taken befor
 
 ## Follow the argument
 
-| Film | Question | Guide | Lean entry points |
+| Film | Question | Paper | Lean entry points |
 | --- | --- | --- | --- |
-| 00:00 | Why can the order of averaging and optimizing change the answer? | p. 1 | [Problem](Torus/Problem.lean), [Assembly](Torus/Assembly.lean) |
-| 03:47 | What fixes the exponent, and where might a constant come from? | pp. 1–2 | [Scales](Torus/Scales.lean), [BallMoments](Torus/BallMoments.lean) |
-| 07:39 | Why do both experiments give the same cost in a fixed cube? | pp. 2–3 | [TorusRenewal](Torus/TorusRenewal.lean), [PowerMesh](Torus/PowerMesh.lean), [CommonPrices](Torus/CommonPrices.lean) |
-| 09:25 | What does it cost to merge locally uniform boxes? | p. 4 | [WeightedDyadic](Torus/WeightedDyadic.lean), [BallLargePower](Torus/BallLargePower.lean) |
-| 12:05 | Can a cheap plan survive in an infinite landscape? | pp. 4–5 | [MarkLimit](Torus/MarkLimit.lean), [FieldEnergy](Torus/FieldEnergy.lean) |
-| 13:57 | Why does direct repair stop working at one? | p. 6 | [Crossing](Torus/Crossing.lean), [TwoScaleRepair](Torus/TwoScaleRepair.lean) |
-| 16:38 | What cancels the long-distance error? | pp. 6–7 | [SymmetricCost](Torus/SymmetricCost.lean), [BoxDrift](Torus/BoxDrift.lean), [SourceCancellation](Torus/SourceCancellation.lean) |
-| 21:03 | Why does the inequality loop close? | pp. 4, 8 | [FixedPrice](Torus/FixedPrice.lean), [SharpPrice](Torus/SharpPrice.lean), [Result](Torus/Result.lean) |
+| 00:00 | Why can the order of averaging and optimizing change the answer? | §1, §2.1 | [Problem](Torus/Problem.lean), [Assembly](Torus/Assembly.lean) |
+| 03:47 | What fixes the exponent, and where might a constant come from? | §2.2–2.5 | [Scales](Torus/Scales.lean), [BallMoments](Torus/BallMoments.lean) |
+| 07:39 | Why do both experiments give the same cost in a fixed cube? | §4, §5.1 | [TorusRenewal](Torus/TorusRenewal.lean), [PowerMesh](Torus/PowerMesh.lean), [CommonPrices](Torus/CommonPrices.lean) |
+| 09:25 | What does it cost to merge locally uniform boxes? | §5.2–5.3 | [WeightedDyadic](Torus/WeightedDyadic.lean), [BallLargePower](Torus/BallLargePower.lean) |
+| 12:05 | Can a cheap plan survive in an infinite landscape? | §6 | [MarkLimit](Torus/MarkLimit.lean), [FieldEnergy](Torus/FieldEnergy.lean) |
+| 13:57 | Why does direct repair stop working at one? | §7, §8.1 | [Crossing](Torus/Crossing.lean), [TwoScaleRepair](Torus/TwoScaleRepair.lean) |
+| 16:38 | What cancels the long-distance error? | §8.5–8.6 | [SymmetricCost](Torus/SymmetricCost.lean), [BoxDrift](Torus/BoxDrift.lean), [SourceCancellation](Torus/SourceCancellation.lean) |
+| 21:03 | Why does the inequality loop close? | §9 | [FixedPrice](Torus/FixedPrice.lean), [SharpPrice](Torus/SharpPrice.lean), [Result](Torus/Result.lean) |
 
-Mariani and Trevisan identified the positive ball limit and obtained the torus upper bound. The reverse comparison is the main difficulty. The proof uses local limits, stationary plans and a repair that preserves the signs of the jumps. See [the historical notes and sources](film/reading.md) for related work on boundary costs.
+Mariani and Trevisan identified the positive ball limit and obtained the torus upper bound. The reverse comparison is the main difficulty. The proof uses local limits, stationary plans and a repair that preserves the signs of the jumps. For $p>1$ the torus limit can also be deduced from a preprint of Goldman, Huesmann, Trevisan and Wachtel. The [paper](paper/brownian-transport.pdf) gives that argument in §10 and says what is new. See also [the historical notes and sources](film/reading.md).
 
 ## Check the proof
 
@@ -70,8 +70,12 @@ The [single-file export](challenge/arxiv-2307.10325.lean) imports the original c
 
 The 2,691,223-byte export exceeds the ordinary 512 KiB cap. We have requested a [size allowance](https://github.com/lefttosolve2/open-math-agents/issues/327661) for the [single proof](https://github.com/lefttosolve2/open-math-agents/pull/327650). The [ball reduction](https://github.com/lefttosolve2/open-math-agents/pull/327728) and [two comparison reductions](https://github.com/lefttosolve2/open-math-agents/pull/327769) are a second route through the existing R1. Each reduction leaves explicit mathematical steps to prove. See [Left to Solve](https://lefttosolve.com/p/arxiv-2307.10325) for the official verdict.
 
+## Lean 4.37.1
+
+The branch [`palomar`](https://github.com/artnoage/brownian-transport/tree/palomar) has the modular proof for Lean 4.37.1 and the module system. Its [`Challenge.lean`](https://github.com/artnoage/brownian-transport/blob/palomar/Challenge.lean) states the theorem with a short explanation of every definition.
+
 ## Credits and sources
 
-The formal proof and exposition were developed by Codex with Gemini and Hermes under the direction of Vaios Laschos. The original formal statement is credited to [@OriRune](https://github.com/OriRune) and the R1 reduction to [@skycreeper233](https://github.com/skycreeper233). See the [upstream repository](https://github.com/lefttosolve2/open-math-agents), [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Author: Vaios Laschos. The proof, its formalization in Lean and the first draft of the paper were produced by AI systems (Codex, Gemini, Hermes and Claude) working under the direction of the author. To cite this work, use the [paper](https://doi.org/10.5281/zenodo.25534857), which is available under CC BY 4.0. The original formal statement is credited to [@OriRune](https://github.com/OriRune) and the R1 reduction to [@skycreeper233](https://github.com/skycreeper233). See the [upstream repository](https://github.com/lefttosolve2/open-math-agents), [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-The [TeX source](paper) includes the text, the finite-mesh and sampling sections, and a small script for the page furniture and PDF checks. From `paper/`, run `uv run build.py` with TeX Live, latexmk and uv installed.
+The [TeX source](paper) of the paper compiles with `latexmk -pdf brownian-transport.tex` in `paper/`.

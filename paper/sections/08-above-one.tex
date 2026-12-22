@@ -1,0 +1,166 @@
+\section{Powers at and above one}\label{sec:above}
+Now $p\ge1$, so $d\ge5$ and $\beta=\frac{d-2}2>1$. The plan $\pi$ of Section~\ref{sec:planlimit} is still available.
+\subsection{Where the previous argument stops}
+The repair in Section~\ref{sec:below} moved the crossing mass across the cube. For an edge of length one its price per unit volume is $r^p\cdot r^{-1}$.
+\begin{center}\small
+\begin{tabular}{@{}rccc@{}}\toprule
+side $r$ & $p=\frac12$ & $p=1$ & $p=2$\\\midrule
+$4$ & $0.5$ & $1$ & $4$\\ $100$ & $0.1$ & $1$ & $100$\\ $10\,000$ & $0.01$ & $1$ & $10\,000$\\\bottomrule
+\end{tabular}
+\end{center}
+At $p=1$ the price stops decreasing, and above one it explodes. This is the first way of paying in \eqref{eq:twoways}. The second was to move \emph{everything slightly}. That needs a density to
+move, and $\nu$ has none. So we split the task. The rough part of the problem is matched locally, which leaves an error in the Lebesgue marginal only, where moving everything slightly is possible.
+
+\begin{proposition}\label{prop:above}
+Let $p\ge1$ and $d\ge5$. Then $\limsup_{r\to\infty}F(r)\le e$.
+\lean{CommonField.correction}{Result}
+\lean{CutPlan.smooth_of_cancel}{BoundaryLimit}
+\lean{SmoothRepair.lower}{Limits}
+\end{proposition}
+The proof occupies the rest of the section.
+
+\subsection{Keeping a smooth fraction}\label{sec:retain}
+Fix $0<\delta<\frac14$ and a smooth $\eta:\R^d\to[0,1-\delta]$ that equals $1-\delta$ on $[2\delta,1-2\delta]^d$ and vanishes outside $[\delta,1-\delta]^d$. Let $\Lambda_\delta$ be its Lipschitz constant. Put $Q=Q_r$,
+$\eta_r(y)=\eta(y/r)$ and $w=1-\eta_r\ge\delta$. We build a plan from $\nu|_Q$ to an absolutely continuous measure in three parts.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Interior.} Keep the fraction $\eta_r(y)$ of every edge $(y,x)$ of $\pi$ with $x\in Q$. By \eqref{eq:stat} the expected cost is at most $e\abs Q$. If $\pi^x$ is the conditional law of $y$ given $x$, the second marginal has density
+\[
+f(x)=\int\eta_r(y)\,\pi^x(dy).
+\]
+\item \emph{Incoming.} The part of $\eta_r\nu$ that $\pi$ sends outside $Q$ travels at least $\delta r$. Let $\xi$ be its mass and send it to the constant density $b=\xi/\abs Q$ on $Q$. The expected cost per volume is at most
+\[
+(\sqrt d\,r)^p\,\rho\{\abs z\ge\delta r\}\le d^{p/2}\delta^{-p}\int_{\abs z\ge\delta r}\abs z^p\,\rho(dz)\longrightarrow0 .
+\]
+\lean{incomingCharge_limit}{IncomingCharge}
+\item \emph{Residual.} The rest of the mass is $w\nu$, which is small in the bulk and concentrated near the boundary. Divide $Q$ into $n_0^d$ equal blocks with $n_0=n_0(\delta)$ so large that $w$ varies by at most a factor two on each, and take $r\ge n_0$, so that the blocks have side at least one. On a block
+$B$ match $w\nu$ to $a_Bw\,dx$, where $a_B=\int_Bw\,d\nu/\int_Bw\,dx$. By Lemma~\ref{lem:block} below the expected cost per volume is at most
+\begin{equation}\label{eq:omega}
+\frac C{\abs Q}\int_Qw\,dx\le C\,\omega(\delta),\qquad\omega(\delta)=1-(1-\delta)(1-4\delta)^d .
+\end{equation}
+\end{enumerate}
+The first marginals add up to $\nu|_Q$ exactly. The second marginal has density $s=f+b+Aw$, where $A=a_B$ on $B$. Its mean over $Q$ is $m=\nu(Q)/\abs Q$. Since $1=\eta_r+w$, subtracting means gives
+\begin{equation}\label{eq:s}
+s-m=\bigl[(f-\eta_r)+(A-1)w\bigr]^\circ ,\qquad g^\circ:=g-\avQ g .
+\end{equation}
+The random constant $b$ has disappeared. It remains to move $s\,dx$ to $m\,dx$ at a cost of $o(\abs Q)$.
+
+\subsection{Two lemmas on moving densities}
+\begin{lemma}\label{lem:density}
+Let $B$ be a cube of side $\ell$, and let $u,v\ge0$ be integrable on $B$ with equal integrals and $v\ge a>0$. Then
+\[
+\C_p(u\,dx,v\,dx)\le C\,\ell^p\,a^{1-p}\int_B\abs{u-v}^p\,dx .
+\]
+\end{lemma}
+\lean{transportCost_cube_repair}{CubeRepair}
+\begin{proof}
+First let $v=a$ be constant. Average $u$ over the first coordinate, then over the second, and so on. After $d$ steps the density is $a$, and by Jensen's inequality no step increases $\norm{\cdot-a}_{L^p}$. One step is a problem on lines. Let
+$g$ be the density on a line, $0\le t\le\ell$, with mean $\bar g$. If $\bar g\ge a/2$ the monotone map $S(t)=\bar g^{-1}\int_0^tg$ sends $g\,dt$ to $\bar g\,dt$ and satisfies $\abs{S(t)-t}\le\bar g^{-1}\int_0^\ell\abs{g-\bar g}$. Hence
+\[
+\int_0^\ell\abs{S(t)-t}^pg\,dt\le\ell^p\,\bar g^{1-p}\int_0^\ell\abs{g-\bar g}^p\,dt\le C\ell^pa^{1-p}\int_0^\ell\abs{g-a}^p\,dt .
+\]
+If $\bar g<a/2$, the trivial bound $\ell^{p+1}\bar g$ is at most the same expression, because $\int_0^\ell\abs{g-a}^p\ge\ell(a/2)^p$. Integrate over the lines and add the $d$ steps with the triangle inequality for $\C_p^{1/p}$.
+
+For general $v$ write $h=u-v$ and $H=\int h^+=\int h^-$, and assume $H>0$. Let $\varsigma=\min(h^-,a/2)$, $\theta=H^{-1}\int\varsigma$ and $h_0=\theta h^+-\varsigma$, so $\int h_0=0$, $h_0\ge-a/2$ and $\abs{h_0}\le\abs h$. Moving $u$ to
+$v+h_0$ concerns only the mass $\int(h^--a/2)^+\le(2/a)^{p-1}\int\abs h^p$, over a distance of at most $\sqrt d\,\ell$. To move $v+h_0$ to $v$, leave $v-a$ in place and apply the first case to $a+h_0$ and $a$.
+\end{proof}
+\begin{lemma}\label{lem:block}
+Let $B\subset Q_r$ be a cube of side at least one, $t>0$, and let $w$ be continuous with $t\le w\le2t$ on $B$. Then, with $C$ independent of $t$, $w$ and $B$,
+\[
+\E\,\C_p\bigl(w\nu|_B,\,a_Bw\,dx|_B\bigr)\le C\int_Bw\,dx .
+\]
+\lean{CommonField.weighted_block}{WeightedBlock}
+\end{lemma}
+\begin{proof}
+Halve $B$ repeatedly until the cells have side in $[1,2)$. For a cell $U$ of side $\ell$ let $M_U=\int_Uw$ and let $a_U$ be the ratio of $\int_Uw\,d\nu$ to $M_U$. Writing $w$ as an integral of indicators of its level sets, Proposition~\ref{prop:conc} gives
+\begin{equation}\label{eq:ratio}
+\norm{a_U-1}_{L^h(\P)}\le C_h\,\ell^{-\beta}\qquad(h\ge1).
+\end{equation}
+In the smallest cells replace $w\nu$ by $a_Uw\,dx$ at expected cost at most $C M_U$. Then replace, from the children $U'$ of each cell $U$, the density $a_{U'}w$ by $a_Uw$. If $a_U\ge\frac12$ the reference density is at least $t/2$, and
+Lemma~\ref{lem:density} bounds the cost by $C\ell^pt^{1-p}\sum_{U'}\int_{U'}w^p\abs{a_{U'}-a_U}^p$, with $t^{1-p}w^p\le2^{p-1}w$. By \eqref{eq:ratio} its expectation is at most $CM_U\ell^{p(1-\beta)}$. If $a_U<\frac12$, use the diameter and
+$\P(a_U<\frac12)\le C\ell^{-p\beta}$. The $p$-th roots of the costs of the successive scales are summable because $\beta>1$.
+\end{proof}
+
+\subsection{Two scales}\label{sec:twoscale}
+Divide $Q$ into $k^d$ equal blocks and let $P_kg$ be the function that replaces $g$ by its mean on each block.
+\begin{lemma}\label{lem:twoscale}
+If $m\ge\frac12$, then for every $k\ge1$
+\[
+\frac{\C_p(s\,dx|_Q,\,m\,dx|_Q)}{\abs Q}\le C\Bigl[\Bigl(\frac rk\Bigr)^p\avQ \abs{s-m}^p+r^p\avQ \abs{P_ks-m}^p\Bigr].
+\]
+\lean{uniformCost_twoScale_repair}{TwoScaleRepair}
+\end{lemma}
+\begin{proof}
+Move $s$ to $P_ks$ inside each block, then $P_ks$ to $m$ in $Q$. The second step is Lemma~\ref{lem:density} with $a=m\ge\frac12$. So is the first on blocks where the mean of $s$ is at least $m/2\ge\frac14$. On any other block the mean of $\abs{s-m}^p$ is at least $(m/2)^p\ge 4^{1-p}\,m/2$, while the mass moved is at most $m/2$ per unit volume, over a distance of at most $\sqrt d\,r/k$.
+\end{proof}
+How large is $s-m$? The displacement of a typical edge is of order one, so $f-\eta_r$ is of order $1/r$. Indeed $\pi^x$ is a probability measure and
+\begin{equation}\label{eq:f}
+f(x)-\eta_r(x)=\int\bigl(\eta_r(y)-\eta_r(x)\bigr)\,\pi^x(dy),\qquad
+\E\avQ \abs{r(f-\eta_r)}^p\le\Lambda_\delta^p\,e .
+\end{equation}
+The first term of the lemma is therefore of order $k^{-p}$ and harmless. The second is of order \emph{one} if we only use \eqref{eq:f}. That would leave a fixed percentage. We need the signs.
+
+\subsection{A coin that ruins everything}\label{sec:coin}
+\begin{example}\label{ex:coin}
+Let the mass be uniform. Toss one fair coin for all of space. On heads, move every point one unit to the right. On tails, move every point one unit to the left. Each plan has the right marginals. The mean displacement is zero. Yet in every
+realization, the average displacement over \emph{every} box has length one.
+\end{example}
+So a mean displacement of zero is not enough, and neither is stationarity. The coin is information that the mass does not contain. If the plan is required to be a function of the mass, it can no longer hide a coin in it. Our $\pi$
+has this property, by Remark~\ref{rem:function}. It still needs a mean displacement of zero, and we can arrange this ourselves.
+
+\begin{lemma}[Mirror average]\label{lem:mirror}
+Let $p\ge1$. The plan $\pi$ can be replaced by one that satisfies (i) and (ii) of Proposition~\ref{prop:plan} with the same $e$, is still a function of the array and the uniform translation, and has a symmetric displacement law. In particular $\int z\,\rho(dz)=0$.
+\lean{CommonField.reflection}{CommonReflection}
+\lean{CommonField.correction_of_symmetric}{SymmetricCost}
+\end{lemma}
+\begin{proof}
+The law of the array is invariant under the reflection $x\mapsto-x$ (Proposition~\ref{prop:props}). Reflect the array, take its row and reflect the row back. This gives a second system of rows with the same marginals and the same cost, whose displacements have the law
+of $-z$. Use half of each. Since $p\ge1$ and $e<\infty$, the first moment of $\rho$ is finite, and it vanishes by symmetry.
+\end{proof}
+Nothing here requires $\pi$ to be optimal, or an optimal plan to be unique. This is why $p=1$ causes no difficulty.
+
+\begin{lemma}[Averages over boxes]\label{lem:box}
+Let $B_r$ be cubes with arbitrary centres, whose sides tend to infinity as $r\to\infty$. For the plan of Lemma~\ref{lem:mirror},
+\[
+\E\,\Abs{\frac1{\abs{B_r}}\int_{x\in B_r}(x-y)\,\pi(dy,dx)}^p\longrightarrow0 .
+\]
+\lean{boxDrift_tendsto}{BoxDrift}
+\lean{blockCancel}{BlockCancel}
+\end{lemma}
+\begin{proof}
+Let $g(E)$ be one coordinate of the mean displacement in the row of the cell at the origin. By Jensen's inequality $g\in L^p(R)$, and $\int g\,dR=0$. The cells inside $B_r$ contribute an average of $g(\tau_jE)$ over a growing set of $j$. If $g$ is bounded, the variance of this average is
+the mean of the covariances of $g(\tau_iE)$ and $g(\tau_jE)$ over all pairs. These tend to zero as $\abs{i-j}\to\infty$ because the array is mixing (Proposition~\ref{prop:props}), so the variance tends to zero, and by boundedness so does the $p$-th moment. A general $g$ is approximated in
+$L^p$ by bounded centred functions, and averaging does not increase the $L^p$ norm. Cells cut by the boundary of $B_r$ are a vanishing fraction, and contribute $O(1/\text{side})$ in $L^p$.
+\end{proof}
+
+\subsection{The error disappears}
+\begin{lemma}\label{lem:cancel}
+For fixed $\eta$ and $k$,\quad $\displaystyle\E\avQ \Abs{r\,P_k(f-\eta_r)}^p\longrightarrow0$ as $r\to\infty$.
+\lean{sourceExpansionTerm_tendsto}{SourceExpansion}
+\lean{CommonField.symmetric_cancellation}{SourceCancellation}
+\end{lemma}
+\begin{proof}
+On a block $B$, by \eqref{eq:f}, $rP_k(f-\eta_r)$ is the average of $r(\eta(y/r)-\eta(x/r))$ over the edges with $x\in B$. By Taylor's formula at $x/r$,
+\[
+r\bigl(\eta(y/r)-\eta(x/r)\bigr)=\nabla\eta(x/r)\cdot(y-x)+\mathcal R,\qquad
+\abs{\mathcal R}\le C_\eta\min\Bigl(\frac{\abs{y-x}^2}r,\ \abs{y-x}\Bigr).
+\]
+\emph{Remainder.} By Jensen's inequality and \eqref{eq:stat}, the $p$-th moment of its average is at most
+\[C_\eta\int\min\bigl(\abs z^2/r,\,\abs z\bigr)^p\,\rho(dz).\]
+This tends to zero by dominated convergence, with the majorant $\abs z^p$. No higher moment of the
+displacement is needed.
+
+\emph{Linear term.} Divide $B$ into $M^d$ smaller blocks and replace $\nabla\eta(x/r)$ by a constant on each. The error is at most $C_\eta M^{-1}$ times the average of $\abs{y-x}$, so its $p$-th moment is at most $C_\eta M^{-p}e$. For fixed $M$ the frozen terms tend to zero by
+Lemma~\ref{lem:box}. Let $r\to\infty$ and then $M\to\infty$.
+\end{proof}
+
+\subsection{Conclusion, and the order of the limits}\label{sec:order}
+By \eqref{eq:ratio} on blocks of side $r/n_0$, $\E\avQ \abs{r(A-1)w}^p\le C_\delta r^{p(1-\beta)}\to0$. Insert this, \eqref{eq:f} and Lemma~\ref{lem:cancel} into Lemma~\ref{lem:twoscale}, using \eqref{eq:s}. Then
+\[
+\limsup_{r\to\infty}\frac{\E\bigl[\C_p(s\,dx|_Q,m\,dx|_Q)\,;\,m\ge\tfrac12\bigr]}{\abs Q}\le C\,\Lambda_\delta^p\,e\,k^{-p}.
+\]
+On $\{m<\frac12\}$ the cost per volume is at most $(\sqrt d\,r)^p$, and this event has probability at most $C_hr^{-\beta h}$ for every $h$. Its contribution vanishes. Adding the plan of Section~\ref{sec:retain} by the triangle inequality,
+\begin{equation}\label{eq:final}
+\limsup_{r\to\infty}F(r)^{1/p}\le\bigl(e+C\,\omega(\delta)\bigr)^{1/p}+C\,\Lambda_\delta\,e^{1/p}\,k^{-1}.
+\end{equation}
+The constant $\Lambda_\delta$ blows up as $\delta\to0$. So the limits must be taken in this order: first $r\to\infty$ with $\delta$ and $k$ fixed, then $k\to\infty$ with $\delta$ fixed, and last $\delta\to0$. Since $\omega(\delta)\to0$, this proves
+Proposition~\ref{prop:above}.\qed

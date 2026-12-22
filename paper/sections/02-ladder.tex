@@ -1,0 +1,112 @@
+\section{A ladder of problems}\label{sec:ladder}
+We reach the theorem through six problems. Each adds one difficulty to the one before. For each
+we say what works, where it breaks and what survives. The order is roughly historical. The last
+subsection describes our own route.
+
+\subsection{A finite table}\label{sec:table}
+\beat{Question} Mass $u_i$ sits at finitely many places $x_i$ and mass $v_j$ is wanted at places $y_j$, with equal totals. What is the cheapest
+way to move it? Monge \cite{Monge} asked this for piles of earth in 1781.
+\beat{What works} Kantorovich \cite{Kantorovich} allowed the mass at one place to be split. A plan is then a table $b_{ij}\ge0$ with row sums $u_i$
+and column sums $v_j$, and its cost $\sum b_{ij}\abs{x_i-y_j}^p$ is linear. A minimizer exists by
+compactness, and the minimum depends continuously on $u$ and $v$.
+\beat{What breaks} Nothing, for a given table. But the minimum is a function of \emph{all} the masses at once, so for random
+masses its mean cannot be computed one place at a time.
+\beat{What survives} Continuity. If the masses in finitely many cells converge in law, so does the cost.
+
+\subsection{Random points, and the exponent}\label{sec:points}
+\beat{Question} Put $N$ independent uniform points in the unit cube. What does it cost to make them uniform?
+\beat{What works} The typical gap has length $N^{-1/d}$. If every point only has to serve its own neighbourhood, the
+cost is of order $N\cdot N^{-p/d}$. In dimension $d\ge3$ this is right \cite{Talagrand,GT}.
+\beat{What breaks} In dimension two it is wrong. Ajtai, Koml\'os and Tusn\'ady \cite{AKT} found an extra
+logarithm, because fluctuations at every scale contribute equally. Even in high dimension the argument
+gives an order of magnitude and says nothing about a constant.
+\beat{What survives} Rescale so that the gap has length one. The question becomes the cost \emph{per unit volume}
+in a large cube filled with points of density one.
+
+\subsection{The constant, and one-sided gluing}\label{sec:constant}
+\beat{Question} Does the cost per unit volume converge as the cube grows?
+\beat{What works} Solve the problem in each of $2^d$ subcubes of side $r$. The points of each subcube are now spread
+evenly over it, at slightly different densities, and only the differences remain to be corrected. If the
+relative density fluctuation on side $r$ is of order $r^{-\beta}$, there are two ways to pay:
+\begin{equation}\label{eq:twoways}
+\underbrace{r^{p}\cdot r^{-\beta}}_{\text{move the small excess far}}
+\qquad\text{or, for }p\ge1,\qquad
+\underbrace{(r\cdot r^{-\beta})^{p}}_{\text{move everything slightly}} .
+\end{equation}
+The first is summable over the scales $r=1,2,4,\dots$ when $p<\beta$, the second when $\beta>1$. Together they give the condition
+\begin{equation}\label{eq:gap}
+\min(p,1)<\beta .
+\end{equation}
+For independent points $\beta=d/2$. The first way of paying is behind the results of Barthe and Bordenave
+\cite{BB} for $p<d/2$ and of Dereich, Scheutzow and Schottstedt \cite{DSS} for $1\le p<d/2$. For uniform points the case $p=1$ is due to Dobri\'c and
+Yukich \cite{DY}. (Their extension to general laws rests on a lemma with an error, see \cite[Rem.~1.3]{GHT}.) Goldman and Trevisan \cite{GT} reached every $p\ge1$ through the second.
+\beat{What breaks} Gluing goes one way. Local plans can be assembled into a global plan, so local costs bound the global cost
+from above. A global plan need not split into local ones, because it may cross every wall we draw.
+\beat{What survives} The upper bound, and the condition \eqref{eq:gap}.
+
+\subsection{A path instead of points}\label{sec:path}
+\beat{Question} Replace the points by the time spent by a Brownian motion. What changes?
+\beat{What works} The mass is now correlated. In dimension $d\ge3$ a path that enters a ball of radius $r$ spends a time of order $r^2$ there
+before it leaves for good. So mass arrives in lumps of size $r^2$. A cube of side $r$ and mean mass $r^d$ receives about
+$r^{d-2}$ lumps, and the relative fluctuation is
+\begin{equation}\label{eq:beta}
+r^{-\beta},\qquad \beta=\frac{d-2}2 .
+\end{equation}
+For the purposes of fluctuation the dimension has dropped by two. The same count gives the gap. The path up to time $T$ comes within
+distance $\ell$ of a typical point when $T\ell^{d-2}$ is of order one, so $\ell=T^{-1/(d-2)}$ and the cost is of order $T\cdot T^{-p/(d-2)}$. Condition
+\eqref{eq:gap} becomes $p<\frac12$ for $d=3$, $p<1$ for $d=4$ and no condition for $d\ge5$. This is exactly the range of
+Theorem~\ref{thm:intro}. For $p\ge1$ and $d\ge5$ the order was found by Huesmann, Mattesini and Trevisan \cite{HMT}.
+\beat{What breaks} There is no independence between distant regions of the torus, since one path visits them all.
+\beat{What survives} In a window of the size of the gap, the visits look like those of independent paths. The limiting object
+is the occupation measure of Brownian interlacements, introduced by Sznitman \cite{Sznitman}. It plays the role that the Poisson process
+plays for points.
+
+\subsection{The theorem of Mariani and Trevisan}\label{sec:MT}
+\beat{Question} Is there a limiting constant, and is it the same on the torus as in a ball?
+\beat{What works} For $n$ independent paths started from the equilibrium measure of a nice bounded domain, Mariani and Trevisan \cite[Thm.~1.1]{MT} proved that the
+normalized cost converges to a constant $c_{d,p}>0$ times the volume. On the torus they showed that small windows have the same
+constant, and gluing gives \eqref{eq:MTupper}.
+\beat{What breaks} The wall of Section~\ref{sec:constant}. In their words, when passing from the local problems to the whole torus ``we obtain only an inequality, due to the
+sub-additivity properties of the transportation cost''.
+\beat{What survives} The local limit and the upper bound. What is missing is a lower bound for plans that cross walls.
+
+\subsection{Paying at the wall}\label{sec:wall}
+\beat{Question} Can one modify the local problem so that it bounds the global one from below?
+\beat{What works} Let mass be absorbed or supplied by the wall of a box, at the price of its distance to the wall. An edge from $x$ to $y$ that crosses a wall
+passes at distance $a$ from $x$ and $b$ from $y$, with $a+b\le\abs{x-y}$. For $p\ge1$,
+\begin{equation}\label{eq:cutedge}
+a^p+b^p\le(a+b)^p ,
+\end{equation}
+so cutting it is no loss, and these \emph{boundary costs} bound the global cost from below. It remains to show that boundary and
+ordinary costs agree to leading order. For the Poisson process the question goes back to \cite{BB,DSS}. Goldman, Huesmann and Trevisan \cite{GHT} settled it for $p=2$, for
+a class of random measures that includes interlacements for $d\ge5$, and conjectured that this route would settle the question of \cite{MT}.
+Huesmann and Wachtel \cite{HW} identified the boundary constant with the cost of an optimal stationary plan on the whole space. Goldman, Huesmann, Trevisan and Wachtel
+\cite{GHTW} then proved the equality for every $p>1$, again including interlacements for $d\ge5$.
+\beat{What breaks} Two things.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Below one, the comparison is missing.} Inequality \eqref{eq:cutedge} reverses. If both ends are at distance $a$ from the wall, the edge costs $(2a)^p$ and the two pieces cost
+$2a^p$, so the bound is off by $2^{1-p}$ at every scale. An asymmetric version, in which one of the two masses may leave for free and only the other pays at the wall, avoids this loss. But for $p<1$ we know of no result that
+compares either version with the ordinary cost, not even for Poisson points. And $p<1$ is the whole range in dimensions three and four.
+\item \emph{At one, optimal plans may not be unique.} The argument of \cite{GHTW} follows the boundary-optimal plan to \emph{the} optimal stationary plan. For $p=1$ and a
+measure without atoms, such as this one, it is not known whether there is only one.
+\end{enumerate}
+\beat{What survives} The idea that the right object is a stationary plan on the whole space.
+
+\subsection{Our route: keep the plan}\label{sec:route}
+We do not cut the torus plan at all. We blow the torus up until the gap has length one and look at a near-optimal
+plan around a random point, \emph{together with} the mass. As the torus grows the pair converges to a stationary plan between the limiting random measure $\nu$ and
+Lebesgue measure. Its cost $e$ per unit volume is at most the $\liminf$ of the torus costs (Section~\ref{sec:planlimit}).
+
+Now there is one fixed plan, with a displacement law $\rho$ satisfying $\int\abs z^p\rho(dz)=e$, and only this plan has to be cut. We must
+show that it yields plans on large cubes at cost $e+o(1)$ per unit volume. That bounds the cube
+constant by $e$, and the upper bound closes the circle (Section~\ref{sec:closing}). The two ways of paying in \eqref{eq:twoways} reappear at this point.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.12\textwidth}@{}}
+\toprule
+Obstacle & What removes it & Where\\\midrule
+For $p<1$ nothing compares the cost of cut plans with the ordinary cost & Take the limit first and cut afterwards. A fixed edge rarely crosses the wall of a huge cube. & \S\ref{sec:planlimit}, \S\ref{sec:below}\\[3pt]
+Replacing crossing edges is too expensive when $p\ge1$ & Keep a smooth fraction of each edge, repair the density by moving everything slightly & \S\ref{sec:above}\\[3pt]
+That repair fails if displacements point the same way & Average the plan with its mirror image, then use mixing. No uniqueness is needed. & \S\ref{sec:coin}\\[3pt]
+The two experiments have different global structure & Determine one local law from its moments & \S\ref{sec:local}\\\bottomrule
+\end{tabularx}
+\end{center}

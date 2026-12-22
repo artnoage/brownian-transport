@@ -1,0 +1,56 @@
+\section{Setting and results}\label{sec:setting}
+The definitions follow the formal statement line by line, so that the theorem below is the one that was checked.
+\subsection{Costs}
+Write $\abs\cdot$ for the Euclidean norm on $\R^d$. The torus is represented by $[0,1)^d$ with
+\[
+d_\T(x,y)=\Bigl(\sum_{j=1}^d\min\bigl(\abs{x_j-y_j},1-\abs{x_j-y_j}\bigr)^2\Bigr)^{1/2}.
+\]
+Let $\mathsf d$ be a distance. For finite measures $\mu,\mu'$ of equal mass, $\C_p(\mu,\mu')$ is the infimum of
+$\int\mathsf d(y,x)^p\,\pi(dy,dx)$ over measures $\pi$ with marginals $\mu$ and $\mu'$. For a set $S$ of finite positive volume put
+\[
+\C_{p,S}(\mu)=\C_p\Bigl(\mu|_S,\ \tfrac{\mu(S)}{\abs S}\,dx|_S\Bigr).
+\]
+The actual mass $\mu(S)$ is kept and no root is taken.
+\subsection{The two experiments}
+Let $D$ be the open unit ball and set
+\begin{equation}\label{eq:const}
+\alpha=1-\frac p{d-2},\qquad a_d=\frac{2\pi^{d/2}}{\Gamma(d/2-1)} .
+\end{equation}
+The number $a_d$ is the capacity of the unit ball for standard Brownian motion.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Ball.} $B^1,B^2,\dots$ are independent standard Brownian motions in $\R^d$ whose starting points are independent and uniform on the unit sphere, and
+$\sigma_n=\sum_{i\le n}\int_0^\infty\delta_{B^i_t}\,dt$.
+\item \emph{Torus.} $B$ is a standard Brownian motion started uniformly in $[0,1)^d$ and reduced modulo one, and $\mu_T=\int_0^T\delta_{B_t}\,dt$.
+\end{itemize}
+\begin{theorem}\label{thm:main}
+Let $p>0$, and let $d\in\{3,4\}$ with $p<\frac{d-2}2$, or $d\ge5$. There is a constant $c_{d,p}\in(0,\infty)$ such that
+\[
+\lim_{n\to\infty}\frac{\E\,\C_{p,D}(\sigma_n)}{\abs D\,(n/a_d)^{\alpha}}=c_{d,p}
+\qquad\text{and}\qquad
+\lim_{T\to\infty}\frac{\E\,\C_{p,\T^d}(\mu_T)}{T^{\alpha}}=c_{d,p}.
+\]
+\lean{OMA.S_arxiv_2307_10325.main}{Result}
+\end{theorem}
+The constant depends only on $d$ and $p$. The two experiments may live on the same probability space, with any dependence between them. The hypothesis on
+$(d,p)$ is equivalent to
+\begin{equation}\label{eq:range}
+\min(p,1)<\beta,\qquad \beta=\tfrac{d-2}2 .
+\end{equation}
+\lean{allowed_iff_gap}{Scales}
+In particular $p\ge1$ occurs only for $d\ge5$, where $\beta>1$. The proof also gives a third description of the constant. Let $\nu$ be the stationary random measure of Section~\ref{sec:local} and
+$Q_r=[0,r)^d$.
+\begin{theorem}\label{thm:cubes}
+In the range of Theorem~\ref{thm:main}, $\displaystyle\lim_{r\to\infty}r^{-d}\,\E\,\C_{p,Q_r}(\nu)=c_{d,p}$.
+\lean{SharpTorus.sharp_limit}{Result}
+\end{theorem}
+\subsection{Blowing up}\label{sec:blowup}
+Put $L=(n/a_d)^{1/(d-2)}$ for the ball and $L=T^{1/(d-2)}$ for the torus. Multiply lengths by $L$ and the mass by $L^2$, as Brownian scaling requires. The domain
+becomes $D_L=LD$ or $\T_L=\R^d/L\Z^d$, and the occupation becomes a random measure $\zeta_L$ with $\E\,\zeta_L=dx$ on the domain. A cost is multiplied by $L^{2+p}$ and the volume by $L^d$. Since
+$L^{d-2-p}=(L^{d-2})^{\alpha}$, the normalized costs in Theorem~\ref{thm:main} are exactly
+\begin{equation}\label{eq:eL}
+e_L=\frac{\E\,\C_p(\zeta_L,\,m_L\,dx)}{\text{volume of the domain}},\qquad m_L=\frac{\text{mass of }\zeta_L}{\text{volume of the domain}} .
+\end{equation}
+On the torus $m_L=1$. From now on the gap between visits has length of order one, and the domain is large.
+
+Throughout, $q=\max(p,1)$. The quantity $\C_p^{1/q}$ satisfies the triangle inequality, since for $p<1$ the function $\abs{x-y}^p$ is itself a distance. By Minkowski's inequality so does
+$(\E\,\C_p)^{1/q}$. Constants $C$ depend only on $d$ and $p$ unless indicated.

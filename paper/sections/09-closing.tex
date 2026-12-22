@@ -1,0 +1,50 @@
+\section{Closing the loop}\label{sec:closing}
+\noindent\textit{Aim.} Combine Sections~\ref{sec:upper}--\ref{sec:above} into one closed chain of inequalities that proves Theorem~\ref{thm:main}, and then upgrade the cube upper limit $\limsup_{r\to\infty}F(r)$ to the true limit of Theorem~\ref{thm:cubes}.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Fix $(d,p)$ in the allowed range \eqref{eq:range}, and let $e_L$ be the blown-up normalized cost \eqref{eq:eL} of either the ball ($L=(n/a_d)^{1/(d-2)}$) or the torus ($L=T^{1/(d-2)}$, with real $T\to\infty$). Set
+\[
+c_{d,p}:=\limsup_{r\to\infty}F(r).
+\]
+By Proposition~\ref{prop:upper}, $c_{d,p}<\infty$ and $\limsup_{L\to\infty}e_L\le c_{d,p}$. Let $b:=\liminf_{L\to\infty}e_L\in[0,\infty)$. By Proposition~\ref{prop:plan}, there is a stationary plan $\pi$ between $\nu$ and $dx$ with energy per unit volume $e$ satisfying $0<e\le b$; strict positivity holds because $\nu$ is not almost surely Lebesgue measure (Proposition~\ref{prop:props}(iv)). (In fact, the same time-grid covering argument of Proposition~\ref{prop:props}(iv) yields an explicit finite-volume lower bound $e_L\ge c^p/8$ uniformly in the sample, \nolinkurl{uniform_positive} in \nolinkurl{Positive.lean}.)
+
+Applying Proposition~\ref{prop:below} when $0<p<1$, or Proposition~\ref{prop:above} when $p\ge1$ (which in \eqref{eq:range} forces $d\ge5$), gives $c_{d,p}\le e$. Putting all four bounds together:
+\begin{equation}\label{eq:loop}
+c_{d,p}
+\;\overset{\text{Prop.~\ref{prop:below}/\ref{prop:above}}}{\le}\;
+e
+\;\overset{\text{Prop.~\ref{prop:plan}}}{\le}\;
+\liminf_{L\to\infty} e_L
+\;\le\;
+\limsup_{L\to\infty} e_L
+\;\overset{\text{Prop.~\ref{prop:upper}}}{\le}\;
+c_{d,p} .
+\end{equation}
+Every inequality in \eqref{eq:loop} is therefore an equality. Since $0<e\le c_{d,p}<\infty$, we obtain $c_{d,p}\in(0,\infty)$ and $\lim_{L\to\infty}e_L=c_{d,p}$ for both the ball and the torus. Because $F(r)$ depends only on the unique local law $R$ of Proposition~\ref{prop:field}, the constant $c_{d,p}$ is independent of the probability space, the Brownian samples, and any dependence between them. By Section~\ref{sec:blowup}, this is Theorem~\ref{thm:main}.
+\lean{root_convergence}{Limits}
+\lean{CommonField.limits_of_correction}{AllLimits}
+\lean{uniform_positive}{Positive}
+
+\subsection{Growing cubes: proof of Theorem~\ref{thm:cubes}}
+The loop \eqref{eq:loop} only used the upper limit $c_{d,p}=\limsup_{r\to\infty}F(r)$. To prove that $\lim_{r\to\infty}F(r)=c_{d,p}$ exists, we must show $\liminf_{r\to\infty}F(r)\ge c_{d,p}$. Why is this not already contained in Section~\ref{sec:upper}? Because \eqref{eq:cube-merge} chose a bottom side $r_0\in[M,2M)$ depending on $L$, which only bounds $c_{d,p}$ by $\sup_{M\le r\le 2M}F(r)$. To pin down a \emph{single} side $r$, we force the dyadic hierarchy to land on side $r$ exactly.
+
+\emph{Case 1: $p<\beta$.} Fix a large side $r>0$ and $\eps>0$. For every $n$ large enough that $L_n=(n/a_d)^{1/(d-2)}\ge r$, choose an integer $k$ so that $2L_n\le 2^k r<4L_n$, and enclose $D_{L_n}$ inside the padded cube $[-L_n,-L_n+2^k r)^d$ (\nolinkurl{padded_ball} in \nolinkurl{FixedBall.lean}). Bisecting $k$ times lands on bottom cubes of \emph{exact} side $r$. The variance-based merging of Section~\ref{sec:upper} (Case 1) bounds the expected merging error at level $j$ (side $2^j r$) by $C\abs{D_{L_n}}(2^j r)^{p-\beta}$ (since $(2^k r)^d\le C_d\abs{D_{L_n}}$), while cubes touching $\partial D_{L_n}$ lie in a boundary collar of relative volume $O_r(L_n^{-1})\to0$. By Proposition~\ref{prop:fixed-box}, every interior bottom cube of side $r$ has expected cost at most $r^d F(r)+\eps r^d$ for all sufficiently large $n$. Combining the bottom cubes and the $k$ merging levels via Minkowski's inequality for $(\E\,\C_p)^{1/q}$ gives
+\[
+c_{d,p}^{1/q}=\lim_{n\to\infty} e_{L_n}^{1/q}\le\bigl(F(r)+\eps\bigr)^{1/q}+C r^{(p-\beta)/q}.
+\]
+Letting $\eps\downarrow0$ and then $r\to\infty$ gives $\liminf_{r\to\infty}F(r)^{1/q}\ge c_{d,p}^{1/q}$.
+\lean{CommonField.field_limit}{ProfileLimit}
+
+\emph{Case 2: $p\ge1$ and $d\ge5$.} Fix any real $r\ge1$ and $\eps>0$. Because Theorem~\ref{thm:main} holds along \emph{all} real torus horizons $T\to\infty$, we may evaluate $e_L$ along the exact dyadic sequence
+\[
+L_N=2^N r,\qquad T_N=L_N^{d-2}\qquad(N\in\mathbb N).
+\]
+For every $N$, the torus cube $[0,L_N)^d$ tiles \emph{exactly} into $(2^N)^d$ cubes of side $r$, with no boundary strip. Applying \eqref{eq:cube-merge} (Case 2, bottom side $r_0=r$) together with Proposition~\ref{prop:fixed-box} at fixed side $r$ yields, for sufficiently large $N$,
+\[
+e_{L_N}^{1/p}\le\bigl(F(r)+\eps\bigr)^{1/p}+C r^{1-\beta}.
+\]
+Sending $N\to\infty$ (using $e_{L_N}\to c_{d,p}$), then $\eps\downarrow0$, and finally $r\to\infty$ gives $c_{d,p}^{1/p}\le\liminf_{r\to\infty}F(r)^{1/p}$.
+
+In both cases $\liminf_{r\to\infty}F(r)\ge c_{d,p}=\limsup_{r\to\infty}F(r)$, which proves Theorem~\ref{thm:cubes}. \qed
+\lean{CommonField.profile_limit_large}{FixedPrice}
+\lean{SharpTorus.sharp_limit}{Result}

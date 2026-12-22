@@ -1,6 +1,6 @@
 # Can a shortcut change the price of a Brownian path?
 
-[Film](https://github.com/artnoage/brownian-transport/releases/tag/v1.0) · [Proof guide](../paper/brownian-transport.pdf) · [Formal result](../Torus/Result.lean)
+[Film](https://github.com/artnoage/brownian-transport/releases/tag/v1.0) · [Paper](../paper/brownian-transport.pdf) · [Formal result](../Torus/Result.lean)
 
 English narration by George via ElevenLabs. The pictures illustrate the argument in two dimensions. The result concerns the ranges specified below, starting in dimension three.
 

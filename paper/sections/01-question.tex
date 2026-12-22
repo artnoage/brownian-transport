@@ -1,0 +1,66 @@
+\section{The question}\label{sec:question}
+\subsection{A shortcut}
+Bend a line segment of length one into a circle. The points $0.02$ and $0.98$ were at distance $0.96$. Now they are at
+distance $0.04$, because the trip may use the seam. If moving a unit of mass over a distance $a$ costs $a^2$, this one
+trip has become $24^2=576$ times cheaper.
+
+Do the same in every direction of a cube and it becomes a flat torus. Let a random mass be spread
+over it, and rearrange the mass so that it becomes uniform, at the least total cost. In the cube, no trip may use the
+seam. In the torus, all of them may.
+
+\begin{quote}\itshape
+When the mass is very finely spread, is the best total cost on the torus smaller than on the cube by a fixed percentage?
+\end{quote}
+
+The reader may want to guess. Few trips are long enough to reach the seam, which suggests that the answer is no. But
+the plan is a joint decision about all of the mass. Permission to cross one face could let every trip shift slightly in a
+favourable direction. We return to this at the end of Section~\ref{sec:open}.
+
+\subsection{The theorem}
+The random mass in this paper is the time a Brownian motion spends in each place. Let $B$ be a standard Brownian
+motion on $\T^d=\R^d/\Z^d$, $d\ge3$, started uniformly, and let $\mu_T(A)=\int_0^T\one\{B_t\in A\}\,dt$. Let
+$\C_{p,\T^d}(\mu_T)$ be the least cost of transporting $\mu_T$ to the uniform measure of the same mass $T$, where a
+unit of mass moved over a distance $a$ costs $a^p$. Mariani and Trevisan \cite{MT} proved that
+\begin{equation}\label{eq:MTupper}
+\limsup_{T\to\infty}\frac{\E\,\C_{p,\T^d}(\mu_T)}{T^{\,1-p/(d-2)}}\le c_{d,p},
+\end{equation}
+where $c_{d,p}\in(0,\infty)$ is the constant in the analogous limit for many independent Brownian paths that enter a ball.
+Their first open question \cite[\S1.3]{MT} is whether the $\limsup$ is a limit and equals $c_{d,p}$. We
+prove that it is.
+
+\begin{theorem}\label{thm:intro}
+Let $d=3$ and $0<p<\frac12$, or $d=4$ and $0<p<1$, or $d\ge5$ and $p>0$. Then
+\[
+\lim_{T\to\infty}\frac{\E\,\C_{p,\T^d}(\mu_T)}{T^{\,1-p/(d-2)}}=c_{d,p}.
+\]
+\end{theorem}
+The precise statement, which also contains the ball limit, is Theorem~\ref{thm:main}. It is a theorem about
+expectations. It does not give the value of $c_{d,p}$.
+
+\subsection{Why the constant matters}
+The exponent $1-p/(d-2)$ can be guessed from one length, the typical distance between a point and the path. The constant
+cannot. It records how the mass is arranged at that length and how well the best plan exploits the arrangement. Equality
+in \eqref{eq:MTupper} says that this is a purely local matter, and that neither the global shape of the domain nor
+the way in which it is closed up affects the leading cost.
+
+\subsection{What is new, and what is not}\label{sec:new}
+The upper bound \eqref{eq:MTupper}, the ball limit and the question are due to \cite{MT}. The literature on the lower bound has
+moved quickly, and the ranges of $p$ now have a different status.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Range & Before this paper & Here\\\midrule
+$p>1$, $d\ge5$ & The torus limit is not stated, to our knowledge. It follows from \cite[Cor.~8.10]{GHTW} by a short argument, which we
+give in Section~\ref{sec:relation}. For $p=2$ it follows in the same way from \cite{GHT}, where it is conjectured. & A second proof, not relying on \cite{GHTW}\\[3pt]
+$p=1$, $d\ge5$ & Not covered by \cite{GHTW}. That proof uses uniqueness of an optimal plan, which is not known here. & New\\[3pt]
+$p<1$, $d\ge3$ & We found no source. & New\\\bottomrule
+\end{tabularx}
+\end{center}
+We searched for earlier proofs up to 22 December 2026. For $p\ge1$ the cutoff and the cancellation of displacements in Section~\ref{sec:above}
+are close to the method of \cite{GHTW}, which appeared on 27 November 2026 and which we had read before our proof was
+complete. Section~\ref{sec:relation} says what is shared and what differs. The whole of Theorem~\ref{thm:main} has a formal
+proof in Lean~4, described in Section~\ref{sec:formal}. Each numbered result below carries the name of the
+corresponding Lean declaration.
+
+\subsection*{Use of AI}
+The proof, its formalization in Lean and the first draft of this text were produced by AI systems (Codex, Gemini, Hermes and Claude) working under the direction of the author.
