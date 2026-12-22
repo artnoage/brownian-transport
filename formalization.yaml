@@ -7,7 +7,10 @@ project:
     the flat torus of dimension d to the uniform measure is asymptotically at most c T^(1-p/(d-2)), where c is the
     constant of the corresponding limit for independent Brownian paths in a ball, and asked whether this bound is the
     limit. This project proves that it is, for d = 3 and 0 < p < 1/2, for d = 4 and 0 < p < 1, and for d >= 5 and every
-    p > 0. It also proves the ball limit. The theorem concerns expected costs and gives no value for the constant.
+    p > 0. The theorem also contains the ball limit, which is due to Mariani and Trevisan and is proved again here. For
+    d >= 5 and p > 1 the torus limit is not stated in the literature we know, but it follows from a preprint of Goldman,
+    Huesmann, Trevisan and Wachtel. For p <= 1 a search up to 22 December 2026 found no earlier proof. The theorem
+    concerns expected costs and gives no value for the constant.
   authors: ["Vaios Laschos"]
   license: "Apache-2.0"
   responsible_maintainers: ["Vaios Laschos"]
@@ -15,29 +18,51 @@ classification:
   arxiv: ["math.PR"]
   msc2020: ["60J65", "49Q22", "60F25"]
 sources:
-  - title: "The torus limit of Brownian transport costs equals the ball constant"
+  - title: "Brownian transport on the ball and the flat torus"
     authors: ["Vaios Laschos"]
     id: "https://doi.org/10.5281/zenodo.25534857"
-    type: original-proof
-    relationship: other
+    type: paper
+    relationship: formalizes
     license: "CC-BY-4.0"
+    author_endorsement: participated
     note: >-
-      First presented here for p <= 1. For p > 1 and d >= 5 we know of no earlier statement, but the torus limit follows
-      from Corollary 8.10 of the preprint of Goldman, Huesmann, Trevisan and Wachtel listed below.
+      Presents the proof that is formalized here. The part of the theorem for which we found no earlier proof is the torus
+      limit for p <= 1, that is d = 3 with p < 1/2, d = 4 with p < 1, and d >= 5 with p <= 1. This rests on a literature
+      search up to 22 December 2026. The other parts are covered by the sources below.
   - title: "Wasserstein asymptotics for Brownian motion on the flat torus and Brownian interlacements"
     authors: ["Mauro Mariani", "Dario Trevisan"]
     id: "arXiv:2307.10325v2"
-    type: article
-    location: "Stochastic Processes and their Applications 183 (2025), 104595; the question is in Section 1.3, item 1"
-    relationship: background
+    type: paper
+    location: "Stochastic Processes and their Applications 183 (2025), 104595; Theorem 1.1, and Section 1.3, question 1"
+    relationship: adapts
     author_endorsement: not-contacted
+    note: >-
+      The Lean theorem extends this work. Its first conclusion, the ball limit with a constant 0 < c < infinity, is the case of the ball in
+      Theorem 1.1 of this paper. It is a known result, proved again here together with the torus limit. For the torus, the
+      paper proves that c is an asymptotic upper bound and asks in Section 1.3, question 1, whether it is the limit. The
+      second conclusion of the Lean theorem answers this: it contains their upper bound and adds the matching lower bound.
   - title: "Equality of the ordinary and boundary asymptotic costs for the random matching problem"
     authors: ["Michael Goldman", "Martin Huesmann", "Dario Trevisan", "Arthur Wachtel"]
     id: "https://hexagonmath.org/2611.01214v1"
-    type: preprint
-    relationship: background
-    note: "The method for p >= 1 has the same outline: smooth cutoff, two scales, cancellation of the flux."
+    type: paper
+    location: "Preprint, 27 November 2026; Corollary 8.10"
+    relationship: adapts
     author_endorsement: not-contacted
+    note: >-
+      Corollary 8.10 concerns Brownian interlacements on large cubes, for d >= 5 and p > 1. It does not mention Brownian
+      motion on the torus, but it implies the second conclusion of the Lean theorem, the torus limit, for d >= 5 and p > 1.
+      The paper listed first gives this short argument, which is not formalized. In that range the Lean theorem is a second proof
+      that does not use the corollary. For p >= 1 our method has the same outline (smooth cutoff, two scales, cancellation
+      of the flux), and we had read the preprint before our proof was complete. The case p = 1 is not covered by the corollary.
+  - title: "Asymptotics for random quadratic transportation costs"
+    authors: ["Martin Huesmann", "Michael Goldman", "Dario Trevisan"]
+    id: "arXiv:2409.08612v2"
+    type: paper
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Implies the torus limit for d >= 5 and p = 2 in the same way, and conjectures that its method settles the question of
+      Mariani and Trevisan. The repair of a plan near the boundary of a cube, used here for p >= 1, goes back to this paper.
 status:
   scope: "The full statement in Challenge.lean is proved. The informal short proof for p > 1 in the paper is not formalized."
   sorry_count: 0
@@ -71,7 +96,7 @@ review:
 alignment:
   namespace: "SharpTorus"
   statements:
-    - source: "Mariani and Trevisan, arXiv:2307.10325v2, Section 1.3, question 1, with the ball limit of Theorem 1.1"
+    - source: "Mariani and Trevisan, arXiv:2307.10325v2: the ball limit of Theorem 1.1 (known), and the positive answer to Section 1.3, question 1"
       lean: "BrownianTransport.common_limit"
       module: "Solution"
       status: "proved"

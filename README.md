@@ -2,7 +2,7 @@
 
 Run a Brownian motion on the flat torus of dimension $d$ for a long time $T$. Move the mass of its occupation measure to the uniform measure, where a unit of mass moved over a distance $a$ costs $a^p$. Mariani and Trevisan ([arXiv:2307.10325v2](https://arxiv.org/abs/2307.10325v2)) showed that the expected cost is asymptotically at most $c\,T^{1-p/(d-2)}$, where $c$ is the constant of the corresponding limit for independent Brownian paths in a ball. They asked (Section 1.3, question 1) whether this bound is the limit.
 
-**Theorem** (`BrownianTransport.common_limit`). It is, for $d=3$ and $0<p<1/2$, for $d=4$ and $0<p<1$, and for $d\ge5$ and every $p>0$. The ball limit is proved as well, with the same constant $0<c<\infty$.
+**Theorem** (`BrownianTransport.common_limit`). It is, for $d=3$ and $0<p<1/2$, for $d=4$ and $0<p<1$, and for $d\ge5$ and every $p>0$. The ball limit, which is due to Mariani and Trevisan (Theorem 1.1), is proved again, with the same constant $0<c<\infty$.
 
 The theorem concerns expected costs. It gives no value for $c$ and no almost sure statement.
 
@@ -24,7 +24,16 @@ The proof is written out in the paper [Brownian transport on the ball and the fl
 3. For the lower bound the optimal plan is not cut into boxes. The whole plan is passed to a stationary limit ([`FieldEnergy`](Torus/FieldEnergy.lean)).
 4. That one plan gives plans on large cubes. For $p<1$ the edges that cross the boundary are replaced directly ([`Crossing`](Torus/Crossing.lean)). For $p\ge1$ a smooth cutoff is used, and averaging the plan with its mirror image cancels the main error ([`SymmetricCost`](Torus/SymmetricCost.lean), [`SourceCancellation`](Torus/SourceCancellation.lean)).
 
-For $p>1$ and $d\ge5$ the torus limit can also be deduced from Corollary 8.10 of [Goldman, Huesmann, Trevisan and Wachtel](https://hexagonmath.org/2611.01214v1), whose method for $p\ge1$ has the same outline as step 4. We know of no earlier proof for $p\le1$.
+## What was known
+
+| Part of the theorem | Status |
+| --- | --- |
+| Ball limit | Known: Mariani and Trevisan, Theorem 1.1. Proved again here. |
+| Torus, upper bound | Known: Mariani and Trevisan. Proved again here. |
+| Torus limit, $d\ge5$, $p>1$ | Not stated in the literature we know, but it follows from Corollary 8.10 of [Goldman, Huesmann, Trevisan and Wachtel](https://hexagonmath.org/2611.01214v1), and for $p=2$ from [Huesmann, Goldman and Trevisan](https://arxiv.org/abs/2409.08612v2). This is a second proof. |
+| Torus limit, $p\le1$ | A search up to 22 December 2026 found no earlier proof. |
+
+For $p\ge1$ the method has the same outline as that of Goldman, Huesmann, Trevisan and Wachtel, whose preprint we had read before our proof was complete.
 
 ## Check it
 
