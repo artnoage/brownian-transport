@@ -16,8 +16,11 @@ classification:
   msc2020: ["60J65", "49Q22", "60F25"]
 sources:
   - title: "The torus limit of Brownian transport costs equals the ball constant"
+    authors: ["Vaios Laschos"]
+    id: "https://doi.org/10.5281/zenodo.25534857"
     type: original-proof
     relationship: other
+    license: "CC-BY-4.0"
     note: >-
       First presented here for p <= 1. For p > 1 and d >= 5 we know of no earlier statement, but the torus limit follows
       from Corollary 8.10 of the preprint of Goldman, Huesmann, Trevisan and Wachtel listed below.

@@ -6,6 +6,8 @@ Run a Brownian motion on the flat torus of dimension $d$ for a long time $T$. Mo
 
 The theorem concerns expected costs. It gives no value for $c$ and no almost sure statement.
 
+The proof is written out in the paper [Brownian transport on the ball and the flat torus](https://doi.org/10.5281/zenodo.25534857).
+
 ## Files
 
 | File | Content |
