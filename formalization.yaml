@@ -89,7 +89,6 @@ fidelity:
     ball. Interlacements are not constructed. The constant is characterized by the ball limit.
 review:
   status: agent-reviewed
-  reviewers: ["none"]
   notes: >-
     The statement was written by @OriRune for Left to Solve and is unchanged. AI agents compared it with the source and
     checked the informal proof against the Lean code. No independent human expert has reviewed the proof.
